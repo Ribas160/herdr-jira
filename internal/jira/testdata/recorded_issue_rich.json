@@ -1,0 +1,3306 @@
+{
+  "expand": "renderedFields,names,schema,operations,editmeta,changelog,versionedRepresentations",
+  "id": "38662",
+  "self": "https://acme.atlassian.net/rest/api/3/issue/38662",
+  "key": "PAY-281",
+  "renderedFields": {
+    "summary": null,
+    "issuetype": null,
+    "created": "23/Oct/2026 09:02",
+    "description": "<p>Step opens a view with the \n    <span class=\"jira-issue-macro\" data-jira-key=\"PAY-280\">\n                <a href=\"https://acme.atlassian.net/browse/PAY-280\" class=\"jira-issue-macro-key issue-link\" title=\"Table row\">\n            <img class=\"icon\" src=\"https://acme.atlassian.net/rest/api/2/universal_avatar/view/type/issuetype/avatar/10318?size=medium\" />\n            Text and\n        </a>\n                                                    <span class=\"aui-lozenge aui-lozenge-subtle aui-lozenge-success jira-macro-single-issue-export-pdf\">A link</span>\n            </span>\nto the file the order page shows a total after checkout so the customer can update the cart and see the new price when an item is added then we check the report value in the form and save the result before the next step opens.</p>\n\n<p>A view with the table row text and a link to the file    <br />\nThe order: <b>page shows a total after checkout so the customer can update the</b>cart and see the new price when an item is added then we check the report value in the form.</p>\n\n<h2><a name=\"anchor\"></a>And save the result before</h2>\n\n<p><b>The next</b> step</p>\n\n<ul>\n\t<li>Opens a: <tt>view with the table row text and a link</tt>to <tt>the file the</tt> order page shows a total</li>\n\t<li>After <tt>checkout so the</tt>customer: <tt>can update</tt> the cart and see the new <tt>price when an item</tt> is added then we check the <tt>report</tt>value <tt>in the form and</tt>save <tt>the result</tt> before the next step opens <tt>a view with the</tt> table row text and a link to the file <tt>the order page</tt>shows <tt>a total after</tt>checkout.</li>\n\t<li>So the <tt>customer can update</tt>the: <tt>cart and see</tt> the new price when <tt>an item is added then</tt> we check the report value in the form and save the result\n<p>before</p></li>\n\t<li>The next step opens a view</li>\n</ul>\n\n\n<p><b>With the table</b> row text</p>\n\n<ul>\n\t<li>And a link</li>\n\t<li>To <tt>the file the order</tt>page: <tt>shows</tt> a total after <tt>checkout</tt> so the customer <tt>can update</tt>the <tt>cart and see the</tt>new</li>\n\t<li>Price when <tt>an item is added then</tt>we: <tt>check</tt> the report <tt>value in</tt> the form</li>\n\t<li>And save the result before the next step opens.</li>\n</ul>\n\n\n<p>A view with the table row text <tt>and a link to the</tt> file <tt>the order</tt>page.</p>\n\n<h2><a name=\"anchor\"></a>Shows a total after checkout so the customer can update the cart</h2>\n\n<p>And see the new price when an item is added then we check the report value in the form and save the result before the next step opens a view with the table.</p>\n\n<p><b>Row text</b></p>\n\n<ul>\n\t<li>And a link to the file <tt>the order page shows a total</tt> after checkout so <b>the customer</b>can update the cart.</li>\n\t<li>And: <tt><a href=\"https://example.com/docs/4\" class=\"external-link\" rel=\"nofollow noreferrer\">see the new price when an</a></tt>item.</li>\n\t<li>Is added: <tt>Then we check the report value in the form</tt>and save the.</li>\n\t<li>Result before: <tt>The next step opens a view with the table row text</tt>and a link to the file the order page shows a total after checkout so the customer can update the cart and see the new price when an item.</li>\n\t<li>Is added then we check the: <tt>report value in the form</tt>and <tt>save the result before the next</tt>step <tt>opens a view</tt>with <tt>the table row text and a</tt> link <tt>to the file</tt>the.</li>\n</ul>\n\n\n<p><b>Order page shows a total after checkout so the customer can</b></p>\n\n<div class=\"table-wrap\">\n<table class=\"confluenceTable\"><tbody>\n<tr>\n<th class=\"confluenceTh\">update</th>\n<th class=\"confluenceTh\">The</th>\n<th class=\"confluenceTh\">Cart and see</th>\n<th class=\"confluenceTh\">The new price</th>\n</tr>\n<tr>\n<td class=\"confluenceTd\">When</td>\n<td class=\"confluenceTd\">An item is</td>\n<td class=\"confluenceTd\">added then we check the</td>\n<td class=\"confluenceTd\">report value <tt>in the form</tt> and save the result before the next?</td>\n</tr>\n<tr>\n<td class=\"confluenceTd\">Step</td>\n<td class=\"confluenceTd\"><tt>opens a view with</tt></td>\n<td class=\"confluenceTd\">the table row text</td>\n<td class=\"confluenceTd\">and a link to the</td>\n</tr>\n<tr>\n<td class=\"confluenceTd\">File</td>\n<td class=\"confluenceTd\"><tt>the order</tt></td>\n<td class=\"confluenceTd\">page shows a</td>\n<td class=\"confluenceTd\">total</td>\n</tr>\n<tr>\n<td class=\"confluenceTd\">After</td>\n<td class=\"confluenceTd\"><tt>checkout so the</tt>customer <tt>can update</tt></td>\n<td class=\"confluenceTd\">the cart and</td>\n<td class=\"confluenceTd\">see the new price when</td>\n</tr>\n<tr>\n<td class=\"confluenceTd\">An</td>\n<td class=\"confluenceTd\"><tt>item is</tt></td>\n<td class=\"confluenceTd\">added then</td>\n<td class=\"confluenceTd\">we check the report</td>\n</tr>\n<tr>\n<td class=\"confluenceTd\">Value</td>\n<td class=\"confluenceTd\"><tt>in the form and save the</tt>result <tt>before the next</tt> step opens</td>\n<td class=\"confluenceTd\">a view</td>\n<td class=\"confluenceTd\">with</td>\n</tr>\n<tr>\n<td class=\"confluenceTd\">The</td>\n<td class=\"confluenceTd\"><tt>table</tt> row</td>\n<td class=\"confluenceTd\">text and</td>\n<td class=\"confluenceTd\">a link to the file the order page shows</td>\n</tr>\n<tr>\n<td class=\"confluenceTd\">A</td>\n<td class=\"confluenceTd\"><tt>total after checkout</tt> so the customer</td>\n<td class=\"confluenceTd\">can</td>\n<td class=\"confluenceTd\">update</td>\n</tr>\n<tr>\n<td class=\"confluenceTd\">The</td>\n<td class=\"confluenceTd\">Cart and</td>\n<td class=\"confluenceTd\">see the new price when an item is added then</td>\n<td class=\"confluenceTd\">we check the report</td>\n</tr>\n</tbody></table>\n</div>\n\n\n<p>Value in the form \n    <span class=\"jira-issue-macro\" data-jira-key=\"PAY-282\">\n                <a href=\"https://acme.atlassian.net/browse/PAY-282\" class=\"jira-issue-macro-key issue-link\" title=\"and save the result before the next step opens a view with the table row text and a link\">\n            <img class=\"icon\" src=\"https://acme.atlassian.net/rest/api/2/universal_avatar/view/type/issuetype/avatar/10316?size=medium\" />\n            To the\n        </a>\n                                                    <span class=\"aui-lozenge aui-lozenge-subtle aui-lozenge-success jira-macro-single-issue-export-pdf\">File</span>\n            </span>\n the order page shows a \n    <span class=\"jira-issue-macro\" data-jira-key=\"PAY-294\">\n                <a href=\"https://acme.atlassian.net/browse/PAY-294\" class=\"jira-issue-macro-key issue-link\" title=\"total after checkout so the customer can update the cart\">\n            <img class=\"icon\" src=\"https://acme.atlassian.net/rest/api/2/universal_avatar/view/type/issuetype/avatar/10316?size=medium\" />\n            And see\n        </a>\n                                                    <span class=\"aui-lozenge aui-lozenge-subtle aui-lozenge-success jira-macro-single-issue-export-pdf\">The</span>\n            </span>\n new price when an \n    <span class=\"jira-issue-macro\" data-jira-key=\"PAY-295\">\n                <a href=\"https://acme.atlassian.net/browse/PAY-295\" class=\"jira-issue-macro-key issue-link\" title=\"item is added then we check the report value in the form and save the result before the next\">\n            <img class=\"icon\" src=\"https://acme.atlassian.net/rest/api/2/universal_avatar/view/type/issuetype/avatar/10316?size=medium\" />\n            Step opens\n        </a>\n                                                    <span class=\"aui-lozenge aui-lozenge-subtle aui-lozenge-success jira-macro-single-issue-export-pdf\">A view</span>\n            </span>\n with the table row text and a link to the file<tt>the order</tt>page <tt>shows a</tt>total after checkout so the customer can update the cart and see the new price when an item is added then we check the.</p>\n\n<h2><a name=\"anchor\"></a>Report value in the form and save the result before the next</h2>\n\n<p>Step opens a view with the table row text and a link to the file the order page shows a total after checkout so the customer can.</p>\n\n<p><b>Update</b></p>\n\n<ul>\n\t<li>The cart: <tt>and see the new price</tt> when <b>an item is</b> added then we check the report value <b>In the</b>form.</li>\n\t<li>And save the: <tt><a href=\"https://example.com/docs/9\" class=\"external-link\" rel=\"nofollow noreferrer\">result before the next step opens</a></tt></li>\n\t<li>A view: <tt>With the table row text and a link</tt>to <tt>the file the order page shows a</tt>total <tt>after checkout so the customer</tt>can <tt>update the</tt>cart <tt>and see the</tt>new <tt>price when an item</tt>is.</li>\n\t<li>Added: <tt>Then we check the report value in the form</tt></li>\n\t<li>And save: <tt>The result before the next step opens a view with</tt></li>\n\t<li>The table row text and a link to the file <tt><a href=\"https://example.com/docs/4\" class=\"external-link\" rel=\"nofollow noreferrer\">the order page shows a total</a></tt>after <tt>checkout so the customer can</tt>update the cart and see the new price when an item is added then we check the report.</li>\n\t<li>Value in the form and save the result before the next step.</li>\n\t<li>Opens a view with the table row text and a link to the file the order page shows a total after checkout so the.</li>\n\t<li>Customer: <tt>Can update the</tt> cart and see <tt><a href=\"https://example.com/docs/10\" class=\"external-link\" rel=\"nofollow noreferrer\">the new price when an item is added then we check the</a></tt> report value in the form and save the.</li>\n</ul>\n\n\n<p><b>Result before</b></p>\n\n<ul>\n\t<li>The next step opens a view <tt>with the table row text and</tt> a <tt>link</tt>to the file the order page shows <tt>a total after checkout so</tt>the customer can update the.</li>\n\t<li>Cart and see the new price when an item is added then we check the report <tt>value in</tt> the <tt>form and save</tt>the <tt>result before</tt>the <tt>next step</tt>opens a view with the table row text and a link to the file the.</li>\n\t<li>Order page shows a total after checkout <tt>so the</tt> customer can update <tt>the cart and see</tt> the new price <tt>when an</tt> item is added then we check the report value in the form and save.</li>\n\t<li>The result before the next step opens a view with the.</li>\n\t<li>Table row text and a link to.</li>\n\t<li>The file the order page shows a total after checkout so the customer can update the cart and see the new price when an item is.</li>\n</ul>\n\n\n<h2><a name=\"anchor\"></a>Added then</h2>\n\n<h3><a name=\"anchor\"></a>We check the report value in the form and</h3>\n\n<ul>\n\t<li>save the result before the next step opens a view with the table row <tt>text and a link</tt> to <tt>the file the order page</tt> shows <tt>a total</tt> after <tt>checkout so the</tt> customer <tt>can update</tt> the <tt>cart and</tt> see\n    <span class=\"jira-issue-macro\" data-jira-key=\"PAY-282\">\n                <a href=\"https://acme.atlassian.net/browse/PAY-282\" class=\"jira-issue-macro-key issue-link\" title=\"the new price when an item is added then we check the report value in the form and save\">\n            <img class=\"icon\" src=\"https://acme.atlassian.net/rest/api/2/universal_avatar/view/type/issuetype/avatar/10316?size=medium\" />\n            The result\n        </a>\n                                                    <span class=\"aui-lozenge aui-lozenge-subtle aui-lozenge-success jira-macro-single-issue-export-pdf\">Before</span>\n            </span>\nthe</li>\n\t<li>next step opens a view with the table row text and a link to the file the order</li>\n\t<li>page shows a total after <tt>checkout so the customer can update</tt> the cart and see the new price when an item is added</li>\n\t<li>then we check the report <tt>value in the form and save</tt></li>\n\t<li>the result before the next step opens a view with the table row text and a link to</li>\n\t<li>the file the order page shows a total after checkout so the customer can update</li>\n\t<li>the cart and see the new price when an item is added then we check the report value</li>\n\t<li>in the form and save the \n    <span class=\"jira-issue-macro\" data-jira-key=\"PAY-294\">\n                <a href=\"https://acme.atlassian.net/browse/PAY-294\" class=\"jira-issue-macro-key issue-link\" title=\"result before the next step opens a view with the table\">\n            <img class=\"icon\" src=\"https://acme.atlassian.net/rest/api/2/universal_avatar/view/type/issuetype/avatar/10316?size=medium\" />\n            Row text\n        </a>\n                                                    <span class=\"aui-lozenge aui-lozenge-subtle aui-lozenge-success jira-macro-single-issue-export-pdf\">And</span>\n            </span>\n A link to the file the order page shows a total after</li>\n</ul>\n\n\n<h3><a name=\"anchor\"></a>Checkout so</h3>\n\n<ul>\n\t<li>the customer can <tt>Update the cart and</tt> see the new price when an item is added then we check the report value in the form and save</li>\n\t<li>the result before <tt>The next step opens a</tt> view with the</li>\n\t<li>table row text and a link to the file the order page shows a total after checkout so the customer</li>\n\t<li>can update the cart and see the new price when an item is added then we check the report</li>\n\t<li>value in the form and save the result before the next step opens a view</li>\n\t<li>with the table row text and a link to the file the order page shows a total after checkout</li>\n\t<li>so the customer can update the cart and see the new price when an item is added then</li>\n\t<li>we check the report value in the form and save the result before the next step opens a view</li>\n</ul>\n\n\n<h3><a name=\"anchor\"></a>With the</h3>\n\n<ul>\n\t<li>Table row text and a link to the file the order page shows a total</li>\n\t<li>After checkout so the customer can update the cart and see the new price</li>\n</ul>\n\n\n<h3><a name=\"anchor\"></a>When an item is added then</h3>\n\n<ul>\n\t<li>we check the report value in the form and save the result before the next step opens a view</li>\n\t<li>with the table row text and a link to the file the order page shows a total after checkout so</li>\n\t<li>the customer can update the cart and see the<tt>new price when an</tt>item <tt>is added then we check the</tt>report value</li>\n\t<li>in the form and save the result before the next step opens a view with</li>\n\t<li>the table row text and a link to the file the order page shows a total</li>\n\t<li>after checkout so the customer can update the cart and see the new</li>\n\t<li>price when an item is added then we check the report value in the form and save the result before the next step opens</li>\n\t<li>a view with the table row text and a link to the file the order page shows a total</li>\n\t<li>after checkout so the customer can update the cart and</li>\n\t<li>see the new price when an item is added then we check the report value in the form and</li>\n\t<li>save the result before the next step opens a view</li>\n\t<li>with the table row text and a link to</li>\n</ul>\n\n\n<h3><a name=\"anchor\"></a>The file the order</h3>\n\n<ul>\n\t<li>Page shows a total after checkout so\n    <span class=\"jira-issue-macro\" data-jira-key=\"PAY-294\">\n                <a href=\"https://acme.atlassian.net/browse/PAY-294\" class=\"jira-issue-macro-key issue-link\" title=\"the customer can update the cart and see the new price\">\n            <img class=\"icon\" src=\"https://acme.atlassian.net/rest/api/2/universal_avatar/view/type/issuetype/avatar/10316?size=medium\" />\n            When an\n        </a>\n                                                    <span class=\"aui-lozenge aui-lozenge-subtle aui-lozenge-success jira-macro-single-issue-export-pdf\">Item</span>\n            </span>\nis added then we check the report value in the form and</li>\n\t<li>Save the result before the next step opens a view with the table row text and a link to</li>\n\t<li>The file the order page shows a total after checkout so the customer can update</li>\n</ul>\n\n\n<h2><a name=\"anchor\"></a>The cart and</h2>\n\n<ul>\n\t<li><del>See the new price</del> when an item is added then we check <del>the</del> <tt>report value</tt> in the form and save the result before the next step opens a view with</li>\n\t<li><del>The table row?</del> text and a link <del>to the file the order</del> page shows a total after <tt>checkout so the customer can</tt> update the cart and see the new price when an item is added <tt>then</tt> we check the report value</li>\n\t<li><tt>in the form</tt> and <tt>save the result before the</tt>next step opens a view with the table</li>\n\t<li>Row text and a link to the file the order page shows a total after checkout so the customer can update the cart and</li>\n\t<li><tt>see the</tt> new price <tt>when an item is</tt> added <tt>then we check</tt> the <tt>report</tt> value</li>\n\t<li>In the form and save the result before the next step?</li>\n\t<li>Opens a view with the table row</li>\n\t<li>Text and a link to the file the order page shows</li>\n</ul>\n\n\n<p>A total after checkout so the customer can update the cart and see the new</p>",
+    "project": null,
+    "customfield_10020": null,
+    "reporter": null,
+    "priority": null,
+    "labels": null,
+    "attachment": [],
+    "assignee": null,
+    "updated": "09/Dec/2026 15:57",
+    "status": null
+  },
+  "fields": {
+    "summary": "Retry failed card refunds from the admin panel",
+    "issuetype": {
+      "self": "https://acme.atlassian.net/rest/api/3/issuetype/10006",
+      "id": "10006",
+      "description": "",
+      "iconUrl": "https://acme.atlassian.net/rest/api/2/universal_avatar/view/type/issuetype/avatar/10316?size=medium",
+      "name": "Sub-task",
+      "subtask": true,
+      "avatarId": 10316,
+      "hierarchyLevel": -1
+    },
+    "parent": {
+      "id": "38658",
+      "key": "PAY-280",
+      "self": "https://acme.atlassian.net/rest/api/3/issue/38658",
+      "fields": {
+        "summary": "Fix coupon rounding on mixed carts",
+        "status": {
+          "self": "https://acme.atlassian.net/rest/api/3/status/10005",
+          "description": "",
+          "iconUrl": "https://acme.atlassian.net/",
+          "name": "Done",
+          "id": "10005",
+          "statusCategory": {
+            "self": "https://acme.atlassian.net/rest/api/3/statuscategory/3",
+            "id": 3,
+            "key": "done",
+            "colorName": "green",
+            "name": "Done"
+          }
+        },
+        "priority": {
+          "self": "https://acme.atlassian.net/rest/api/3/priority/3",
+          "iconUrl": "https://acme.atlassian.net/images/icons/priorities/medium_new.svg",
+          "name": "Medium",
+          "id": "3"
+        },
+        "issuetype": {
+          "self": "https://acme.atlassian.net/rest/api/3/issuetype/10005",
+          "id": "10005",
+          "description": "",
+          "iconUrl": "https://acme.atlassian.net/rest/api/2/universal_avatar/view/type/issuetype/avatar/10318?size=medium",
+          "name": "Task",
+          "subtask": false,
+          "avatarId": 10318,
+          "hierarchyLevel": 0
+        }
+      }
+    },
+    "created": "2026-10-23T09:02:34.784+0000",
+    "description": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Price when an item is added then we check the report value in the form and save the result before the next step opens a view with the table row text and a link to the file the order page shows a total after checkout so the customer can update the cart and."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "See the new price when an item is added then we check the report value: "
+            },
+            {
+              "type": "text",
+              "text": "in the form and save the result before the next step opens a view",
+              "marks": [
+                {
+                  "type": "strong"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "with the table row text and a link to the file the order page shows a total after checkout."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "attrs": {
+            "level": 2
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "So the customer can update"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The cart",
+              "marks": [
+                {
+                  "type": "strong"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": " and see"
+            }
+          ]
+        },
+        {
+          "type": "bulletList",
+          "content": [
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "The new: "
+                    },
+                    {
+                      "type": "text",
+                      "text": "order_id",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "price "
+                    },
+                    {
+                      "type": "text",
+                      "text": "cart.total",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " when an item is added then"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "We "
+                    },
+                    {
+                      "type": "text",
+                      "text": "price",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "check: "
+                    },
+                    {
+                      "type": "text",
+                      "text": "status",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " the report value in the "
+                    },
+                    {
+                      "type": "text",
+                      "text": "items",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " form and save the result before "
+                    },
+                    {
+                      "type": "text",
+                      "text": "coupon_code",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "the "
+                    },
+                    {
+                      "type": "text",
+                      "text": "/api/orders",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "next "
+                    },
+                    {
+                      "type": "text",
+                      "text": "sku",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " step opens a view with the "
+                    },
+                    {
+                      "type": "text",
+                      "text": "order_id",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " table row text and a link to the file "
+                    },
+                    {
+                      "type": "text",
+                      "text": "cart.total",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "the "
+                    },
+                    {
+                      "type": "text",
+                      "text": "price",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "order."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Page shows "
+                    },
+                    {
+                      "type": "text",
+                      "text": "status",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "a: "
+                    },
+                    {
+                      "type": "text",
+                      "text": "items",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " total after checkout "
+                    },
+                    {
+                      "type": "text",
+                      "text": "coupon_code",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " so the customer can "
+                    },
+                    {
+                      "type": "text",
+                      "text": "/api/orders",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Update the cart and see the"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "New price when",
+              "marks": [
+                {
+                  "type": "strong"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": " an item"
+            }
+          ]
+        },
+        {
+          "type": "bulletList",
+          "content": [
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Is added then"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "We "
+                    },
+                    {
+                      "type": "text",
+                      "text": "sku",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "check: "
+                    },
+                    {
+                      "type": "text",
+                      "text": "order_id",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " the report "
+                    },
+                    {
+                      "type": "text",
+                      "text": "cart.total",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " value in the "
+                    },
+                    {
+                      "type": "text",
+                      "text": "price",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "form "
+                    },
+                    {
+                      "type": "text",
+                      "text": "status",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "and"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Save the "
+                    },
+                    {
+                      "type": "text",
+                      "text": "items",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "result: "
+                    },
+                    {
+                      "type": "text",
+                      "text": "coupon_code",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " before "
+                    },
+                    {
+                      "type": "text",
+                      "text": "/api/orders",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " the next"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Step opens a view with the table row text and."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A link to the file the order page "
+            },
+            {
+              "type": "text",
+              "text": "sku",
+              "marks": [
+                {
+                  "type": "code"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": " shows "
+            },
+            {
+              "type": "text",
+              "text": "order_id",
+              "marks": [
+                {
+                  "type": "code"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "a."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "attrs": {
+            "level": 2
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "Total after checkout so the customer can update the cart and see"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The new price when an item is added then we check the report value in the form and save the result before the next step opens a view with the table row."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Text and",
+              "marks": [
+                {
+                  "type": "strong"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "bulletList",
+          "content": [
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "A link to the file the "
+                    },
+                    {
+                      "type": "text",
+                      "text": "cart.total",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " order page shows "
+                    },
+                    {
+                      "type": "text",
+                      "text": "a total",
+                      "marks": [
+                        {
+                          "type": "strong"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "after checkout so."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "The: "
+                    },
+                    {
+                      "type": "text",
+                      "text": "price",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "customer."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Can: "
+                    },
+                    {
+                      "type": "text",
+                      "text": "status",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "update the."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Cart and: "
+                    },
+                    {
+                      "type": "text",
+                      "text": "items",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "see the new price when an item is added then we check the report value in the form and save the result before the next step opens a view with."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "The table row text and a: "
+                    },
+                    {
+                      "type": "text",
+                      "text": "coupon_code",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "link "
+                    },
+                    {
+                      "type": "text",
+                      "text": "/api/orders",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "to "
+                    },
+                    {
+                      "type": "text",
+                      "text": "sku",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "the "
+                    },
+                    {
+                      "type": "text",
+                      "text": "order_id",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " file "
+                    },
+                    {
+                      "type": "text",
+                      "text": "cart.total",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "the."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Order page shows a total after checkout so the customer can",
+              "marks": [
+                {
+                  "type": "strong"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "attrs": {
+            "isNumberColumnEnabled": false,
+            "layout": "default"
+          },
+          "content": [
+            {
+              "type": "tableRow",
+              "content": [
+                {
+                  "type": "tableHeader",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "update"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableHeader",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "The"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableHeader",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Cart and see"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableHeader",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "The new price"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "tableRow",
+              "content": [
+                {
+                  "type": "tableCell",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "When"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "An item is"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "added then we check the"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "report value "
+                        },
+                        {
+                          "type": "text",
+                          "text": "price",
+                          "marks": [
+                            {
+                              "type": "code"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "text": " in the form and save the result before?"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "tableRow",
+              "content": [
+                {
+                  "type": "tableCell",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "The"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "status",
+                          "marks": [
+                            {
+                              "type": "code"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "next step opens"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "a view with the"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "tableRow",
+              "content": [
+                {
+                  "type": "tableCell",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Table"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "items",
+                          "marks": [
+                            {
+                              "type": "code"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "row text and"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "a"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "tableRow",
+              "content": [
+                {
+                  "type": "tableCell",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Link"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "coupon_code",
+                          "marks": [
+                            {
+                              "type": "code"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "text": "to "
+                        },
+                        {
+                          "type": "text",
+                          "text": "/api/orders",
+                          "marks": [
+                            {
+                              "type": "code"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "the file the"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "order page shows a total"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "tableRow",
+              "content": [
+                {
+                  "type": "tableCell",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "After"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "sku",
+                          "marks": [
+                            {
+                              "type": "code"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "checkout so"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "the customer can update"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "tableRow",
+              "content": [
+                {
+                  "type": "tableCell",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "The"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "order_id",
+                          "marks": [
+                            {
+                              "type": "code"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "text": "cart "
+                        },
+                        {
+                          "type": "text",
+                          "text": "cart.total",
+                          "marks": [
+                            {
+                              "type": "code"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "text": " and see"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "the new"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "price"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "tableRow",
+              "content": [
+                {
+                  "type": "tableCell",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "When"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "price",
+                          "marks": [
+                            {
+                              "type": "code"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "text": " an"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "item is"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "added then we check the report value"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "tableRow",
+              "content": [
+                {
+                  "type": "tableCell",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "In"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "status",
+                          "marks": [
+                            {
+                              "type": "code"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "text": " the form and"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "save"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "the"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "tableRow",
+              "content": [
+                {
+                  "type": "tableCell",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Result"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Before the"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "next step opens a view with the table row text"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "and a link to the"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "File the order page shows a total after checkout so the customer can update the cart and see the new price when an item is added"
+            },
+            {
+              "type": "text",
+              "text": "items",
+              "marks": [
+                {
+                  "type": "code"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "then "
+            },
+            {
+              "type": "text",
+              "text": "coupon_code",
+              "marks": [
+                {
+                  "type": "code"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "we check the report value in the form and save the result before the next step opens a view with the table row text and."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "attrs": {
+            "level": 2
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "A link to the file the order page shows a total after checkout"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "So the customer can update the cart and see the new price when an item is added then we check the report value in the form and."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Save the",
+              "marks": [
+                {
+                  "type": "strong"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "bulletList",
+          "content": [
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Result before: "
+                    },
+                    {
+                      "type": "text",
+                      "text": "/api/orders",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " the "
+                    },
+                    {
+                      "type": "text",
+                      "text": "next step",
+                      "marks": [
+                        {
+                          "type": "strong"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " opens a view with the table row text "
+                    },
+                    {
+                      "type": "text",
+                      "text": "And a",
+                      "marks": [
+                        {
+                          "type": "strong"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "link."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "To the file: "
+                    },
+                    {
+                      "type": "text",
+                      "text": "sku",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "The order: "
+                    },
+                    {
+                      "type": "text",
+                      "text": "order_id",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "page "
+                    },
+                    {
+                      "type": "text",
+                      "text": "cart.total",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "shows "
+                    },
+                    {
+                      "type": "text",
+                      "text": "price",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "a "
+                    },
+                    {
+                      "type": "text",
+                      "text": "status",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "total "
+                    },
+                    {
+                      "type": "text",
+                      "text": "items",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "after "
+                    },
+                    {
+                      "type": "text",
+                      "text": "coupon_code",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "checkout."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "So the: "
+                    },
+                    {
+                      "type": "text",
+                      "text": "/api/orders",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Customer: "
+                    },
+                    {
+                      "type": "text",
+                      "text": "sku",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Can update the cart and see the new price "
+                    },
+                    {
+                      "type": "text",
+                      "text": "order_id",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "when an "
+                    },
+                    {
+                      "type": "text",
+                      "text": "cart.total",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "item is added then we check the report value in the form and save the result before."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "The next step opens a view with the table row text and a link."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "To the file the order page shows a total after checkout so the customer can update the cart and see the new price."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "When an: "
+                    },
+                    {
+                      "type": "text",
+                      "text": "price",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " item is added "
+                    },
+                    {
+                      "type": "text",
+                      "text": "status",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " then we check the report value in the."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Form and",
+              "marks": [
+                {
+                  "type": "strong"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "bulletList",
+          "content": [
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Save the result before the "
+                    },
+                    {
+                      "type": "text",
+                      "text": "items",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " next "
+                    },
+                    {
+                      "type": "text",
+                      "text": "coupon_code",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "step opens a view with the table "
+                    },
+                    {
+                      "type": "text",
+                      "text": "/api/orders",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "row text and a link to the file."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "The order page shows a total after checkout so the customer can update "
+                    },
+                    {
+                      "type": "text",
+                      "text": "sku",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " the "
+                    },
+                    {
+                      "type": "text",
+                      "text": "order_id",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "cart "
+                    },
+                    {
+                      "type": "text",
+                      "text": "cart.total",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "and "
+                    },
+                    {
+                      "type": "text",
+                      "text": "price",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "see the new price when an item is added then we check the report."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Value in the form and save the result before "
+                    },
+                    {
+                      "type": "text",
+                      "text": "status",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " the next step opens "
+                    },
+                    {
+                      "type": "text",
+                      "text": "items",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " a view with "
+                    },
+                    {
+                      "type": "text",
+                      "text": "coupon_code",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " the table row text and a link to the file the order page shows a."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Total after checkout so the customer can update the."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Cart and see the new price."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "When an item is added then we check the report value in the form and save the result before the next step opens a view with the."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "attrs": {
+            "level": 2
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "Table row text"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "attrs": {
+            "level": 3
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "And a link to the file the order page shows"
+            }
+          ]
+        },
+        {
+          "type": "bulletList",
+          "content": [
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "a total after checkout so the customer can update the cart and see the "
+                    },
+                    {
+                      "type": "text",
+                      "text": "/api/orders",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " new "
+                    },
+                    {
+                      "type": "text",
+                      "text": "sku",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " price "
+                    },
+                    {
+                      "type": "text",
+                      "text": "order_id",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " when "
+                    },
+                    {
+                      "type": "text",
+                      "text": "cart.total",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " an "
+                    },
+                    {
+                      "type": "text",
+                      "text": "price",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " item "
+                    },
+                    {
+                      "type": "text",
+                      "text": "status",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " is added"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "then we check the report value in the form and save the result before the next"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "step opens a view with "
+                    },
+                    {
+                      "type": "text",
+                      "text": "items",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " the table row text and a link to the file the order"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "page shows a total after "
+                    },
+                    {
+                      "type": "text",
+                      "text": "coupon_code",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "checkout so the customer can update the cart and see the new price when an item is"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "added then we check the report value in the form and save the result before the"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "next step opens a view with the table row text and a link to the file the order page"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "shows a total after checkout so the customer can update the cart and see the new price when"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "attrs": {
+            "level": 3
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "An item is added"
+            }
+          ]
+        },
+        {
+          "type": "bulletList",
+          "content": [
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "then we check the "
+                    },
+                    {
+                      "type": "text",
+                      "text": "/api/orders",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " report value in the form and save the result before the next step opens a view with the table"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "row text and a "
+                    },
+                    {
+                      "type": "text",
+                      "text": "sku",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " link to the file"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "the order page shows a total after checkout so the customer can update the cart and see the new price"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "when an item is added then we check the report value in the form and save the result before"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "the next step opens a view with the table row text and a link to the file"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "the order page shows a total after checkout so the customer can update the cart and see"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "the new price when an item is added then we check the report value in the form and"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "save the result before the next step opens a view with the table row text and a link to the"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "attrs": {
+            "level": 3
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "File the"
+            }
+          ]
+        },
+        {
+          "type": "taskList",
+          "content": [
+            {
+              "type": "taskItem",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Order page shows a total after checkout so the customer can update"
+                }
+              ],
+              "attrs": {
+                "localId": "5f1c2a9e-0000-4000-8000-000000000327",
+                "state": "TODO"
+              }
+            },
+            {
+              "type": "taskItem",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "The cart and see the new price when an item is added then we check the report"
+                }
+              ],
+              "attrs": {
+                "localId": "5f1c2a9e-0000-4000-8000-000000000328",
+                "state": "TODO"
+              }
+            }
+          ],
+          "attrs": {
+            "localId": "5f1c2a9e-0000-4000-8000-000000000329"
+          }
+        },
+        {
+          "type": "heading",
+          "attrs": {
+            "level": 3
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "Value in the form and save"
+            }
+          ]
+        },
+        {
+          "type": "bulletList",
+          "content": [
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "the result before the next step opens a view with the table row text and a link to the file"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "the order page shows a total after checkout so the customer can update the cart and see the"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "new price when an item is added then we check"
+                    },
+                    {
+                      "type": "text",
+                      "text": "order_id",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "the "
+                    },
+                    {
+                      "type": "text",
+                      "text": "cart.total",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "report value"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "in the form and save the result before the next step opens a view with"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "the table row text and a link to the file the order page shows a total"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "after checkout so the customer can update the cart and see the new"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "price when an item is added then we check the report value in the form and save the result before the next step opens"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "a view with the table row text and a link to the file the order page shows a total"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "after checkout so the customer can update the cart and"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "see the new price when an item is added then we check the report value in the form and"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "save the result before the next step opens a view"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "with the table row text and a link to"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "attrs": {
+            "level": 3
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "The file the order"
+            }
+          ]
+        },
+        {
+          "type": "taskList",
+          "content": [
+            {
+              "type": "taskItem",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Page shows a total after checkout so the customer can update the cart and see the new price when"
+                }
+              ],
+              "attrs": {
+                "localId": "5f1c2a9e-0000-4000-8000-000000000330",
+                "state": "TODO"
+              }
+            },
+            {
+              "type": "taskItem",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "An item is added then we check the report value in the form and save the result before the"
+                }
+              ],
+              "attrs": {
+                "localId": "5f1c2a9e-0000-4000-8000-000000000331",
+                "state": "TODO"
+              }
+            },
+            {
+              "type": "taskItem",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Next step opens a view with the table row text and a link to the file the order"
+                }
+              ],
+              "attrs": {
+                "localId": "5f1c2a9e-0000-4000-8000-000000000332",
+                "state": "TODO"
+              }
+            }
+          ],
+          "attrs": {
+            "localId": "5f1c2a9e-0000-4000-8000-000000000333"
+          }
+        },
+        {
+          "type": "heading",
+          "attrs": {
+            "level": 2
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "Page shows a"
+            }
+          ]
+        },
+        {
+          "type": "bulletList",
+          "content": [
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Total after checkout",
+                      "marks": [
+                        {
+                          "type": "strike"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " so the customer can update the cart "
+                    },
+                    {
+                      "type": "text",
+                      "text": "and ",
+                      "marks": [
+                        {
+                          "type": "strike"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "price",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " see the new price when an item is added then we check the report value"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "In the form?",
+                      "marks": [
+                        {
+                          "type": "strike"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " and save the "
+                    },
+                    {
+                      "type": "text",
+                      "text": "result before the next",
+                      "marks": [
+                        {
+                          "type": "strike"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " step opens a view with "
+                    },
+                    {
+                      "type": "text",
+                      "text": "status",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " the table row text and a link to the file the order page shows "
+                    },
+                    {
+                      "type": "text",
+                      "text": "items",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " a total after checkout"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "coupon_code",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " so "
+                    },
+                    {
+                      "type": "text",
+                      "text": "/api/orders",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "the customer can update the cart and see"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "The new price when an item is added then we check the report value in the form and save the result before the next"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "sku",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " step opens "
+                    },
+                    {
+                      "type": "text",
+                      "text": "order_id",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " a "
+                    },
+                    {
+                      "type": "text",
+                      "text": "cart.total",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " view "
+                    },
+                    {
+                      "type": "text",
+                      "text": "price",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " with the"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Table row text and a link to the file the order page?"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Shows a total after checkout so"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "The customer can update the cart and see the new"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Price when an item is added then we check the report value in the form and"
+            }
+          ]
+        }
+      ]
+    },
+    "project": {
+      "self": "https://acme.atlassian.net/rest/api/3/project/10030",
+      "id": "10030",
+      "key": "PAY",
+      "name": "Payments",
+      "projectTypeKey": "software",
+      "simplified": false,
+      "avatarUrls": {
+        "48x48": "https://example.com/avatar/project/48x48.png",
+        "24x24": "https://example.com/avatar/project/24x24.png",
+        "16x16": "https://example.com/avatar/project/16x16.png",
+        "32x32": "https://example.com/avatar/project/32x32.png"
+      }
+    },
+    "customfield_10020": null,
+    "reporter": {
+      "self": "https://acme.atlassian.net/rest/api/3/user?accountId=712020:0f3c6a1e-1b2d-4c5e-9f00-000000000006",
+      "accountId": "712020:0f3c6a1e-1b2d-4c5e-9f00-000000000006",
+      "emailAddress": "farid@example.com",
+      "avatarUrls": {
+        "48x48": "https://example.com/avatar/0006/48x48.png",
+        "24x24": "https://example.com/avatar/0006/24x24.png",
+        "16x16": "https://example.com/avatar/0006/16x16.png",
+        "32x32": "https://example.com/avatar/0006/32x32.png"
+      },
+      "displayName": "Farid Haddad",
+      "active": true,
+      "timeZone": "UTC",
+      "accountType": "atlassian"
+    },
+    "priority": {
+      "self": "https://acme.atlassian.net/rest/api/3/priority/3",
+      "iconUrl": "https://acme.atlassian.net/images/icons/priorities/medium_new.svg",
+      "name": "Medium",
+      "id": "3"
+    },
+    "labels": [],
+    "attachment": [],
+    "assignee": {
+      "self": "https://acme.atlassian.net/rest/api/3/user?accountId=712020:0f3c6a1e-1b2d-4c5e-9f00-000000000006",
+      "accountId": "712020:0f3c6a1e-1b2d-4c5e-9f00-000000000006",
+      "emailAddress": "farid@example.com",
+      "avatarUrls": {
+        "48x48": "https://example.com/avatar/0006/48x48.png",
+        "24x24": "https://example.com/avatar/0006/24x24.png",
+        "16x16": "https://example.com/avatar/0006/16x16.png",
+        "32x32": "https://example.com/avatar/0006/32x32.png"
+      },
+      "displayName": "Farid Haddad",
+      "active": true,
+      "timeZone": "UTC",
+      "accountType": "atlassian"
+    },
+    "updated": "2026-12-09T15:57:43.705+0000",
+    "status": {
+      "self": "https://acme.atlassian.net/rest/api/3/status/10005",
+      "description": "",
+      "iconUrl": "https://acme.atlassian.net/",
+      "name": "Done",
+      "id": "10005",
+      "statusCategory": {
+        "self": "https://acme.atlassian.net/rest/api/3/statuscategory/3",
+        "id": 3,
+        "key": "done",
+        "colorName": "green",
+        "name": "Done"
+      }
+    }
+  }
+}

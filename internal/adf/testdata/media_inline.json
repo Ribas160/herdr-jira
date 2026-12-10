@@ -1,0 +1,18 @@
+{
+  "width": 60,
+  "attachments": [
+    {"id": "10010", "filename": "search-api-v2.pdf", "mimeType": "application/pdf", "created": "2026-11-03T09:00:00Z"}
+  ],
+  "mediaIDs": {"7d0e4b52-0000-4000-8000-000000000010": "10010"},
+  "doc": {
+    "type": "doc",
+    "version": 1,
+    "content": [
+      {"type": "paragraph", "content": [
+        {"type": "text", "text": "The spec is attached: "},
+        {"type": "mediaInline", "attrs": {"type": "file", "id": "7d0e4b52-0000-4000-8000-000000000010", "collection": ""}},
+        {"type": "text", "text": " read section 2 first."}
+      ]}
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "self": "https://acme.atlassian.net/rest/api/3/project/search?startAt=0&maxResults=2",
+  "nextPage": "https://acme.atlassian.net/rest/api/3/project/search?startAt=2&maxResults=2",
+  "maxResults": 2,
+  "startAt": 0,
+  "total": 3,
+  "isLast": false,
+  "values": [
+    {"id": "10001", "key": "BILL", "name": "Billing", "projectTypeKey": "software", "simplified": false},
+    {"id": "10003", "key": "OPS", "name": "Operations", "projectTypeKey": "software", "simplified": true}
+  ]
+}

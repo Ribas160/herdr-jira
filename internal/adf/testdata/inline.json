@@ -1,0 +1,53 @@
+{
+  "width": 40,
+  "doc": {
+    "type": "doc",
+    "version": 1,
+    "content": [
+      {"type": "paragraph", "content": [
+        {"type": "text", "text": "Plain, "},
+        {"type": "text", "text": "strong", "marks": [{"type": "strong"}]},
+        {"type": "text", "text": ", "},
+        {"type": "text", "text": "em", "marks": [{"type": "em"}]},
+        {"type": "text", "text": ", "},
+        {"type": "text", "text": "both", "marks": [{"type": "strong"}, {"type": "em"}]},
+        {"type": "text", "text": ", "},
+        {"type": "text", "text": "struck", "marks": [{"type": "strike"}]},
+        {"type": "text", "text": ", "},
+        {"type": "text", "text": "underlined", "marks": [{"type": "underline"}]},
+        {"type": "text", "text": " and "},
+        {"type": "text", "text": "inline code", "marks": [{"type": "code"}]},
+        {"type": "text", "text": "."}
+      ]},
+      {"type": "paragraph", "content": [
+        {"type": "text", "text": "A bold run that keeps its style across the line break", "marks": [{"type": "strong"}]},
+        {"type": "text", "text": " then"},
+        {"type": "text", "text": "glued", "marks": [{"type": "code"}]},
+        {"type": "text", "text": "words stay together."}
+      ]},
+      {"type": "paragraph", "content": [
+        {"type": "text", "text": "Spec: "},
+        {"type": "text", "text": "Search API v2", "marks": [{"type": "link", "attrs": {"href": "https://acme.atlassian.net/wiki/x/AbC12"}}]},
+        {"type": "text", "text": " and "},
+        {"type": "text", "text": "https://example.com/docs", "marks": [{"type": "link", "attrs": {"href": "https://example.com/docs"}}]}
+      ]},
+      {"type": "paragraph", "content": [
+        {"type": "mention", "attrs": {"id": "000000:0000-0001", "text": "@Bob K"}},
+        {"type": "text", "text": " can you check "},
+        {"type": "mention", "attrs": {"id": "000000:0000-0002", "text": "Carol N"}},
+        {"type": "text", "text": " "},
+        {"type": "emoji", "attrs": {"shortName": ":thumbsup:", "id": "1f44d", "text": "👍"}},
+        {"type": "hardBreak"},
+        {"type": "text", "text": "Due "},
+        {"type": "date", "attrs": {"timestamp": "1767225600000"}},
+        {"type": "text", "text": " status "},
+        {"type": "status", "attrs": {"text": "In review", "color": "blue", "localId": "s1"}},
+        {"type": "hardBreak"},
+        {"type": "inlineCard", "attrs": {"url": "https://acme.atlassian.net/browse/SHOP-1100"}}
+      ]},
+      {"type": "paragraph", "content": [
+        {"type": "text", "text": "averyveryverylongwordthatcannotfitonasinglelineatall"}
+      ]}
+    ]
+  }
+}

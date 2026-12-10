@@ -1,0 +1,28 @@
+{
+  "width": 50,
+  "doc": {
+    "type": "doc",
+    "version": 1,
+    "content": [
+      {"type": "table", "content": [
+        {"type": "tableRow", "content": [
+          {"type": "tableHeader", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "Field"}]}]},
+          {"type": "tableHeader", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "Description"}]}]},
+          {"type": "tableHeader", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "Example"}]}]}
+        ]},
+        {"type": "tableRow", "content": [
+          {"type": "tableCell", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "availability", "marks": [{"type": "code"}]}]}]},
+          {"type": "tableCell", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "Filters products by their stock level across every warehouse of the shop"}]}]},
+          {"type": "tableCell", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "in_stock"}]}]}
+        ]},
+        {"type": "tableRow", "content": [
+          {"type": "tableCell", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "sort"}]}]},
+          {"type": "tableCell", "content": [{"type": "bulletList", "content": [
+            {"type": "listItem", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "updated"}]}]},
+            {"type": "listItem", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "price"}]}]}
+          ]}]}
+        ]}
+      ]}
+    ]
+  }
+}

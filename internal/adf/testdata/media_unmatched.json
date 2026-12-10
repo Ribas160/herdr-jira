@@ -1,0 +1,19 @@
+{
+  "width": 60,
+  "attachments": [
+    {"id": "10040", "filename": "other.png", "mimeType": "image/png", "created": "2026-11-04T09:00:00Z"}
+  ],
+  "mediaIDs": {"7d0e4b52-0000-4000-8000-000000000041": "99999"},
+  "doc": {
+    "type": "doc",
+    "version": 1,
+    "content": [
+      {"type": "mediaSingle", "content": [
+        {"type": "media", "attrs": {"type": "file", "id": "7d0e4b52-0000-4000-8000-000000000040", "alt": "missing.png", "collection": "", "width": 400, "height": 300}}
+      ]},
+      {"type": "mediaGroup", "content": [
+        {"type": "media", "attrs": {"type": "file", "id": "7d0e4b52-0000-4000-8000-000000000041", "collection": ""}}
+      ]}
+    ]
+  }
+}

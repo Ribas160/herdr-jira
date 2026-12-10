@@ -1,0 +1,60 @@
+{
+  "width": 60,
+  "attachments": [
+    {"id": "10001", "filename": "checkout-error.png", "mimeType": "image/png", "created": "2026-11-02T10:00:00Z"}
+  ],
+  "doc": {
+    "type": "doc",
+    "version": 1,
+    "content": [
+      {"type": "heading", "attrs": {"level": 1}, "content": [{"type": "text", "text": "Availability filter"}]},
+      {"type": "heading", "attrs": {"level": 2}, "content": [{"type": "text", "text": "Context"}]},
+      {"type": "paragraph", "content": [{"type": "text", "text": "Customers filter by stock in the mobile app, but product search ignores availability."}]},
+      {"type": "paragraph"},
+      {"type": "heading", "attrs": {"level": 3}, "content": [{"type": "text", "text": "Steps"}]},
+      {"type": "bulletList", "content": [
+        {"type": "listItem", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "open the search page"}]}]},
+        {"type": "listItem", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "pick a category"}]}]}
+      ]},
+      {"type": "orderedList", "attrs": {"order": 3}, "content": [
+        {"type": "listItem", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "filter by in stock"}]}]},
+        {"type": "listItem", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "compare the counts"}]}]}
+      ]},
+      {"type": "heading", "attrs": {"level": 2}, "content": [{"type": "text", "text": "Acceptance criteria"}]},
+      {"type": "taskList", "attrs": {"localId": "t1"}, "content": [
+        {"type": "taskItem", "attrs": {"localId": "t2", "state": "DONE"}, "content": [{"type": "text", "text": "values in_stock, preorder, out_of_stock"}]},
+        {"type": "taskItem", "attrs": {"localId": "t3", "state": "TODO"}, "content": [{"type": "text", "text": "uses branch stock from inventory-api"}]},
+        {"type": "taskList", "attrs": {"localId": "t4"}, "content": [
+          {"type": "taskItem", "attrs": {"localId": "t5", "state": "DONE"}, "content": [{"type": "text", "text": "nested task"}]}
+        ]}
+      ]},
+      {"type": "codeBlock", "attrs": {"language": "go"}, "content": [{"type": "text", "text": "func total(items []Item) int {\n\treturn len(items)\n}\nGET /v2/search?q=phone&availability=in_stock&sort=updated&page=2\n"}]},
+      {"type": "blockquote", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "uses branch stock from inventory-api, see "}, {"type": "text", "text": "stock_level", "marks": [{"type": "code"}]}]}]},
+      {"type": "panel", "attrs": {"panelType": "info"}, "content": [{"type": "paragraph", "content": [{"type": "text", "text": "Release after the pricing API ships."}]}]},
+      {"type": "rule"},
+      {"type": "table", "attrs": {"layout": "default"}, "content": [
+        {"type": "tableRow", "content": [
+          {"type": "tableHeader", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "Value"}]}]},
+          {"type": "tableHeader", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "Count"}]}]}
+        ]},
+        {"type": "tableRow", "content": [
+          {"type": "tableCell", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "in_stock"}]}]},
+          {"type": "tableCell", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "120"}]}]}
+        ]},
+        {"type": "tableRow", "content": [
+          {"type": "tableCell", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "preorder"}]}]},
+          {"type": "tableCell", "content": [{"type": "paragraph"}]}
+        ]}
+      ]},
+      {"type": "paragraph", "content": [{"type": "text", "text": "Error seen on checkout after filtering:"}]},
+      {"type": "mediaSingle", "attrs": {"layout": "center", "width": 640, "widthType": "pixel"}, "content": [
+        {"type": "media", "attrs": {"type": "file", "id": "7d0e4b52-0000-4000-8000-000000000001", "alt": "checkout-error.png", "collection": "", "width": 1280, "height": 720}},
+        {"type": "caption", "content": [{"type": "text", "text": "checkout after the filter"}]}
+      ]},
+      {"type": "expand", "attrs": {"title": "Logs"}, "content": [
+        {"type": "paragraph", "content": [{"type": "text", "text": "search took 1.2s"}]},
+        {"type": "nestedExpand", "attrs": {"title": "Raw"}, "content": [{"type": "paragraph", "content": [{"type": "text", "text": "status=200"}]}]}
+      ]}
+    ]
+  }
+}

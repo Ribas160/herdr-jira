@@ -1,0 +1,10 @@
+{
+  "self": "https://acme.atlassian.net/rest/api/3/user?accountId=712020:0f3c6a1e-1b2d-4c5e-9f00-000000000001",
+  "accountId": "712020:0f3c6a1e-1b2d-4c5e-9f00-000000000001",
+  "accountType": "atlassian",
+  "emailAddress": "alice@example.com",
+  "displayName": "Alice Moreau",
+  "active": true,
+  "timeZone": "UTC",
+  "locale": "en_US"
+}

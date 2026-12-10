@@ -1,0 +1,257 @@
+[
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/user?accountId=557058:0f3c6a1e-1b2d-4c5e-9f00-000000000a07",
+    "accountId": "557058:0f3c6a1e-1b2d-4c5e-9f00-000000000a07",
+    "accountType": "app",
+    "emailAddress": "app-7@example.com",
+    "avatarUrls": {
+      "48x48": "https://example.com/avatar/0a07/48x48.png",
+      "24x24": "https://example.com/avatar/0a07/24x24.png",
+      "16x16": "https://example.com/avatar/0a07/16x16.png",
+      "32x32": "https://example.com/avatar/0a07/32x32.png"
+    },
+    "displayName": "Example Automation",
+    "active": true,
+    "timeZone": "UTC",
+    "locale": "en_US",
+    "guest": false
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/user?accountId=712020:0f3c6a1e-1b2d-4c5e-9f00-000000000008",
+    "accountId": "712020:0f3c6a1e-1b2d-4c5e-9f00-000000000008",
+    "accountType": "atlassian",
+    "emailAddress": "greta@example.com",
+    "avatarUrls": {
+      "48x48": "https://example.com/avatar/0008/48x48.png",
+      "24x24": "https://example.com/avatar/0008/24x24.png",
+      "16x16": "https://example.com/avatar/0008/16x16.png",
+      "32x32": "https://example.com/avatar/0008/32x32.png"
+    },
+    "displayName": "Greta Novak",
+    "active": true,
+    "timeZone": "UTC",
+    "locale": "en_US",
+    "guest": false
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/user?accountId=712020:0f3c6a1e-1b2d-4c5e-9f00-000000000009",
+    "accountId": "712020:0f3c6a1e-1b2d-4c5e-9f00-000000000009",
+    "accountType": "atlassian",
+    "emailAddress": "hugo@example.com",
+    "avatarUrls": {
+      "48x48": "https://example.com/avatar/0009/48x48.png",
+      "24x24": "https://example.com/avatar/0009/24x24.png",
+      "16x16": "https://example.com/avatar/0009/16x16.png",
+      "32x32": "https://example.com/avatar/0009/32x32.png"
+    },
+    "displayName": "Hugo Brandt",
+    "active": true,
+    "timeZone": "UTC",
+    "locale": "en_US",
+    "guest": false
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/user?accountId=557058:0f3c6a1e-1b2d-4c5e-9f00-000000000a0a",
+    "accountId": "557058:0f3c6a1e-1b2d-4c5e-9f00-000000000a0a",
+    "accountType": "app",
+    "emailAddress": "app-10@example.com",
+    "avatarUrls": {
+      "48x48": "https://example.com/avatar/0a0a/48x48.png",
+      "24x24": "https://example.com/avatar/0a0a/24x24.png",
+      "16x16": "https://example.com/avatar/0a0a/16x16.png",
+      "32x32": "https://example.com/avatar/0a0a/32x32.png"
+    },
+    "displayName": "Example Integration",
+    "active": true,
+    "timeZone": "UTC",
+    "locale": "en_US",
+    "guest": false
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/user?accountId=712020:0f3c6a1e-1b2d-4c5e-9f00-000000000011",
+    "accountId": "712020:0f3c6a1e-1b2d-4c5e-9f00-000000000011",
+    "accountType": "atlassian",
+    "emailAddress": "ines@example.com",
+    "avatarUrls": {
+      "48x48": "https://example.com/avatar/0011/48x48.png",
+      "24x24": "https://example.com/avatar/0011/24x24.png",
+      "16x16": "https://example.com/avatar/0011/16x16.png",
+      "32x32": "https://example.com/avatar/0011/32x32.png"
+    },
+    "displayName": "Ines Duarte",
+    "active": true,
+    "timeZone": "UTC",
+    "locale": "en_US",
+    "guest": false
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/user?accountId=712020:0f3c6a1e-1b2d-4c5e-9f00-000000000012",
+    "accountId": "712020:0f3c6a1e-1b2d-4c5e-9f00-000000000012",
+    "accountType": "atlassian",
+    "emailAddress": "jonas@example.com",
+    "avatarUrls": {
+      "48x48": "https://example.com/avatar/0012/48x48.png",
+      "24x24": "https://example.com/avatar/0012/24x24.png",
+      "16x16": "https://example.com/avatar/0012/16x16.png",
+      "32x32": "https://example.com/avatar/0012/32x32.png"
+    },
+    "displayName": "Jonas Weber",
+    "active": true,
+    "timeZone": "UTC",
+    "locale": "en_US",
+    "guest": false
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/user?accountId=557058:0f3c6a1e-1b2d-4c5e-9f00-000000000a0d",
+    "accountId": "557058:0f3c6a1e-1b2d-4c5e-9f00-000000000a0d",
+    "accountType": "app",
+    "emailAddress": "app-13@example.com",
+    "avatarUrls": {
+      "48x48": "https://example.com/avatar/0a0d/48x48.png",
+      "24x24": "https://example.com/avatar/0a0d/24x24.png",
+      "16x16": "https://example.com/avatar/0a0d/16x16.png",
+      "32x32": "https://example.com/avatar/0a0d/32x32.png"
+    },
+    "displayName": "Example Assistant",
+    "active": true,
+    "timeZone": "UTC",
+    "locale": "en_US",
+    "guest": false
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/user?accountId=557058:0f3c6a1e-1b2d-4c5e-9f00-000000000a0e",
+    "accountId": "557058:0f3c6a1e-1b2d-4c5e-9f00-000000000a0e",
+    "accountType": "app",
+    "emailAddress": "app-14@example.com",
+    "avatarUrls": {
+      "48x48": "https://example.com/avatar/0a0e/48x48.png",
+      "24x24": "https://example.com/avatar/0a0e/24x24.png",
+      "16x16": "https://example.com/avatar/0a0e/16x16.png",
+      "32x32": "https://example.com/avatar/0a0e/32x32.png"
+    },
+    "displayName": "Example Analytics",
+    "active": true,
+    "timeZone": "UTC",
+    "locale": "en_US",
+    "guest": false
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/user?accountId=557058:0f3c6a1e-1b2d-4c5e-9f00-000000000a0f",
+    "accountId": "557058:0f3c6a1e-1b2d-4c5e-9f00-000000000a0f",
+    "accountType": "app",
+    "emailAddress": "app-15@example.com",
+    "avatarUrls": {
+      "48x48": "https://example.com/avatar/0a0f/48x48.png",
+      "24x24": "https://example.com/avatar/0a0f/24x24.png",
+      "16x16": "https://example.com/avatar/0a0f/16x16.png",
+      "32x32": "https://example.com/avatar/0a0f/32x32.png"
+    },
+    "displayName": "Example Sync",
+    "active": true,
+    "timeZone": "UTC",
+    "locale": "en_US",
+    "guest": false
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/user?accountId=557058:0f3c6a1e-1b2d-4c5e-9f00-000000000a10",
+    "accountId": "557058:0f3c6a1e-1b2d-4c5e-9f00-000000000a10",
+    "accountType": "app",
+    "emailAddress": "app-16@example.com",
+    "avatarUrls": {
+      "48x48": "https://example.com/avatar/0a10/48x48.png",
+      "24x24": "https://example.com/avatar/0a10/24x24.png",
+      "16x16": "https://example.com/avatar/0a10/16x16.png",
+      "32x32": "https://example.com/avatar/0a10/32x32.png"
+    },
+    "displayName": "Example Workflow Bot",
+    "active": true,
+    "timeZone": "UTC",
+    "locale": "en_US",
+    "guest": false
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/user?accountId=557058:0f3c6a1e-1b2d-4c5e-9f00-000000000a11",
+    "accountId": "557058:0f3c6a1e-1b2d-4c5e-9f00-000000000a11",
+    "accountType": "app",
+    "emailAddress": "app-17@example.com",
+    "avatarUrls": {
+      "48x48": "https://example.com/avatar/0a11/48x48.png",
+      "24x24": "https://example.com/avatar/0a11/24x24.png",
+      "16x16": "https://example.com/avatar/0a11/16x16.png",
+      "32x32": "https://example.com/avatar/0a11/32x32.png"
+    },
+    "displayName": "Example Reporter",
+    "active": true,
+    "timeZone": "UTC",
+    "locale": "en_US",
+    "guest": false
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/user?accountId=712020:0f3c6a1e-1b2d-4c5e-9f00-000000000004",
+    "accountId": "712020:0f3c6a1e-1b2d-4c5e-9f00-000000000004",
+    "accountType": "atlassian",
+    "emailAddress": "dan@example.com",
+    "avatarUrls": {
+      "48x48": "https://example.com/avatar/0004/48x48.png",
+      "24x24": "https://example.com/avatar/0004/24x24.png",
+      "16x16": "https://example.com/avatar/0004/16x16.png",
+      "32x32": "https://example.com/avatar/0004/32x32.png"
+    },
+    "displayName": "Dan Ortega",
+    "active": true,
+    "timeZone": "UTC",
+    "locale": "en_US",
+    "guest": false
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/user?accountId=712020:0f3c6a1e-1b2d-4c5e-9f00-000000000018",
+    "accountId": "712020:0f3c6a1e-1b2d-4c5e-9f00-000000000018",
+    "accountType": "atlassian",
+    "emailAddress": "kira@example.com",
+    "avatarUrls": {
+      "48x48": "https://example.com/avatar/0018/48x48.png",
+      "24x24": "https://example.com/avatar/0018/24x24.png",
+      "16x16": "https://example.com/avatar/0018/16x16.png",
+      "32x32": "https://example.com/avatar/0018/32x32.png"
+    },
+    "displayName": "Kira Petrov",
+    "active": true,
+    "timeZone": "UTC",
+    "locale": "en_US",
+    "guest": false
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/user?accountId=557058:0f3c6a1e-1b2d-4c5e-9f00-000000000a13",
+    "accountId": "557058:0f3c6a1e-1b2d-4c5e-9f00-000000000a13",
+    "accountType": "app",
+    "emailAddress": "app-19@example.com",
+    "avatarUrls": {
+      "48x48": "https://example.com/avatar/0a13/48x48.png",
+      "24x24": "https://example.com/avatar/0a13/24x24.png",
+      "16x16": "https://example.com/avatar/0a13/16x16.png",
+      "32x32": "https://example.com/avatar/0a13/32x32.png"
+    },
+    "displayName": "Example Importer",
+    "active": true,
+    "timeZone": "UTC",
+    "locale": "en_US",
+    "guest": false
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/user?accountId=557058:0f3c6a1e-1b2d-4c5e-9f00-000000000a14",
+    "accountId": "557058:0f3c6a1e-1b2d-4c5e-9f00-000000000a14",
+    "accountType": "app",
+    "emailAddress": "app-20@example.com",
+    "avatarUrls": {
+      "48x48": "https://example.com/avatar/0a14/48x48.png",
+      "24x24": "https://example.com/avatar/0a14/24x24.png",
+      "16x16": "https://example.com/avatar/0a14/16x16.png",
+      "32x32": "https://example.com/avatar/0a14/32x32.png"
+    },
+    "displayName": "Example Helper",
+    "active": true,
+    "timeZone": "UTC",
+    "locale": "en_US",
+    "guest": false
+  }
+]

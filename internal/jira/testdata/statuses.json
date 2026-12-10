@@ -1,0 +1,13 @@
+[
+  {"id": "10000", "name": "To Do", "statusCategory": {"id": 2, "key": "new", "name": "To Do"}},
+  {"id": "3", "name": "In Progress", "statusCategory": {"id": 4, "key": "indeterminate", "name": "In Progress"}},
+  {"id": "10001", "name": "Done", "statusCategory": {"id": 3, "key": "done", "name": "Done"}},
+  {"id": "10010", "name": "In Review", "statusCategory": {"id": 4, "key": "indeterminate", "name": "In Progress"}, "scope": {"type": "PROJECT", "project": {"id": "10000"}}},
+  {"id": "10011", "name": "In Review", "statusCategory": {"id": 3, "key": "done", "name": "Done"}, "scope": {"type": "PROJECT", "project": {"id": "10001"}}},
+  {"id": "10012", "name": "In Review", "statusCategory": {"id": 4, "key": "indeterminate", "name": "In Progress"}, "scope": {"type": "PROJECT", "project": {"id": "10002"}}},
+  {"id": "10020", "name": "Blocked", "statusCategory": {"id": 2, "key": "new", "name": "To Do"}, "scope": {"type": "PROJECT", "project": {"id": "10000"}}},
+  {"id": "10021", "name": "Blocked", "statusCategory": {"id": 3, "key": "done", "name": "Done"}, "scope": {"type": "PROJECT", "project": {"id": "10001"}}},
+  {"id": "10030", "name": "QA", "statusCategory": {"id": 2, "key": "new", "name": "To Do"}, "scope": {"type": "PROJECT", "project": {"id": "10000"}}},
+  {"id": "10031", "name": "QA", "statusCategory": {"id": 4, "key": "indeterminate", "name": "In Progress"}, "scope": {"type": "PROJECT", "project": {"id": "10001"}}},
+  {"id": "10040", "name": "Parked", "statusCategory": {"id": 1, "key": "undefined", "name": "No Category"}}
+]

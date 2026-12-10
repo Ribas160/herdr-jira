@@ -1,0 +1,361 @@
+{
+  "expand": "renderedFields,names,schema,operations,editmeta,changelog,versionedRepresentations",
+  "id": "38427",
+  "self": "https://acme.atlassian.net/rest/api/3/issue/38427",
+  "key": "BILL-564",
+  "renderedFields": {
+    "summary": null,
+    "issuetype": null,
+    "created": "12/Oct/2026 12:52",
+    "description": "<p>a link to the file the order page shows a total after checkout so the customer:</p>\n\n<p>can update the cart and see the:</p>\n\n<ol>\n\t<li>new price when an item is added then we check the report value in the form and save the result before the next step opens?</li>\n\t<li>a view with the table row text and a link to the file the order page shows a total after checkout.</li>\n\t<li>so the customer can update the cart and see the new price when an item is added then we check the report value in the form and save the result before the</li>\n\t<li>next.<span class=\"nobr\"><a href=\"/rest/api/3/attachment/content/23995\" title=\"step opens a view with the table row text\" data-attachment-type=\"file\" data-attachment-name=\"page-3.html\" data-media-services-type=\"file\" data-media-services-id=\"5f1c2a9e-0000-4000-8000-000000000312\" rel=\"noreferrer\">page-3.html<sup><img class=\"rendericon\" src=\"/images/icons/link_attachment_7.gif\" height=\"7\" width=\"7\" align=\"absmiddle\" alt=\"\" border=\"0\" /></sup></a></span></li>\n</ol>\n\n\n<p><span class=\"image-wrap\" style=\"\"><img src=\"https://acme.atlassian.net/rest/api/3/attachment/content/24039\" alt=\"screenshot-4.png\" width=\"602\" style=\"border: 0px solid black\" /></span></p>",
+    "project": null,
+    "customfield_10020": null,
+    "reporter": null,
+    "priority": null,
+    "labels": null,
+    "attachment": [
+      {
+        "self": "https://acme.atlassian.net/rest/api/3/attachment/23995",
+        "id": "23995",
+        "filename": "page-3.html",
+        "author": {
+          "self": "https://acme.atlassian.net/rest/api/3/user?accountId=712020:0f3c6a1e-1b2d-4c5e-9f00-000000000004",
+          "accountId": "712020:0f3c6a1e-1b2d-4c5e-9f00-000000000004",
+          "emailAddress": "dan@example.com",
+          "avatarUrls": {
+            "48x48": "https://example.com/avatar/0004/48x48.png",
+            "24x24": "https://example.com/avatar/0004/24x24.png",
+            "16x16": "https://example.com/avatar/0004/16x16.png",
+            "32x32": "https://example.com/avatar/0004/32x32.png"
+          },
+          "displayName": "Dan Ortega",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "created": "12/Oct/2026 12:53",
+        "size": "34 kB",
+        "mimeType": "text/html",
+        "content": "https://acme.atlassian.net/rest/api/3/attachment/content/23995",
+        "thumbnail": "https://acme.atlassian.net/rest/api/3/attachment/thumbnail/23995"
+      },
+      {
+        "self": "https://acme.atlassian.net/rest/api/3/attachment/24039",
+        "id": "24039",
+        "filename": "screenshot-4.png",
+        "author": {
+          "self": "https://acme.atlassian.net/rest/api/3/user?accountId=712020:0f3c6a1e-1b2d-4c5e-9f00-000000000004",
+          "accountId": "712020:0f3c6a1e-1b2d-4c5e-9f00-000000000004",
+          "emailAddress": "dan@example.com",
+          "avatarUrls": {
+            "48x48": "https://example.com/avatar/0004/48x48.png",
+            "24x24": "https://example.com/avatar/0004/24x24.png",
+            "16x16": "https://example.com/avatar/0004/16x16.png",
+            "32x32": "https://example.com/avatar/0004/32x32.png"
+          },
+          "displayName": "Dan Ortega",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "created": "20/Oct/2026 07:16",
+        "size": "129 kB",
+        "mimeType": "image/png",
+        "content": "https://acme.atlassian.net/rest/api/3/attachment/content/24039",
+        "thumbnail": "https://acme.atlassian.net/rest/api/3/attachment/thumbnail/24039"
+      }
+    ],
+    "assignee": null,
+    "updated": "25/Oct/2026 07:28",
+    "status": null
+  },
+  "fields": {
+    "summary": "Show delivery estimate in the order summary",
+    "issuetype": {
+      "self": "https://acme.atlassian.net/rest/api/3/issuetype/10005",
+      "id": "10005",
+      "description": "",
+      "iconUrl": "https://acme.atlassian.net/rest/api/2/universal_avatar/view/type/issuetype/avatar/10318?size=medium",
+      "name": "Task",
+      "subtask": false,
+      "avatarId": 10318,
+      "hierarchyLevel": 0
+    },
+    "created": "2026-10-12T12:52:55.171+0000",
+    "description": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "and a link to the file the order page shows a total after checkout so the customer:"
+            },
+            {
+              "type": "hardBreak"
+            },
+            {
+              "type": "hardBreak"
+            },
+            {
+              "type": "text",
+              "text": "can update the cart and see the:"
+            }
+          ],
+          "attrs": {
+            "localId": "5f1c2a9e-0000-4000-8000-000000000313"
+          }
+        },
+        {
+          "type": "orderedList",
+          "attrs": {
+            "order": 1,
+            "localId": "5f1c2a9e-0000-4000-8000-000000000314"
+          },
+          "content": [
+            {
+              "type": "listItem",
+              "attrs": {
+                "localId": "5f1c2a9e-0000-4000-8000-000000000315"
+              },
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "new price when an item is added then we check the report value in the form and save the result before the next step opens?"
+                    }
+                  ],
+                  "attrs": {
+                    "localId": "5f1c2a9e-0000-4000-8000-000000000316"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "attrs": {
+                "localId": "5f1c2a9e-0000-4000-8000-000000000317"
+              },
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "a view with the table row text and a link to the file the order page shows a total after checkout."
+                    }
+                  ],
+                  "attrs": {
+                    "localId": "5f1c2a9e-0000-4000-8000-000000000318"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "attrs": {
+                "localId": "5f1c2a9e-0000-4000-8000-000000000319"
+              },
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "so the customer can update the cart and see the new price when an item is added then we check the report value in the form and save the result before the"
+                    }
+                  ],
+                  "attrs": {
+                    "localId": "5f1c2a9e-0000-4000-8000-000000000320"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "attrs": {
+                "localId": "5f1c2a9e-0000-4000-8000-000000000321"
+              },
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "next."
+                    },
+                    {
+                      "type": "mediaInline",
+                      "attrs": {
+                        "id": "5f1c2a9e-0000-4000-8000-000000000312",
+                        "collection": "",
+                        "type": "file",
+                        "localId": "5f1c2a9e-0000-4000-8000-000000000322"
+                      }
+                    },
+                    {
+                      "type": "text",
+                      "text": " "
+                    },
+                    {
+                      "type": "hardBreak"
+                    }
+                  ],
+                  "attrs": {
+                    "localId": "5f1c2a9e-0000-4000-8000-000000000323"
+                  }
+                },
+                {
+                  "type": "mediaSingle",
+                  "attrs": {
+                    "width": 602,
+                    "widthType": "pixel",
+                    "localId": "5f1c2a9e-0000-4000-8000-000000000324",
+                    "layout": "align-start"
+                  },
+                  "content": [
+                    {
+                      "type": "media",
+                      "attrs": {
+                        "type": "file",
+                        "id": "5f1c2a9e-0000-4000-8000-000000000325",
+                        "alt": "screenshot-4.png",
+                        "collection": "",
+                        "localId": "5f1c2a9e-0000-4000-8000-000000000326",
+                        "height": 407,
+                        "width": 999
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "project": {
+      "self": "https://acme.atlassian.net/rest/api/3/project/10014",
+      "id": "10014",
+      "key": "BILL",
+      "name": "Billing",
+      "projectTypeKey": "software",
+      "simplified": false,
+      "avatarUrls": {
+        "48x48": "https://example.com/avatar/project/48x48.png",
+        "24x24": "https://example.com/avatar/project/24x24.png",
+        "16x16": "https://example.com/avatar/project/16x16.png",
+        "32x32": "https://example.com/avatar/project/32x32.png"
+      }
+    },
+    "customfield_10020": null,
+    "reporter": {
+      "self": "https://acme.atlassian.net/rest/api/3/user?accountId=712020:0f3c6a1e-1b2d-4c5e-9f00-000000000005",
+      "accountId": "712020:0f3c6a1e-1b2d-4c5e-9f00-000000000005",
+      "emailAddress": "eva@example.com",
+      "avatarUrls": {
+        "48x48": "https://example.com/avatar/0005/48x48.png",
+        "24x24": "https://example.com/avatar/0005/24x24.png",
+        "16x16": "https://example.com/avatar/0005/16x16.png",
+        "32x32": "https://example.com/avatar/0005/32x32.png"
+      },
+      "displayName": "Eva Lindqvist",
+      "active": true,
+      "timeZone": "UTC",
+      "accountType": "atlassian"
+    },
+    "priority": {
+      "self": "https://acme.atlassian.net/rest/api/3/priority/2",
+      "iconUrl": "https://acme.atlassian.net/images/icons/priorities/high_new.svg",
+      "name": "High",
+      "id": "2"
+    },
+    "labels": [],
+    "attachment": [
+      {
+        "self": "https://acme.atlassian.net/rest/api/3/attachment/23995",
+        "id": "23995",
+        "filename": "page-3.html",
+        "author": {
+          "self": "https://acme.atlassian.net/rest/api/3/user?accountId=712020:0f3c6a1e-1b2d-4c5e-9f00-000000000004",
+          "accountId": "712020:0f3c6a1e-1b2d-4c5e-9f00-000000000004",
+          "emailAddress": "dan@example.com",
+          "avatarUrls": {
+            "48x48": "https://example.com/avatar/0004/48x48.png",
+            "24x24": "https://example.com/avatar/0004/24x24.png",
+            "16x16": "https://example.com/avatar/0004/16x16.png",
+            "32x32": "https://example.com/avatar/0004/32x32.png"
+          },
+          "displayName": "Dan Ortega",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "created": "2026-10-12T12:53:17.282+0000",
+        "size": 35199,
+        "mimeType": "text/html",
+        "content": "https://acme.atlassian.net/rest/api/3/attachment/content/23995",
+        "thumbnail": "https://acme.atlassian.net/rest/api/3/attachment/thumbnail/23995"
+      },
+      {
+        "self": "https://acme.atlassian.net/rest/api/3/attachment/24039",
+        "id": "24039",
+        "filename": "screenshot-4.png",
+        "author": {
+          "self": "https://acme.atlassian.net/rest/api/3/user?accountId=712020:0f3c6a1e-1b2d-4c5e-9f00-000000000004",
+          "accountId": "712020:0f3c6a1e-1b2d-4c5e-9f00-000000000004",
+          "emailAddress": "dan@example.com",
+          "avatarUrls": {
+            "48x48": "https://example.com/avatar/0004/48x48.png",
+            "24x24": "https://example.com/avatar/0004/24x24.png",
+            "16x16": "https://example.com/avatar/0004/16x16.png",
+            "32x32": "https://example.com/avatar/0004/32x32.png"
+          },
+          "displayName": "Dan Ortega",
+          "active": true,
+          "timeZone": "UTC",
+          "accountType": "atlassian"
+        },
+        "created": "2026-10-20T07:16:05.958+0000",
+        "size": 132493,
+        "mimeType": "image/png",
+        "content": "https://acme.atlassian.net/rest/api/3/attachment/content/24039",
+        "thumbnail": "https://acme.atlassian.net/rest/api/3/attachment/thumbnail/24039"
+      }
+    ],
+    "assignee": {
+      "self": "https://acme.atlassian.net/rest/api/3/user?accountId=712020:0f3c6a1e-1b2d-4c5e-9f00-000000000004",
+      "accountId": "712020:0f3c6a1e-1b2d-4c5e-9f00-000000000004",
+      "emailAddress": "dan@example.com",
+      "avatarUrls": {
+        "48x48": "https://example.com/avatar/0004/48x48.png",
+        "24x24": "https://example.com/avatar/0004/24x24.png",
+        "16x16": "https://example.com/avatar/0004/16x16.png",
+        "32x32": "https://example.com/avatar/0004/32x32.png"
+      },
+      "displayName": "Dan Ortega",
+      "active": true,
+      "timeZone": "UTC",
+      "accountType": "atlassian"
+    },
+    "updated": "2026-10-25T07:28:44.339+0000",
+    "status": {
+      "self": "https://acme.atlassian.net/rest/api/3/status/10030",
+      "description": "",
+      "iconUrl": "https://acme.atlassian.net/images/icons/status_generic.gif",
+      "name": "Canceled",
+      "id": "10030",
+      "statusCategory": {
+        "self": "https://acme.atlassian.net/rest/api/3/statuscategory/3",
+        "id": 3,
+        "key": "done",
+        "colorName": "green",
+        "name": "Done"
+      }
+    }
+  }
+}

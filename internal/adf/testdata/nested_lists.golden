@@ -1,0 +1,23 @@
+-- text --
+• Search returns archived products when
+  the query matches an old SKU
+  9.  ninth
+  10. tenth item wraps onto a second
+      line here
+      • deepest
+  11. eleventh
+• second bullet
+  with a second paragraph
+• 
+-- styles --
+‹dim›• ‹text›Search returns archived products when
+‹text›  the query matches an old SKU
+‹text›  ‹dim›9.  ‹text›ninth
+‹text›  ‹dim›10. ‹text›tenth item wraps onto a second
+‹text›      line here
+‹text›      ‹dim›• ‹text›deepest
+‹text›  ‹dim›11. ‹text›eleventh
+‹dim›• ‹text›second bullet
+‹text›  with a second paragraph
+‹dim›• 
+-- images --

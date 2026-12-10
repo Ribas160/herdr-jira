@@ -1,0 +1,25 @@
+{
+  "self": "https://acme.atlassian.net/rest/api/3/user?accountId=712020:0f3c6a1e-1b2d-4c5e-9f00-000000000001",
+  "accountId": "712020:0f3c6a1e-1b2d-4c5e-9f00-000000000001",
+  "accountType": "atlassian",
+  "emailAddress": "alice@example.com",
+  "avatarUrls": {
+    "48x48": "https://example.com/avatar/0001/48x48.png",
+    "24x24": "https://example.com/avatar/0001/24x24.png",
+    "16x16": "https://example.com/avatar/0001/16x16.png",
+    "32x32": "https://example.com/avatar/0001/32x32.png"
+  },
+  "displayName": "Alice Moreau",
+  "active": true,
+  "timeZone": "UTC",
+  "locale": "en_US",
+  "groups": {
+    "size": 2,
+    "items": []
+  },
+  "applicationRoles": {
+    "size": 1,
+    "items": []
+  },
+  "expand": "groups,applicationRoles"
+}

@@ -1,0 +1,198 @@
+{
+  "expand": "transitions",
+  "transitions": [
+    {
+      "id": "11",
+      "name": "Start progress",
+      "to": {"name": "In Progress", "statusCategory": {"id": 4, "key": "indeterminate", "name": "In Progress"}},
+      "hasScreen": false,
+      "isGlobal": false,
+      "isInitial": false,
+      "isAvailable": true,
+      "isConditional": false,
+      "isLooped": false,
+      "fields": {}
+    },
+    {
+      "id": "21",
+      "name": "Back to backlog",
+      "to": {"name": "Backlog", "statusCategory": {"id": 2, "key": "new", "name": "To Do"}},
+      "hasScreen": false,
+      "isAvailable": true
+    },
+    {
+      "id": "31",
+      "name": "Resolve",
+      "to": {"name": "Done", "statusCategory": {"id": 3, "key": "done", "name": "Done"}},
+      "hasScreen": true,
+      "isAvailable": true,
+      "fields": {
+        "resolution": {
+          "required": true,
+          "schema": {"type": "resolution", "system": "resolution"},
+          "name": "Resolution",
+          "key": "resolution",
+          "hasDefaultValue": false,
+          "operations": ["set"],
+          "allowedValues": [
+            {"self": "https://acme.atlassian.net/rest/api/3/resolution/10000", "id": "10000", "name": "Done", "description": "Work has been completed."},
+            {"self": "https://acme.atlassian.net/rest/api/3/resolution/10001", "id": "10001", "name": "Won't Do", "description": "This will not be worked on."}
+          ]
+        },
+        "customfield_10050": {
+          "required": false,
+          "schema": {"type": "string", "custom": "com.atlassian.jira.plugin.system.customfieldtypes:textarea", "customId": 10050},
+          "name": "Release notes",
+          "key": "customfield_10050",
+          "hasDefaultValue": false,
+          "operations": ["set"]
+        }
+      }
+    },
+    {
+      "id": "41",
+      "name": "Close",
+      "to": {"name": "Closed", "statusCategory": {"id": 3, "key": "done", "name": "Done"}},
+      "hasScreen": true,
+      "isAvailable": true,
+      "fields": {
+        "resolution": {
+          "required": true,
+          "schema": {"type": "resolution", "system": "resolution"},
+          "name": "Resolution",
+          "key": "resolution",
+          "hasDefaultValue": true,
+          "operations": ["set"],
+          "allowedValues": [
+            {"id": "10000", "name": "Done"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "51",
+      "name": "Send to review",
+      "to": {"name": "In Review", "statusCategory": {"id": 4, "key": "indeterminate", "name": "In Progress"}},
+      "hasScreen": true,
+      "isAvailable": true,
+      "fields": {
+        "customfield_10060": {
+          "required": true,
+          "schema": {"type": "string", "custom": "com.atlassian.jira.plugin.system.customfieldtypes:textfield", "customId": 10060},
+          "name": "Review link",
+          "key": "customfield_10060",
+          "hasDefaultValue": false,
+          "operations": ["set"]
+        },
+        "customfield_10061": {
+          "required": true,
+          "schema": {"type": "string", "custom": "com.atlassian.jira.plugin.system.customfieldtypes:textarea", "customId": 10061},
+          "name": "Test notes",
+          "key": "customfield_10061",
+          "hasDefaultValue": false,
+          "operations": ["set"]
+        },
+        "customfield_10062": {
+          "required": true,
+          "schema": {"type": "option", "custom": "com.atlassian.jira.plugin.system.customfieldtypes:select", "customId": 10062},
+          "name": "Review type",
+          "key": "customfield_10062",
+          "hasDefaultValue": false,
+          "operations": ["set"],
+          "allowedValues": [
+            {"self": "https://acme.atlassian.net/rest/api/3/customFieldOption/10200", "value": "Code", "id": "10200"},
+            {"self": "https://acme.atlassian.net/rest/api/3/customFieldOption/10201", "value": "Design", "id": "10201"}
+          ]
+        },
+        "environment": {
+          "required": false,
+          "schema": {"type": "string", "system": "environment"},
+          "name": "Environment",
+          "key": "environment",
+          "hasDefaultValue": false,
+          "operations": ["set"]
+        },
+        "priority": {
+          "required": false,
+          "schema": {"type": "priority", "system": "priority"},
+          "name": "Priority",
+          "key": "priority",
+          "hasDefaultValue": true,
+          "operations": ["set"],
+          "allowedValues": [
+            {"id": "2", "name": "High"},
+            {"id": "3", "name": "Medium"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "61",
+      "name": "Escalate",
+      "to": {"name": "Escalated", "statusCategory": {"id": 4, "key": "indeterminate", "name": "In Progress"}},
+      "hasScreen": true,
+      "isAvailable": true,
+      "fields": {
+        "customfield_10070": {
+          "required": true,
+          "schema": {"type": "array", "items": "option", "custom": "com.atlassian.jira.plugin.system.customfieldtypes:multiselect", "customId": 10070},
+          "name": "Affected areas",
+          "key": "customfield_10070",
+          "hasDefaultValue": false,
+          "operations": ["add", "set", "remove"],
+          "allowedValues": [{"value": "Checkout", "id": "10300"}]
+        },
+        "customfield_10071": {
+          "required": true,
+          "schema": {"type": "user", "custom": "com.atlassian.jira.plugin.system.customfieldtypes:userpicker", "customId": 10071},
+          "name": "Escalation owner",
+          "key": "customfield_10071",
+          "hasDefaultValue": false,
+          "operations": ["set"],
+          "autoCompleteUrl": "https://acme.atlassian.net/rest/api/2/user/picker?query="
+        },
+        "duedate": {
+          "required": true,
+          "schema": {"type": "date", "system": "duedate"},
+          "name": "Due date",
+          "key": "duedate",
+          "hasDefaultValue": false,
+          "operations": ["set"]
+        },
+        "customfield_10072": {
+          "required": true,
+          "schema": {"type": "option-with-child", "custom": "com.atlassian.jira.plugin.system.customfieldtypes:cascadingselect", "customId": 10072},
+          "name": "Region",
+          "key": "customfield_10072",
+          "hasDefaultValue": false,
+          "operations": ["set"],
+          "allowedValues": [{"value": "Europe", "id": "10400", "children": [{"value": "North", "id": "10401"}]}]
+        },
+        "customfield_10073": {
+          "required": true,
+          "schema": {"type": "sd-approvals", "custom": "com.atlassian.servicedesk.approvals-plugin:sd-approvals", "customId": 10073},
+          "name": "Approvals",
+          "key": "customfield_10073",
+          "hasDefaultValue": false,
+          "operations": []
+        },
+        "customfield_10074": {
+          "required": true,
+          "schema": {"type": "option", "custom": "com.atlassian.jira.plugin.system.customfieldtypes:radiobuttons", "customId": 10074},
+          "name": "Severity",
+          "key": "customfield_10074",
+          "hasDefaultValue": false,
+          "operations": ["set"]
+        }
+      }
+    },
+    {
+      "id": "71",
+      "name": "Reopen",
+      "to": {"name": "Reopened", "statusCategory": {"id": 2, "key": "new", "name": "To Do"}},
+      "hasScreen": false,
+      "isAvailable": false,
+      "fields": {}
+    }
+  ]
+}

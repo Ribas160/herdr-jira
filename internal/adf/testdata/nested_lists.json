@@ -1,0 +1,29 @@
+{
+  "width": 40,
+  "doc": {
+    "type": "doc",
+    "version": 1,
+    "content": [
+      {"type": "bulletList", "content": [
+        {"type": "listItem", "content": [
+          {"type": "paragraph", "content": [{"type": "text", "text": "Search returns archived products when the query matches an old SKU"}]},
+          {"type": "orderedList", "attrs": {"order": 9}, "content": [
+            {"type": "listItem", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "ninth"}]}]},
+            {"type": "listItem", "content": [
+              {"type": "paragraph", "content": [{"type": "text", "text": "tenth item wraps onto a second line here"}]},
+              {"type": "bulletList", "content": [
+                {"type": "listItem", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "deepest"}]}]}
+              ]}
+            ]},
+            {"type": "listItem", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "eleventh"}]}]}
+          ]}
+        ]},
+        {"type": "listItem", "content": [
+          {"type": "paragraph", "content": [{"type": "text", "text": "second bullet"}]},
+          {"type": "paragraph", "content": [{"type": "text", "text": "with a second paragraph"}]}
+        ]},
+        {"type": "listItem", "content": []}
+      ]}
+    ]
+  }
+}

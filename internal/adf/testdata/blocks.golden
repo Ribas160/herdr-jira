@@ -1,0 +1,70 @@
+-- text --
+# Availability filter
+## Context
+Customers filter by stock in the mobile app, but product
+search ignores availability.
+
+### Steps
+• open the search page
+• pick a category
+3. filter by in stock
+4. compare the counts
+## Acceptance criteria
+[x] values in_stock, preorder, out_of_stock
+[ ] uses branch stock from inventory-api
+    [x] nested task
+▏func total(items []Item) int {                             
+▏    return len(items)                                      
+▏}                                                          
+▏GET /v2/search?q=phone&availability=in_stock&sort=updated&p
+▏age=2                                                      
+▏uses branch stock from inventory-api, see stock_level
+▏Release after the pricing API ships.
+────────────────────────────────────────────────────────────
+Value    │ Count
+─────────┼──────
+in_stock │ 120  
+preorder │      
+Error seen on checkout after filtering:
+▣ checkout-error.png · 1280×720
+checkout after the filter
+▾ Logs
+  search took 1.2s
+  ▾ Raw
+    status=200
+-- styles --
+‹mauve bold›# Availability filter
+‹mauve bold›## Context
+‹text›Customers filter by stock in the mobile app, but product
+‹text›search ignores availability.
+
+‹mauve bold›### Steps
+‹dim›• ‹text›open the search page
+‹dim›• ‹text›pick a category
+‹dim›3. ‹text›filter by in stock
+‹dim›4. ‹text›compare the counts
+‹mauve bold›## Acceptance criteria
+‹green›[x] ‹text›values in_stock, preorder, out_of_stock
+‹dim›[ ] ‹text›uses branch stock from inventory-api
+‹text›    ‹green›[x] ‹text›nested task
+‹border›▏‹peach on mantle›func total(items []Item) int {                             
+‹border›▏‹peach on mantle›    return len(items)                                      
+‹border›▏‹peach on mantle›}                                                          
+‹border›▏‹peach on mantle›GET /v2/search?q=phone&availability=in_stock&sort=updated&p
+‹border›▏‹peach on mantle›age=2                                                      
+‹border›▏‹subtext›uses branch stock from inventory-api, see ‹peach›stock_level
+‹border›▏‹subtext›Release after the pricing API ships.
+‹border›────────────────────────────────────────────────────────────
+‹text bold›Value‹text›   ‹border› │ ‹text bold›Count
+‹border›─────────┼──────
+‹text›in_stock‹border› │ ‹text›120  
+‹text›preorder‹border› │ ‹text›     
+‹text›Error seen on checkout after filtering:
+‹blue on selection›▣ ‹text on selection›checkout-error.png · 1280×720
+‹dim›checkout after the filter
+‹text bold›▾ Logs
+‹text›  search took 1.2s
+‹text›  ‹text bold›▾ Raw
+‹text›    status=200
+-- images --
+{Index:27 AttachmentID:10001 Name:checkout-error.png MimeType:image/png Width:1280 Height:720 ExternalURL:}

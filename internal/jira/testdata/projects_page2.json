@@ -1,0 +1,10 @@
+{
+  "self": "https://acme.atlassian.net/rest/api/3/project/search?startAt=2&maxResults=2",
+  "maxResults": 2,
+  "startAt": 2,
+  "total": 3,
+  "isLast": true,
+  "values": [
+    {"id": "10000", "key": "SHOP", "name": "Shop", "projectTypeKey": "software", "simplified": false}
+  ]
+}

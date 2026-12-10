@@ -1,0 +1,19 @@
+-- text --
+Field        │ Description              │ Example 
+─────────────┼──────────────────────────┼─────────
+availability │ Filters products by      │ in_stock
+             │ their stock level across │         
+             │ every warehouse of the   │         
+             │ shop                     │         
+sort         │ • updated                │         
+             │ • price                  │         
+-- styles --
+‹text bold›Field‹text›       ‹border› │ ‹text bold›Description‹text›             ‹border› │ ‹text bold›Example‹text› 
+‹border›─────────────┼──────────────────────────┼─────────
+‹peach›availability‹border› │ ‹text›Filters products by     ‹border› │ ‹text›in_stock
+‹text›            ‹border› │ ‹text›their stock level across‹border› │ ‹text›        
+‹text›            ‹border› │ ‹text›every warehouse of the  ‹border› │ ‹text›        
+‹text›            ‹border› │ ‹text›shop                    ‹border› │ ‹text›        
+‹text›sort        ‹border› │ ‹dim›• ‹text›updated               ‹border› │ ‹text›        
+‹text›            ‹border› │ ‹dim›• ‹text›price                 ‹border› │ ‹text›        
+-- images --

@@ -1,0 +1,58 @@
+{
+  "issues": [
+    {
+      "id": "10482",
+      "key": "SHOP-1182",
+      "fields": {
+        "summary": "Add availability filter to product search",
+        "status": {"name": "In Progress", "statusCategory": {"id": 4, "key": "indeterminate", "name": "In Progress"}},
+        "priority": {"id": "2", "name": "High"},
+        "issuetype": {"id": "10001", "name": "Story"},
+        "project": {"id": "10000", "key": "SHOP", "name": "Shop"},
+        "assignee": {"accountId": "712020:0f3c6a1e-1b2d-4c5e-9f00-000000000001", "displayName": "Alice Moreau", "active": true},
+        "reporter": {"accountId": "712020:0f3c6a1e-1b2d-4c5e-9f00-000000000002", "displayName": "Bob Keller", "active": true},
+        "updated": "2026-12-10T09:15:30.123+0100",
+        "attachment": [
+          {"id": "20001", "filename": "filter-mockup.png", "mimeType": "image/png", "size": 48213},
+          {"id": "20002", "filename": "search-flow.png", "mimeType": "image/png", "size": 31877},
+          {"id": "20003", "filename": "notes.pdf", "mimeType": "application/pdf", "size": 90112}
+        ],
+        "comment": {"comments": [], "maxResults": 6, "total": 6, "startAt": 0}
+      }
+    },
+    {
+      "id": "10377",
+      "key": "BILL-861",
+      "fields": {
+        "summary": "Show delivery estimate in the order summary",
+        "status": {"name": "To Do", "statusCategory": {"id": 2, "key": "new", "name": "To Do"}},
+        "priority": null,
+        "issuetype": {"id": "10002", "name": "Task"},
+        "project": {"id": "10001", "key": "BILL", "name": "Billing"},
+        "assignee": null,
+        "reporter": null,
+        "updated": "2026-12-09T17:02:11.000+0000",
+        "attachment": [],
+        "comment": {"comments": [], "maxResults": 0, "total": 0, "startAt": 0}
+      }
+    },
+    {
+      "id": "10290",
+      "key": "PAY-341",
+      "fields": {
+        "summary": "Retry failed card refunds from the admin panel",
+        "status": {"name": "Parked", "statusCategory": {"id": 1, "key": "undefined", "name": "No Category"}},
+        "priority": {"id": "10100", "name": "Blocker"},
+        "issuetype": {"id": "10004", "name": "Bug"},
+        "project": {"id": "10002", "key": "PAY", "name": "Payments"},
+        "assignee": {"accountId": "712020:0f3c6a1e-1b2d-4c5e-9f00-000000000003", "displayName": "Carla Nunes", "active": true},
+        "reporter": {"accountId": "712020:0f3c6a1e-1b2d-4c5e-9f00-000000000001", "displayName": "Alice Moreau", "active": true},
+        "updated": "2026-12-08T08:00:00.000-0500",
+        "attachment": [],
+        "comment": {"comments": [], "maxResults": 1, "total": 1, "startAt": 0}
+      }
+    }
+  ],
+  "nextPageToken": "page-token-2",
+  "isLast": false
+}

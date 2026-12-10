@@ -1,0 +1,23 @@
+{
+  "width": 60,
+  "doc": {
+    "type": "doc",
+    "version": 1,
+    "content": [
+      {"type": "decisionList", "content": [
+        {"type": "decisionItem", "attrs": {"state": "DECIDED"}, "content": [{"type": "text", "text": "Ship the facet first"}]}
+      ]},
+      {"type": "extension", "attrs": {"extensionKey": "toc", "text": "Table of contents"}},
+      {"type": "paragraph", "content": [
+        {"type": "text", "text": "Before "},
+        {"type": "futureInline", "attrs": {"text": "inline fallback"}},
+        {"type": "text", "text": " after"}
+      ]},
+      {"type": "blockCard", "attrs": {"url": "https://example.com/board"}},
+      {"type": "heading", "attrs": {"level": "x"}, "content": [{"type": "text", "text": "Heading with a bad level"}]},
+      {"type": "orderedList", "attrs": {"order": "two"}, "content": [
+        {"type": "listItem", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "bad order"}]}]}
+      ]}
+    ]
+  }
+}

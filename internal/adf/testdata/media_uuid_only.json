@@ -1,0 +1,16 @@
+{
+  "width": 60,
+  "attachments": [
+    {"id": "10030", "filename": "mobile-preorder.png", "mimeType": "image/png", "created": "2026-11-04T09:00:00Z"}
+  ],
+  "mediaIDs": {"7d0e4b52-0000-4000-8000-000000000030": "10030"},
+  "doc": {
+    "type": "doc",
+    "version": 1,
+    "content": [
+      {"type": "mediaSingle", "attrs": {"layout": "align-start"}, "content": [
+        {"type": "media", "attrs": {"type": "file", "id": "7d0e4b52-0000-4000-8000-000000000030", "collection": "", "width": 750, "height": 1334}}
+      ]}
+    ]
+  }
+}

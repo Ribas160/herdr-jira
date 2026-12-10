@@ -1,0 +1,15 @@
+-- text --
+Ship the facet first
+Table of contents
+Before inline fallback after
+https://example.com/board
+# Heading with a bad level
+1. bad order
+-- styles --
+‹text›Ship the facet first
+‹text›Table of contents
+‹text›Before inline fallback after
+‹blue›https://example.com/board
+‹mauve bold›# Heading with a bad level
+‹dim›1. ‹text›bad order
+-- images --

@@ -1,0 +1,413 @@
+[
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/status/10049",
+    "description": "",
+    "iconUrl": "https://acme.atlassian.net/",
+    "name": "Canceled",
+    "untranslatedName": "Canceled",
+    "id": "10049",
+    "statusCategory": {
+      "self": "https://acme.atlassian.net/rest/api/3/statuscategory/3",
+      "id": 3,
+      "key": "done",
+      "colorName": "green",
+      "name": "Done"
+    },
+    "scope": {
+      "type": "PROJECT",
+      "project": {
+        "id": "10006"
+      }
+    }
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/status/10050",
+    "description": "",
+    "iconUrl": "https://acme.atlassian.net/",
+    "name": "Blocked",
+    "untranslatedName": "Blocked",
+    "id": "10050",
+    "statusCategory": {
+      "self": "https://acme.atlassian.net/rest/api/3/statuscategory/4",
+      "id": 4,
+      "key": "indeterminate",
+      "colorName": "yellow",
+      "name": "In Progress"
+    },
+    "scope": {
+      "type": "PROJECT",
+      "project": {
+        "id": "10006"
+      }
+    }
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/status/10051",
+    "description": "",
+    "iconUrl": "https://acme.atlassian.net/",
+    "name": "Testing",
+    "untranslatedName": "Testing",
+    "id": "10051",
+    "statusCategory": {
+      "self": "https://acme.atlassian.net/rest/api/3/statuscategory/4",
+      "id": 4,
+      "key": "indeterminate",
+      "colorName": "yellow",
+      "name": "In Progress"
+    },
+    "scope": {
+      "type": "PROJECT",
+      "project": {
+        "id": "10006"
+      }
+    }
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/status/1",
+    "description": "",
+    "iconUrl": "https://acme.atlassian.net/images/icons/statuses/open.png",
+    "name": "Open",
+    "untranslatedName": "Open",
+    "id": "1",
+    "statusCategory": {
+      "self": "https://acme.atlassian.net/rest/api/3/statuscategory/2",
+      "id": 2,
+      "key": "new",
+      "colorName": "blue-gray",
+      "name": "To Do"
+    }
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/status/3",
+    "description": "",
+    "iconUrl": "https://acme.atlassian.net/images/icons/statuses/inprogress.png",
+    "name": "Draft",
+    "untranslatedName": "Draft",
+    "id": "3",
+    "statusCategory": {
+      "self": "https://acme.atlassian.net/rest/api/3/statuscategory/4",
+      "id": 4,
+      "key": "indeterminate",
+      "colorName": "yellow",
+      "name": "In Progress"
+    }
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/status/10003",
+    "description": "",
+    "iconUrl": "https://acme.atlassian.net/",
+    "name": "To Do",
+    "untranslatedName": "To Do",
+    "id": "10003",
+    "statusCategory": {
+      "self": "https://acme.atlassian.net/rest/api/3/statuscategory/2",
+      "id": 2,
+      "key": "new",
+      "colorName": "blue-gray",
+      "name": "To Do"
+    }
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/status/10004",
+    "description": "",
+    "iconUrl": "https://acme.atlassian.net/",
+    "name": "In Review",
+    "untranslatedName": "In Review",
+    "id": "10004",
+    "statusCategory": {
+      "self": "https://acme.atlassian.net/rest/api/3/statuscategory/4",
+      "id": 4,
+      "key": "indeterminate",
+      "colorName": "yellow",
+      "name": "In Progress"
+    }
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/status/10005",
+    "description": "",
+    "iconUrl": "https://acme.atlassian.net/",
+    "name": "Done",
+    "untranslatedName": "Done",
+    "id": "10005",
+    "statusCategory": {
+      "self": "https://acme.atlassian.net/rest/api/3/statuscategory/3",
+      "id": 3,
+      "key": "done",
+      "colorName": "green",
+      "name": "Done"
+    }
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/status/10006",
+    "description": "",
+    "iconUrl": "https://acme.atlassian.net/images/icons/statuses/generic.png",
+    "name": "Needs Spec",
+    "untranslatedName": "Needs Spec",
+    "id": "10006",
+    "statusCategory": {
+      "self": "https://acme.atlassian.net/rest/api/3/statuscategory/4",
+      "id": 4,
+      "key": "indeterminate",
+      "colorName": "yellow",
+      "name": "In Progress"
+    }
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/status/10007",
+    "description": "",
+    "iconUrl": "https://acme.atlassian.net/images/icons/statuses/generic.png",
+    "name": "Needs Design",
+    "untranslatedName": "Needs Design",
+    "id": "10007",
+    "statusCategory": {
+      "self": "https://acme.atlassian.net/rest/api/3/statuscategory/4",
+      "id": 4,
+      "key": "indeterminate",
+      "colorName": "yellow",
+      "name": "In Progress"
+    }
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/status/10008",
+    "description": "",
+    "iconUrl": "https://acme.atlassian.net/",
+    "name": "BackLog",
+    "untranslatedName": "BackLog",
+    "id": "10008",
+    "statusCategory": {
+      "self": "https://acme.atlassian.net/rest/api/3/statuscategory/2",
+      "id": 2,
+      "key": "new",
+      "colorName": "blue-gray",
+      "name": "To Do"
+    }
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/status/10009",
+    "description": "",
+    "iconUrl": "https://acme.atlassian.net/images/icons/statuses/generic.png",
+    "name": "In Development",
+    "untranslatedName": "In Development",
+    "id": "10009",
+    "statusCategory": {
+      "self": "https://acme.atlassian.net/rest/api/3/statuscategory/2",
+      "id": 2,
+      "key": "new",
+      "colorName": "blue-gray",
+      "name": "To Do"
+    }
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/status/10010",
+    "description": "",
+    "iconUrl": "https://acme.atlassian.net/images/icons/statuses/generic.png",
+    "name": "Deploying",
+    "untranslatedName": "Deploying",
+    "id": "10010",
+    "statusCategory": {
+      "self": "https://acme.atlassian.net/rest/api/3/statuscategory/4",
+      "id": 4,
+      "key": "indeterminate",
+      "colorName": "yellow",
+      "name": "In Progress"
+    }
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/status/10011",
+    "description": "",
+    "iconUrl": "https://acme.atlassian.net/images/icons/statuses/generic.png",
+    "name": "Waiting for input",
+    "untranslatedName": "Waiting for input",
+    "id": "10011",
+    "statusCategory": {
+      "self": "https://acme.atlassian.net/rest/api/3/statuscategory/4",
+      "id": 4,
+      "key": "indeterminate",
+      "colorName": "yellow",
+      "name": "In Progress"
+    }
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/status/10012",
+    "description": "",
+    "iconUrl": "https://acme.atlassian.net/images/icons/statuses/generic.png",
+    "name": "waiting for approval",
+    "untranslatedName": "waiting for approval",
+    "id": "10012",
+    "statusCategory": {
+      "self": "https://acme.atlassian.net/rest/api/3/statuscategory/4",
+      "id": 4,
+      "key": "indeterminate",
+      "colorName": "yellow",
+      "name": "In Progress"
+    }
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/status/10029",
+    "description": "",
+    "iconUrl": "https://acme.atlassian.net/images/icons/status_generic.gif",
+    "name": "In progress",
+    "untranslatedName": "In progress",
+    "id": "10029",
+    "statusCategory": {
+      "self": "https://acme.atlassian.net/rest/api/3/statuscategory/4",
+      "id": 4,
+      "key": "indeterminate",
+      "colorName": "yellow",
+      "name": "In Progress"
+    }
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/status/10030",
+    "description": "",
+    "iconUrl": "https://acme.atlassian.net/images/icons/status_generic.gif",
+    "name": "Canceled",
+    "untranslatedName": "Canceled",
+    "id": "10030",
+    "statusCategory": {
+      "self": "https://acme.atlassian.net/rest/api/3/statuscategory/3",
+      "id": 3,
+      "key": "done",
+      "colorName": "green",
+      "name": "Done"
+    }
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/status/10042",
+    "description": "",
+    "iconUrl": "https://acme.atlassian.net/images/icons/status_generic.gif",
+    "name": "Under review",
+    "untranslatedName": "Under review",
+    "id": "10042",
+    "statusCategory": {
+      "self": "https://acme.atlassian.net/rest/api/3/statuscategory/2",
+      "id": 2,
+      "key": "new",
+      "colorName": "blue-gray",
+      "name": "To Do"
+    }
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/status/10046",
+    "description": "",
+    "iconUrl": "https://acme.atlassian.net/",
+    "name": "BACKLOG",
+    "untranslatedName": "BACKLOG",
+    "id": "10046",
+    "statusCategory": {
+      "self": "https://acme.atlassian.net/rest/api/3/statuscategory/2",
+      "id": 2,
+      "key": "new",
+      "colorName": "blue-gray",
+      "name": "To Do"
+    },
+    "scope": {
+      "type": "PROJECT",
+      "project": {
+        "id": "10006"
+      }
+    }
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/status/10047",
+    "description": "",
+    "iconUrl": "https://acme.atlassian.net/",
+    "name": "In Progress",
+    "untranslatedName": "In Progress",
+    "id": "10047",
+    "statusCategory": {
+      "self": "https://acme.atlassian.net/rest/api/3/statuscategory/4",
+      "id": 4,
+      "key": "indeterminate",
+      "colorName": "yellow",
+      "name": "In Progress"
+    },
+    "scope": {
+      "type": "PROJECT",
+      "project": {
+        "id": "10006"
+      }
+    }
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/status/10048",
+    "description": "",
+    "iconUrl": "https://acme.atlassian.net/",
+    "name": "Done",
+    "untranslatedName": "Done",
+    "id": "10048",
+    "statusCategory": {
+      "self": "https://acme.atlassian.net/rest/api/3/statuscategory/3",
+      "id": 3,
+      "key": "done",
+      "colorName": "green",
+      "name": "Done"
+    },
+    "scope": {
+      "type": "PROJECT",
+      "project": {
+        "id": "10006"
+      }
+    }
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/status/10055",
+    "description": "",
+    "iconUrl": "https://acme.atlassian.net/",
+    "name": "Selected for Development",
+    "untranslatedName": "Selected for Development",
+    "id": "10055",
+    "statusCategory": {
+      "self": "https://acme.atlassian.net/rest/api/3/statuscategory/2",
+      "id": 2,
+      "key": "new",
+      "colorName": "blue-gray",
+      "name": "To Do"
+    }
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/status/10057",
+    "description": "",
+    "iconUrl": "https://acme.atlassian.net/images/icons/statuses/needinfo.png",
+    "name": "BLOCKED",
+    "untranslatedName": "BLOCKED",
+    "id": "10057",
+    "statusCategory": {
+      "self": "https://acme.atlassian.net/rest/api/3/statuscategory/2",
+      "id": 2,
+      "key": "new",
+      "colorName": "blue-gray",
+      "name": "To Do"
+    }
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/status/10061",
+    "description": "",
+    "iconUrl": "https://acme.atlassian.net/images/icons/statuses/generic.png",
+    "name": "Postponed",
+    "untranslatedName": "Postponed",
+    "id": "10061",
+    "statusCategory": {
+      "self": "https://acme.atlassian.net/rest/api/3/statuscategory/2",
+      "id": 2,
+      "key": "new",
+      "colorName": "blue-gray",
+      "name": "To Do"
+    }
+  },
+  {
+    "self": "https://acme.atlassian.net/rest/api/3/status/10062",
+    "description": "",
+    "iconUrl": "https://acme.atlassian.net/images/icons/statuses/generic.png",
+    "name": "testing",
+    "untranslatedName": "testing",
+    "id": "10062",
+    "statusCategory": {
+      "self": "https://acme.atlassian.net/rest/api/3/statuscategory/4",
+      "id": 4,
+      "key": "indeterminate",
+      "colorName": "yellow",
+      "name": "In Progress"
+    }
+  }
+]

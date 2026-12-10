@@ -1,0 +1,17 @@
+{
+  "width": 60,
+  "attachments": [
+    {"id": "10050", "filename": "screenshot.png", "mimeType": "image/png", "created": "2026-11-01T09:00:00Z"},
+    {"id": "10052", "filename": "screenshot.png", "mimeType": "image/png", "created": "2026-11-05T09:00:00Z"},
+    {"id": "10051", "filename": "screenshot.png", "mimeType": "image/png", "created": "2026-11-03T09:00:00Z"}
+  ],
+  "doc": {
+    "type": "doc",
+    "version": 1,
+    "content": [
+      {"type": "mediaSingle", "content": [
+        {"type": "media", "attrs": {"type": "file", "id": "7d0e4b52-0000-4000-8000-000000000050", "alt": "screenshot.png", "collection": "", "width": 800, "height": 600}}
+      ]}
+    ]
+  }
+}

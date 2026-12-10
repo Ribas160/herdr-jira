@@ -1,0 +1,39 @@
+{
+  "startAt": 0,
+  "maxResults": 100,
+  "total": 134,
+  "comments": [
+    {
+      "self": "https://acme.atlassian.net/rest/api/3/issue/10482/comment/30012",
+      "id": "30012",
+      "author": {"accountId": "712020:0f3c6a1e-1b2d-4c5e-9f00-000000000001", "displayName": "Alice Moreau", "active": true},
+      "body": {
+        "type": "doc",
+        "version": 1,
+        "content": [
+          {"type": "paragraph", "content": [{"type": "text", "text": "Log attached: "}, {"type": "mediaInline", "attrs": {"id": "5f1c2a9e-0000-4000-8000-000000000201", "type": "file", "collection": ""}}]}
+        ]
+      },
+      "renderedBody": "<p>Log attached: <a href=\"/rest/api/3/attachment/content/20010\" data-attachment-name=\"checkout.log\" data-attachment-type=\"file\" data-media-services-id=\"5f1c2a9e-0000-4000-8000-000000000201\" data-media-services-type=\"file\">checkout.log</a></p>",
+      "created": "2026-12-10T08:00:00.000+0100",
+      "updated": "2026-12-10T08:20:00.000+0100",
+      "jsdPublic": true
+    },
+    {
+      "self": "https://acme.atlassian.net/rest/api/3/issue/10482/comment/30011",
+      "id": "30011",
+      "author": null,
+      "body": {
+        "type": "doc",
+        "version": 1,
+        "content": [
+          {"type": "paragraph", "content": [{"type": "text", "text": "Looks good to me."}]}
+        ]
+      },
+      "renderedBody": "<p>Looks good to me.</p>",
+      "created": "2026-12-09T12:00:00.000+0000",
+      "updated": "2026-12-09T12:00:00.000+0000",
+      "jsdPublic": true
+    }
+  ]
+}

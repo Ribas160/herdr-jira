@@ -1,0 +1,21 @@
+{
+  "issues": [
+    {
+      "id": "10101",
+      "key": "OPS-77",
+      "fields": {
+        "summary": "Rotate the staging certificates",
+        "status": {"name": "Done", "statusCategory": {"id": 3, "key": "done", "name": "Done"}},
+        "priority": {"id": "5", "name": "Lowest"},
+        "issuetype": {"id": "10002", "name": "Task"},
+        "project": {"id": "10003", "key": "OPS", "name": "Operations"},
+        "assignee": {"accountId": "712020:0f3c6a1e-1b2d-4c5e-9f00-000000000002", "displayName": "Bob Keller", "active": true},
+        "reporter": {"accountId": "712020:0f3c6a1e-1b2d-4c5e-9f00-000000000002", "displayName": "Bob Keller", "active": true},
+        "updated": "2026-12-01T12:00:00.000+0000",
+        "attachment": [],
+        "comment": {"comments": [], "maxResults": 0, "total": 0, "startAt": 0}
+      }
+    }
+  ],
+  "isLast": true
+}

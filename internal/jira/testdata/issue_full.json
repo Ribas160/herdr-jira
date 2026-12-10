@@ -1,0 +1,83 @@
+{
+  "id": "10482",
+  "key": "SHOP-1182",
+  "fields": {
+    "summary": "Add availability filter to product search",
+    "status": {"name": "In Review", "statusCategory": {"id": 4, "key": "indeterminate", "name": "In Progress"}},
+    "priority": {"id": "2", "name": "High"},
+    "issuetype": {"id": "10001", "name": "Story"},
+    "project": {"id": "10000", "key": "SHOP", "name": "Shop"},
+    "assignee": {"accountId": "712020:0f3c6a1e-1b2d-4c5e-9f00-000000000001", "displayName": "Alice Moreau", "active": true},
+    "reporter": {"accountId": "712020:0f3c6a1e-1b2d-4c5e-9f00-000000000002", "displayName": "Bob Keller", "active": true},
+    "labels": ["search", "storefront"],
+    "created": "2026-11-28T14:05:00.000+0100",
+    "updated": "2026-12-10T09:15:30.123+0100",
+    "parent": {
+      "id": "10400",
+      "key": "SHOP-1100",
+      "fields": {
+        "summary": "Search improvements",
+        "status": {"name": "In Progress", "statusCategory": {"id": 4, "key": "indeterminate", "name": "In Progress"}},
+        "issuetype": {"id": "10000", "name": "Epic"}
+      }
+    },
+    "customfield_10020": [
+      {"id": 41, "name": "Shop Sprint 11", "state": "closed", "boardId": 3, "goal": "", "startDate": "2026-11-16T09:00:00.000Z", "endDate": "2026-11-30T17:00:00.000Z"},
+      {"id": 42, "name": "Shop Sprint 12", "state": "active", "boardId": 3, "goal": "Ship filters", "startDate": "2026-12-01T09:00:00.000Z", "endDate": "2026-12-14T17:00:00.000Z"}
+    ],
+    "description": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {"type": "paragraph", "content": [{"type": "text", "text": "Customers want to hide products that are out of stock."}]},
+        {"type": "mediaSingle", "attrs": {"layout": "center"}, "content": [
+          {"type": "media", "attrs": {"id": "5f1c2a9e-0000-4000-8000-000000000101", "type": "file", "collection": "", "alt": "filter-mockup.png", "width": 1280, "height": 720}}
+        ]},
+        {"type": "mediaGroup", "content": [
+          {"type": "media", "attrs": {"id": "5f1c2a9e-0000-4000-8000-000000000103", "type": "file", "collection": ""}}
+        ]},
+        {"type": "paragraph", "content": [
+          {"type": "text", "text": "Flow: "},
+          {"type": "mediaInline", "attrs": {"id": "5f1c2a9e-0000-4000-8000-000000000102", "type": "file", "collection": ""}}
+        ]}
+      ]
+    },
+    "attachment": [
+      {
+        "self": "https://acme.atlassian.net/rest/api/3/attachment/20001",
+        "id": "20001",
+        "filename": "filter-mockup.png",
+        "author": {"accountId": "712020:0f3c6a1e-1b2d-4c5e-9f00-000000000002", "displayName": "Bob Keller", "active": true},
+        "created": "2026-11-28T14:06:12.000+0100",
+        "size": 48213,
+        "mimeType": "image/png",
+        "content": "https://acme.atlassian.net/rest/api/3/attachment/content/20001",
+        "thumbnail": "https://acme.atlassian.net/rest/api/3/attachment/thumbnail/20001"
+      },
+      {
+        "self": "https://acme.atlassian.net/rest/api/3/attachment/20002",
+        "id": "20002",
+        "filename": "search-flow.pdf",
+        "author": {"accountId": "712020:0f3c6a1e-1b2d-4c5e-9f00-000000000001", "displayName": "Alice Moreau", "active": true},
+        "created": "2026-12-02T10:00:00.000+0000",
+        "size": 90112,
+        "mimeType": "application/pdf",
+        "content": "https://acme.atlassian.net/rest/api/3/attachment/content/20002"
+      },
+      {
+        "self": "https://acme.atlassian.net/rest/api/3/attachment/20003",
+        "id": "20003",
+        "filename": "notes.zip",
+        "author": null,
+        "created": "2026-12-03T08:30:00.000+0000",
+        "size": 2048,
+        "mimeType": "application/zip",
+        "content": "https://acme.atlassian.net/rest/api/3/attachment/content/20003"
+      }
+    ]
+  },
+  "renderedFields": {
+    "summary": null,
+    "description": "<p>Customers want to hide products that are out of stock.</p>\n\n<p><span class=\"image-wrap\" style=\"\"><img src=\"https://acme.atlassian.net/rest/api/3/attachment/content/20001\" alt=\"filter-mockup.png\" height=\"720\" width=\"1280\" style=\"border: 0px solid black\" /></span></p>\n\n<p><a href=\"/rest/api/3/attachment/content/20003\" data-attachment-type=\"file\" data-media-services-type=\"file\" data-media-services-id=\"5f1c2a9e-0000-4000-8000-000000000103\" data-attachment-name=\"notes.zip\">notes.zip</a></p>\n\n<p>Flow: <a href=\"/rest/api/3/attachment/content/20002\" data-attachment-name=\"search-flow.pdf\" data-attachment-type=\"file\" data-media-services-id=\"5f1c2a9e-0000-4000-8000-000000000102\" data-media-services-type=\"file\">search-flow.pdf</a></p>"
+  }
+}

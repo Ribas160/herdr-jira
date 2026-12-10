@@ -1,0 +1,22 @@
+{
+  "width": 60,
+  "attachments": [
+    {"id": "10020", "filename": "search-api-v2.pdf", "mimeType": "application/pdf", "created": "2026-11-03T09:00:00Z"},
+    {"id": "10021", "filename": "export.zip", "mimeType": "application/zip", "created": "2026-11-03T09:01:00Z"}
+  ],
+  "mediaIDs": {
+    "7d0e4b52-0000-4000-8000-000000000020": "10020",
+    "7d0e4b52-0000-4000-8000-000000000021": "10021"
+  },
+  "doc": {
+    "type": "doc",
+    "version": 1,
+    "content": [
+      {"type": "paragraph", "content": [{"type": "text", "text": "Files:"}]},
+      {"type": "mediaGroup", "content": [
+        {"type": "media", "attrs": {"type": "file", "id": "7d0e4b52-0000-4000-8000-000000000020", "collection": ""}},
+        {"type": "media", "attrs": {"type": "file", "id": "7d0e4b52-0000-4000-8000-000000000021", "collection": ""}}
+      ]}
+    ]
+  }
+}

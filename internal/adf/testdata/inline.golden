@@ -1,0 +1,31 @@
+-- text --
+Plain, strong, em, both, struck,
+underlined and inline code.
+A bold run that keeps its style across
+the line break thengluedwords stay
+together.
+Spec: Search API v2
+acme.atlassian.net/wiki/x/AbC12 and
+https://example.com/docs
+@Bob K can you check @Carol N :thumbsup:
+Due 2026-01-01 status IN REVIEW
+https://acme.atlassian.net/browse/SHOP-1
+100
+averyveryverylongwordthatcannotfitonasin
+glelineatall
+-- styles --
+‹text›Plain, ‹text bold›strong‹text›, ‹text italic›em‹text›, ‹text bold italic›both‹text›, ‹text strike›struck‹text›,
+‹text underline›underlined‹text› and ‹peach›inline code‹text›.
+‹text bold›A bold run that keeps its style across
+‹text bold›the line break‹text› then‹peach›glued‹text›words stay
+‹text›together.
+‹text›Spec: ‹blue underline›Search API v2
+‹dim›acme.atlassian.net/wiki/x/AbC12‹text› and
+‹blue underline›https://example.com/docs
+‹blue›@Bob K‹text› can you check ‹blue›@Carol N‹text› :thumbsup:
+‹text›Due 2026-01-01 status ‹text on selection bold›IN REVIEW
+‹blue›https://acme.atlassian.net/browse/SHOP-1
+‹blue›100
+‹text›averyveryverylongwordthatcannotfitonasin
+‹text›glelineatall
+-- images --

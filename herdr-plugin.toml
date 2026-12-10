@@ -1,0 +1,31 @@
+id = "herdr-jira"
+name = "herdr-jira"
+version = "0.1.0"
+min_herdr_version = "0.9.3"
+
+[[build]]
+command = ["go", "build", "-o", "bin/herdr-jira", "./cmd/herdr-jira"]
+
+[[panes]]
+id = "browser"
+title = "Jira"
+placement = "tab"
+command = ["bin/herdr-jira"]
+
+[[actions]]
+id = "toggle"
+title = "Toggle Jira"
+contexts = ["global"]
+command = ["bin/herdr-jira", "toggle"]
+
+[[actions]]
+id = "open-url"
+title = "Open ticket in herdr-jira"
+contexts = ["global"]
+command = ["bin/herdr-jira", "open-url"]
+
+[[link_handlers]]
+id = "jira-issue"
+title = "Open ticket in herdr-jira"
+pattern = "^https://[A-Za-z0-9-]+\\.atlassian\\.net/browse/[A-Z][A-Z0-9_]+-\\d+"
+action = "open-url"
