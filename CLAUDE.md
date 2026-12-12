@@ -8,6 +8,8 @@ herdr plugin (Go, Bubble Tea v2) that browses Jira Cloud tickets in a herdr tab.
 - `cmd/herdr-jira` — subcommands, flags, wiring; side effects go through an injected `environment`
 - `internal/config`, `jira`, `filter`, `adf`, `images`, `opener`, `theme`, `herdr` — one concern each, no UI code
 - `internal/ui` — Bubble Tea root model; the UI talks to Jira only through the `ui.Jira` interface
+- `demo` — the real UI on an in-memory fake Jira with invented data (`go run ./demo`); `vhs demo/demo.tape`
+  regenerates `docs/demo.gif`. Not part of the plugin build.
 
 ## Conventions
 

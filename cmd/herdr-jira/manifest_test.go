@@ -8,6 +8,8 @@ import (
 	"slices"
 	"strings"
 	"testing"
+
+	"github.com/BurntSushi/toml"
 )
 
 const manifestPath = "../../herdr-plugin.toml"
@@ -129,4 +131,44 @@ func TestManifestCommandsParse(t *testing.T) {
 	if !slices.Equal(parsed, want) {
 		t.Fatalf("manifest commands parse to %v, want %v", parsed, want)
 	}
+}
+
+type manifestBuild struct {
+	Platforms []string `toml:"platforms"`
+	Command   []string `toml:"command"`
+}
+
+type manifestFile struct {
+	Description string          `toml:"description"`
+	Platforms   []string        `toml:"platforms"`
+	Builds      []manifestBuild `toml:"build"`
+}
+
+func TestManifestPlatformsAndBuilds(t *testing.T) {
+	var manifest manifestFile
+
+	if _, err := toml.DecodeFile(manifestPath, &manifest); err != nil {
+		t.Fatalf("decode manifest: %v", err)
+	}
+
+	if manifest.Description == "" {
+		t.Error("manifest has no description")
+	}
+
+	if want := []string{"linux", "macos", "windows"}; !slices.Equal(manifest.Platforms, want) {
+		t.Errorf("platforms = %v, want %v", manifest.Platforms, want)
+	}
+
+	want := []manifestBuild{
+		{Platforms: []string{"linux", "macos"}, Command: []string{"go", "build", "-o", "bin/herdr-jira", "./cmd/herdr-jira"}},
+		{Platforms: []string{"windows"}, Command: []string{"go", "build", "-o", "bin/herdr-jira.exe", "./cmd/herdr-jira"}},
+	}
+
+	if !slices.EqualFunc(manifest.Builds, want, equalBuild) {
+		t.Errorf("builds = %+v, want %+v", manifest.Builds, want)
+	}
+}
+
+func equalBuild(a, b manifestBuild) bool {
+	return slices.Equal(a.Platforms, b.Platforms) && slices.Equal(a.Command, b.Command)
 }

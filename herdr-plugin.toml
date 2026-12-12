@@ -2,9 +2,16 @@ id = "herdr-jira"
 name = "herdr-jira"
 version = "0.1.0"
 min_herdr_version = "0.9.3"
+description = "Browse, filter and move Jira Cloud tickets in a herdr tab"
+platforms = ["linux", "macos", "windows"]
 
 [[build]]
+platforms = ["linux", "macos"]
 command = ["go", "build", "-o", "bin/herdr-jira", "./cmd/herdr-jira"]
+
+[[build]]
+platforms = ["windows"]
+command = ["go", "build", "-o", "bin/herdr-jira.exe", "./cmd/herdr-jira"]
 
 [[panes]]
 id = "browser"
