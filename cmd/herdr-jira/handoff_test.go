@@ -4,6 +4,8 @@ import (
 	"bytes"
 	"context"
 	"errors"
+	"fmt"
+	"maps"
 	"os"
 	"path/filepath"
 	"slices"
@@ -21,7 +23,41 @@ func openPaneArgs(workspace string) []string {
 		args = append(args, "--workspace", workspace)
 	}
 
-	return append(args, "--focus")
+	return append(args, "--focus", "--env", herdr.FocusEnv+"=1")
+}
+
+var fakePaneIDs = []string{"w1:p1", "w1:p2", "w1:p5", "w1:p9", "w2:p7", "w3:p9", "wA:p2", "wB:p1", "wB:p7"}
+
+func fakeTabOf(paneID string) string {
+	return strings.Replace(paneID, ":p", ":t", 1)
+}
+
+func fakePaneList() []byte {
+	var panes []string
+
+	for _, paneID := range fakePaneIDs {
+		panes = append(panes, fmt.Sprintf(`{"pane_id":%q,"tab_id":%q}`, paneID, fakeTabOf(paneID)))
+	}
+
+	return []byte(`{"id":"cli:pane:list","result":{"type":"pane_list","panes":[` + strings.Join(panes, ",") + `]}}`)
+}
+
+func focusCalls(paneID string) [][]string {
+	return [][]string{{"pane", "list"}, {"tab", "focus", fakeTabOf(paneID)}, {"plugin", "pane", "focus", paneID}}
+}
+
+func callArgs(calls []herdrCall) [][]string {
+	var args [][]string
+
+	for _, call := range calls {
+		args = append(args, call.args)
+	}
+
+	return args
+}
+
+func sameCalls(calls []herdrCall, want [][]string) bool {
+	return slices.EqualFunc(callArgs(calls), want, slices.Equal)
 }
 
 type herdrCall struct {
@@ -37,7 +73,15 @@ type fakeHerdr struct {
 func (f *fakeHerdr) run(_ context.Context, bin string, args ...string) ([]byte, error) {
 	f.calls = append(f.calls, herdrCall{bin: bin, args: args})
 
-	return nil, f.err
+	if f.err != nil {
+		return nil, f.err
+	}
+
+	if slices.Equal(args, []string{"pane", "list"}) {
+		return fakePaneList(), nil
+	}
+
+	return nil, nil
 }
 
 func shortStateDir(t *testing.T) string {
@@ -107,6 +151,71 @@ func TestRunListensForHandOff(t *testing.T) {
 
 	if _, err := os.Stat(path); !errors.Is(err, os.ErrNotExist) {
 		t.Fatalf("socket left after exit: %v", err)
+	}
+}
+
+func TestRunClaimsItsTab(t *testing.T) {
+	tests := []struct {
+		name      string
+		vars      map[string]string
+		herdrErr  error
+		wantCalls [][]string
+		wantWarn  string
+	}{
+		{
+			name:      "renames the tab",
+			wantCalls: [][]string{{"pane", "list"}, {"tab", "rename", "w1:t2", "Jira"}},
+		},
+		{
+			name:      "focuses the tab when opened with focus",
+			vars:      map[string]string{herdr.FocusEnv: "1"},
+			wantCalls: [][]string{{"pane", "list"}, {"tab", "rename", "w1:t2", "Jira"}, {"tab", "focus", "w1:t2"}},
+		},
+		{
+			name:      "herdr failure is a warning",
+			herdrErr:  errors.New("no server"),
+			wantCalls: [][]string{{"pane", "list"}},
+			wantWarn:  "tab: no server",
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			vars := map[string]string{stateDirEnv: shortStateDir(t), paneIDEnv: "w1:p2"}
+			maps.Copy(vars, tt.vars)
+			recorder := &uiRecorder{}
+			fake := &fakeHerdr{err: tt.herdrErr}
+			env := testEnv(vars, recorder)
+			env.runHerdr = fake.run
+
+			if code := runMain(nil, &bytes.Buffer{}, env); code != 0 {
+				t.Fatalf("exit code %d", code)
+			}
+
+			if !sameCalls(fake.calls, tt.wantCalls) {
+				t.Fatalf("calls %q, want %q", callArgs(fake.calls), tt.wantCalls)
+			}
+
+			if got := fmt.Sprint(recorder.configs[0].Warnings); tt.wantWarn != "" && !strings.Contains(got, tt.wantWarn) || tt.wantWarn == "" && got != "[]" {
+				t.Fatalf("warnings %s, want %q", got, tt.wantWarn)
+			}
+		})
+	}
+}
+
+func TestRunSecondInstanceLeavesTheTabAlone(t *testing.T) {
+	dir := shortStateDir(t)
+	listenAt(t, dir, "w1:p2")
+	fake := &fakeHerdr{}
+	env := testEnv(map[string]string{stateDirEnv: dir, paneIDEnv: "w1:p5", herdr.FocusEnv: "1"}, &uiRecorder{})
+	env.runHerdr = fake.run
+
+	if code := runMain(nil, &bytes.Buffer{}, env); code != 0 {
+		t.Fatalf("exit code %d", code)
+	}
+
+	if len(fake.calls) != 0 {
+		t.Fatalf("calls %q, want none", callArgs(fake.calls))
 	}
 }
 
@@ -210,15 +319,15 @@ func TestRunHandOffFailureIsAWarning(t *testing.T) {
 
 func TestToggleCommand(t *testing.T) {
 	tests := []struct {
-		name     string
-		live     bool
-		bin      string
-		wantBin  string
-		wantArgs []string
+		name      string
+		live      bool
+		bin       string
+		wantBin   string
+		wantCalls [][]string
 	}{
-		{name: "live instance is focused", live: true, bin: "/opt/herdr/bin/herdr", wantBin: "/opt/herdr/bin/herdr", wantArgs: []string{"plugin", "pane", "focus", "w1:p2"}},
-		{name: "no listener opens a pane in the workspace", bin: "/opt/herdr/bin/herdr", wantBin: "/opt/herdr/bin/herdr", wantArgs: openPaneArgs("w1")},
-		{name: "herdr from PATH without HERDR_BIN_PATH", wantBin: "herdr", wantArgs: openPaneArgs("w1")},
+		{name: "live instance tab and pane are focused", live: true, bin: "/opt/herdr/bin/herdr", wantBin: "/opt/herdr/bin/herdr", wantCalls: focusCalls("w1:p2")},
+		{name: "no listener opens a pane in the workspace", bin: "/opt/herdr/bin/herdr", wantBin: "/opt/herdr/bin/herdr", wantCalls: [][]string{openPaneArgs("w1")}},
+		{name: "herdr from PATH without HERDR_BIN_PATH", wantBin: "herdr", wantCalls: [][]string{openPaneArgs("w1")}},
 	}
 
 	for _, tt := range tests {
@@ -238,8 +347,8 @@ func TestToggleCommand(t *testing.T) {
 				t.Fatalf("exit code %d, stderr %q", code, stderr.String())
 			}
 
-			if len(fake.calls) != 1 || fake.calls[0].bin != tt.wantBin || !slices.Equal(fake.calls[0].args, tt.wantArgs) {
-				t.Fatalf("calls %+v, want %s %q", fake.calls, tt.wantBin, tt.wantArgs)
+			if !sameCalls(fake.calls, tt.wantCalls) || fake.calls[0].bin != tt.wantBin {
+				t.Fatalf("calls %+v, want %s %q", fake.calls, tt.wantBin, tt.wantCalls)
 			}
 		})
 	}
@@ -349,7 +458,7 @@ func TestOpenURLCommandLiveInstance(t *testing.T) {
 				t.Fatalf("live instance got %+v, want %+v", got, want)
 			}
 
-			if len(fake.calls) != 1 || fake.calls[0].bin != "/opt/herdr/bin/herdr" || !slices.Equal(fake.calls[0].args, []string{"plugin", "pane", "focus", "w1:p2"}) {
+			if !sameCalls(fake.calls, focusCalls("w1:p2")) || fake.calls[0].bin != "/opt/herdr/bin/herdr" {
 				t.Fatalf("calls %+v", fake.calls)
 			}
 		})
@@ -521,7 +630,7 @@ func TestRunSecondInstanceForwardsStartupLink(t *testing.T) {
 		t.Fatalf("live instance got %+v", got)
 	}
 
-	if len(fake.calls) != 1 || !slices.Equal(fake.calls[0].args, []string{"plugin", "pane", "focus", "w1:p2"}) {
+	if !sameCalls(fake.calls, focusCalls("w1:p2")) {
 		t.Fatalf("calls %+v", fake.calls)
 	}
 }

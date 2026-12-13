@@ -49,7 +49,7 @@ func TestToggleWorkspaceSources(t *testing.T) {
 			tt.vars[stateDirEnv] = dir
 			calls := runToggle(t, tt.vars)
 
-			if len(calls) != 1 || !slices.Equal(calls[0].args, []string{"plugin", "pane", "focus", tt.wantPane}) {
+			if !sameCalls(calls, focusCalls(tt.wantPane)) {
 				t.Fatalf("calls %+v, want focus %s", calls, tt.wantPane)
 			}
 		})
@@ -112,7 +112,7 @@ func TestOpenURLGoesToTheClickedWorkspace(t *testing.T) {
 		t.Fatalf("workspace A got %+v", got)
 	}
 
-	if len(fake.calls) != 1 || !slices.Equal(fake.calls[0].args, []string{"plugin", "pane", "focus", "wB:p7"}) {
+	if !sameCalls(fake.calls, focusCalls("wB:p7")) {
 		t.Fatalf("calls %+v", fake.calls)
 	}
 }

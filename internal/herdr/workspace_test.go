@@ -144,7 +144,7 @@ func TestToggleNeverFocusesAnotherWorkspace(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	want := []string{"plugin", "pane", "open", "--plugin", "herdr-jira", "--entrypoint", "browser", "--placement", "tab", "--workspace", "wB", "--focus"}
+	want := openPaneArgs("wB", nil)
 
 	if len(fake.calls) != 1 || !slices.Equal(fake.calls[0].args, want) {
 		t.Fatalf("calls %+v, want %q", fake.calls, want)
@@ -161,7 +161,7 @@ func TestToggleFocusesItsOwnWorkspace(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if len(fake.calls) != 1 || !slices.Equal(fake.calls[0].args, []string{"plugin", "pane", "focus", "wB:p7"}) {
+	if !sameCalls(fake.calls, focusCalls("wB:p7", "wB:t3")) {
 		t.Fatalf("calls %+v", fake.calls)
 	}
 }

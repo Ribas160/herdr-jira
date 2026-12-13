@@ -47,6 +47,7 @@ const (
 	stateDirEnv    = "HERDR_PLUGIN_STATE_DIR"
 	paneIDEnv      = "HERDR_PANE_ID"
 	workspaceIDEnv = "HERDR_WORKSPACE_ID"
+	tabIDEnv       = "HERDR_TAB_ID"
 	herdrBinEnv    = "HERDR_BIN_PATH"
 )
 
@@ -250,9 +251,29 @@ func runBrowser(opts options, env environment) error {
 	if server != nil {
 		defer server.Close()
 		cfg.Links = links
+		cfg.Warnings = appendTabWarning(cfg.Warnings, claimTab(env))
 	}
 
 	return env.runUI(withHandOffError(cfg, err))
+}
+
+// The manifest pane title does not name the tab and `pane open --focus` does not switch to it.
+func claimTab(env environment) error {
+	ctx, cancel := context.WithTimeout(context.Background(), herdrTimeout)
+	defer cancel()
+
+	paneID := strings.TrimSpace(env.getenv(paneIDEnv))
+	focus := strings.TrimSpace(env.getenv(herdr.FocusEnv)) != ""
+
+	return newHerdrCLI(env).ClaimTab(ctx, paneID, env.getenv(tabIDEnv), focus)
+}
+
+func appendTabWarning(warnings []error, err error) []error {
+	if err == nil {
+		return warnings
+	}
+
+	return append(warnings, fmt.Errorf("tab: %w", err))
 }
 
 func withHandOffError(cfg ui.Config, err error) ui.Config {

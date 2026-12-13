@@ -33,12 +33,6 @@ func NewCLI(bin string, run Runner) *CLI {
 	return &CLI{bin: bin, run: run}
 }
 
-func (c *CLI) FocusPane(ctx context.Context, paneID string) error {
-	_, err := c.run(ctx, c.bin, "plugin", "pane", "focus", paneID)
-
-	return err
-}
-
 func (c *CLI) OpenPane(ctx context.Context, workspace string, env []string) error {
 	_, err := c.run(ctx, c.bin, openPaneArgs(workspace, env)...)
 
@@ -52,7 +46,7 @@ func openPaneArgs(workspace string, env []string) []string {
 		args = append(args, "--workspace", workspace)
 	}
 
-	args = append(args, "--focus")
+	args = append(args, "--focus", "--env", FocusEnv+"=1")
 
 	for _, pair := range env {
 		args = append(args, "--env", pair)

@@ -224,7 +224,7 @@ func TestOpenURLLiveInstanceFocusesPane(t *testing.T) {
 		t.Fatalf("handler got %+v", got)
 	}
 
-	if len(fake.calls) != 1 || !slices.Equal(fake.calls[0].args, []string{"plugin", "pane", "focus", "w1:p2"}) {
+	if !sameCalls(fake.calls, focusCalls("w1:p2", "w1:t2")) {
 		t.Fatalf("calls %+v", fake.calls)
 	}
 }

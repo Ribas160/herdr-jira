@@ -26,9 +26,9 @@ herdr plugin (Go, Bubble Tea v2) that browses Jira Cloud tickets in a herdr tab.
 - One independent Jira tab per herdr workspace: each `run` listens on its workspace's socket
   (`herdr.SocketPath`, `<state dir>/ws-<id>.sock`) and "already running" applies per workspace only. The
   workspace comes from `HERDR_WORKSPACE_ID`, the action context's `workspace_id`, or the pane id prefix
-  (`<workspace>:p<n>`). `toggle` and `open-url` act on that workspace only: focus the answering pane, else
-  `plugin pane open … --workspace <id> --focus`. Nothing is shared between tabs except the attachment cache
-  (temp file + rename).
+  (`<workspace>:p<n>`). `toggle` and `open-url` act on that workspace only: focus the answering pane's tab, else
+  `plugin pane open … --workspace <id> --focus --env HERDR_JIRA_FOCUS=1`. Nothing is shared between tabs except the
+  attachment cache (temp file + rename).
 - Style: no comments by default, multiline `if` with braces and a blank line before it, small functions, slices
   over sets, `gofmt`.
 
@@ -38,6 +38,10 @@ herdr plugin (Go, Bubble Tea v2) that browses Jira Cloud tickets in a herdr tab.
   `{"op":"open","url":…,"from_pane":…}` → `{"pane_id":…}` or `{"error":…}`. A new pane gets the link through
   `HERDR_JIRA_OPEN_URL` / `HERDR_JIRA_FROM_PANE`. `open-url` forwards any URL; the tab decides (toast if not a
   ticket of its site).
+- herdr names a plugin tab by number (the manifest pane `title` is ignored), `pane open --focus` does not switch to
+  the new tab, and `plugin pane focus` does not switch tabs. So the pane that owns the workspace socket renames its
+  tab to `Jira` on start (tab from `pane list`, else `HERDR_TAB_ID`) and runs `tab focus` when `HERDR_JIRA_FOCUS`
+  is set; focusing a running pane runs `tab focus` on its tab first.
 - `images = "auto"` means preview: inside a herdr pane herdr answers the Kitty graphics query itself, so detection
   says nothing about the outer terminal. The program forces the Kitty protocol for `inline`.
 - ADF `media` → attachment: `attrs.alt` is the filename; otherwise the rendered HTML's `data-media-services-id`

@@ -13,6 +13,8 @@ import (
 	"testing"
 )
 
+const paneListOutput = `{"id":"cli:pane:list","result":{"type":"pane_list","panes":[{"pane_id":"w1:p1","tab_id":"w1:t1"},{"pane_id":"w1:p2","tab_id":"w1:t2"},{"pane_id":"wB:p7","tab_id":"wB:t3"}]}}`
+
 const openPaneOutput = `{"id":"1","result":{"type":"plugin_pane_opened","plugin_pane":{"pane":{"pane_id":"w1:p9","tab_id":"w1:t3"}}}}`
 
 type herdrCall struct {
@@ -33,11 +35,27 @@ func (f *fakeHerdr) run(_ context.Context, bin string, args ...string) ([]byte, 
 		return nil, f.err
 	}
 
-	if err := f.failures[args[2]]; err != nil {
-		return nil, err
+	command := strings.Join(args, " ")
+
+	for prefix, err := range f.failures {
+		if strings.HasPrefix(command, prefix) {
+			return nil, err
+		}
+	}
+
+	if command == "pane list" {
+		return []byte(paneListOutput), nil
 	}
 
 	return []byte(openPaneOutput), nil
+}
+
+func focusCalls(paneID, tabID string) [][]string {
+	return [][]string{{"pane", "list"}, {"tab", "focus", tabID}, {"plugin", "pane", "focus", paneID}}
+}
+
+func sameCalls(calls []herdrCall, want [][]string) bool {
+	return slices.EqualFunc(calls, want, func(call herdrCall, args []string) bool { return slices.Equal(call.args, args) })
 }
 
 func newFakeHerdr() *fakeHerdr {
@@ -110,7 +128,7 @@ func TestNewCLIBinary(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			fake := newFakeHerdr()
 
-			if err := NewCLI(tt.bin, fake.run).FocusPane(context.Background(), "w1:p2"); err != nil {
+			if err := NewCLI(tt.bin, fake.run).FocusTab(context.Background(), "w1:t2"); err != nil {
 				t.Fatal(err)
 			}
 
@@ -121,17 +139,112 @@ func TestNewCLIBinary(t *testing.T) {
 	}
 }
 
-func TestFocusPaneArgs(t *testing.T) {
+func TestFocusPaneFocusesItsTabFirst(t *testing.T) {
 	fake := newFakeHerdr()
 
 	if err := NewCLI("herdr", fake.run).FocusPane(context.Background(), "w1:p2"); err != nil {
 		t.Fatal(err)
 	}
 
-	want := []string{"plugin", "pane", "focus", "w1:p2"}
-
-	if len(fake.calls) != 1 || !slices.Equal(fake.calls[0].args, want) {
+	if want := focusCalls("w1:p2", "w1:t2"); !sameCalls(fake.calls, want) {
 		t.Fatalf("calls %+v, want %v", fake.calls, want)
+	}
+}
+
+func TestFocusPaneFailures(t *testing.T) {
+	tests := []struct {
+		name      string
+		paneID    string
+		failures  map[string]error
+		wantErr   string
+		wantCalls int
+	}{
+		{name: "pane missing from the list", paneID: "w9:p1", wantErr: "pane w9:p1 not found", wantCalls: 1},
+		{name: "pane list fails", paneID: "w1:p2", failures: map[string]error{"pane list": errors.New("no server")}, wantErr: "no server", wantCalls: 1},
+		{name: "tab focus fails", paneID: "w1:p2", failures: map[string]error{"tab focus": errors.New("tab gone")}, wantErr: "tab gone", wantCalls: 2},
+		{name: "pane focus fails", paneID: "w1:p2", failures: map[string]error{"plugin pane focus": errors.New("pane gone")}, wantErr: "pane gone", wantCalls: 3},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			fake := &fakeHerdr{failures: tt.failures}
+
+			err := NewCLI("herdr", fake.run).FocusPane(context.Background(), tt.paneID)
+
+			if err == nil || !strings.Contains(err.Error(), tt.wantErr) || len(fake.calls) != tt.wantCalls {
+				t.Fatalf("err %v, calls %+v", err, fake.calls)
+			}
+		})
+	}
+}
+
+func TestPaneTabRejectsMalformedList(t *testing.T) {
+	run := func(context.Context, string, ...string) ([]byte, error) { return []byte("not json"), nil }
+
+	if _, err := NewCLI("herdr", run).PaneTab(context.Background(), "w1:p2"); err == nil || !strings.Contains(err.Error(), "parse herdr pane list") {
+		t.Fatalf("err %v", err)
+	}
+}
+
+func TestClaimTab(t *testing.T) {
+	tests := []struct {
+		name      string
+		paneID    string
+		envTab    string
+		focus     bool
+		failures  map[string]error
+		wantCalls [][]string
+		wantErr   string
+	}{
+		{
+			name:      "renames the listed tab",
+			paneID:    "w1:p2",
+			envTab:    "w1:t9",
+			wantCalls: [][]string{{"pane", "list"}, {"tab", "rename", "w1:t2", "Jira"}},
+		},
+		{
+			name:      "focuses when asked",
+			paneID:    "w1:p2",
+			focus:     true,
+			wantCalls: [][]string{{"pane", "list"}, {"tab", "rename", "w1:t2", "Jira"}, {"tab", "focus", "w1:t2"}},
+		},
+		{
+			name:      "falls back to HERDR_TAB_ID when the list fails",
+			paneID:    "w1:p2",
+			envTab:    " w1:t9 ",
+			failures:  map[string]error{"pane list": errors.New("no server")},
+			wantCalls: [][]string{{"pane", "list"}, {"tab", "rename", "w1:t9", "Jira"}},
+		},
+		{
+			name:      "no tab anywhere",
+			paneID:    "w9:p1",
+			wantCalls: [][]string{{"pane", "list"}},
+			wantErr:   "pane w9:p1 not found",
+		},
+		{
+			name:      "rename failure still focuses",
+			paneID:    "w1:p2",
+			focus:     true,
+			failures:  map[string]error{"tab rename": errors.New("rename refused")},
+			wantCalls: [][]string{{"pane", "list"}, {"tab", "rename", "w1:t2", "Jira"}, {"tab", "focus", "w1:t2"}},
+			wantErr:   "rename refused",
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			fake := &fakeHerdr{failures: tt.failures}
+
+			err := NewCLI("herdr", fake.run).ClaimTab(context.Background(), tt.paneID, tt.envTab, tt.focus)
+
+			if !sameCalls(fake.calls, tt.wantCalls) {
+				t.Fatalf("calls %+v, want %q", fake.calls, tt.wantCalls)
+			}
+
+			if tt.wantErr == "" && err != nil || tt.wantErr != "" && (err == nil || !strings.Contains(err.Error(), tt.wantErr)) {
+				t.Fatalf("err %v, want %q", err, tt.wantErr)
+			}
+		})
 	}
 }
 
@@ -144,19 +257,19 @@ func TestOpenPaneArgsAndEnv(t *testing.T) {
 	}{
 		{
 			name: "no workspace, no env",
-			want: []string{"plugin", "pane", "open", "--plugin", "herdr-jira", "--entrypoint", "browser", "--placement", "tab", "--focus"},
+			want: []string{"plugin", "pane", "open", "--plugin", "herdr-jira", "--entrypoint", "browser", "--placement", "tab", "--focus", "--env", "HERDR_JIRA_FOCUS=1"},
 		},
 		{
 			name:      "workspace before focus",
 			workspace: "w2",
-			want:      []string{"plugin", "pane", "open", "--plugin", "herdr-jira", "--entrypoint", "browser", "--placement", "tab", "--workspace", "w2", "--focus"},
+			want:      []string{"plugin", "pane", "open", "--plugin", "herdr-jira", "--entrypoint", "browser", "--placement", "tab", "--workspace", "w2", "--focus", "--env", "HERDR_JIRA_FOCUS=1"},
 		},
 		{
 			name:      "env pairs in order",
 			workspace: "w1",
 			env:       []string{"HERDR_JIRA_OPEN_URL=https://acme.atlassian.net/browse/SHOP-1182", "HERDR_JIRA_FROM_PANE=w1:p1"},
 			want: []string{
-				"plugin", "pane", "open", "--plugin", "herdr-jira", "--entrypoint", "browser", "--placement", "tab", "--workspace", "w1", "--focus",
+				"plugin", "pane", "open", "--plugin", "herdr-jira", "--entrypoint", "browser", "--placement", "tab", "--workspace", "w1", "--focus", "--env", "HERDR_JIRA_FOCUS=1",
 				"--env", "HERDR_JIRA_OPEN_URL=https://acme.atlassian.net/browse/SHOP-1182",
 				"--env", "HERDR_JIRA_FROM_PANE=w1:p1",
 			},
@@ -325,24 +438,24 @@ func TestCloseRemovesSocket(t *testing.T) {
 
 func TestToggle(t *testing.T) {
 	tests := []struct {
-		name     string
-		setup    func(t *testing.T, path string)
-		wantArgs []string
+		name      string
+		setup     func(t *testing.T, path string)
+		wantCalls [][]string
 	}{
 		{
-			name:     "live instance is focused",
-			setup:    func(t *testing.T, path string) { listen(t, path, "w1:p2") },
-			wantArgs: []string{"plugin", "pane", "focus", "w1:p2"},
+			name:      "live instance tab and pane are focused",
+			setup:     func(t *testing.T, path string) { listen(t, path, "w1:p2") },
+			wantCalls: focusCalls("w1:p2", "w1:t2"),
 		},
 		{
-			name:     "no listener opens a pane in the workspace",
-			setup:    func(*testing.T, string) {},
-			wantArgs: []string{"plugin", "pane", "open", "--plugin", "herdr-jira", "--entrypoint", "browser", "--placement", "tab", "--workspace", "w1", "--focus"},
+			name:      "no listener opens a pane in the workspace",
+			setup:     func(*testing.T, string) {},
+			wantCalls: [][]string{{"plugin", "pane", "open", "--plugin", "herdr-jira", "--entrypoint", "browser", "--placement", "tab", "--workspace", "w1", "--focus", "--env", "HERDR_JIRA_FOCUS=1"}},
 		},
 		{
-			name:     "stale socket opens a pane in the workspace",
-			setup:    writeStaleSocket,
-			wantArgs: []string{"plugin", "pane", "open", "--plugin", "herdr-jira", "--entrypoint", "browser", "--placement", "tab", "--workspace", "w1", "--focus"},
+			name:      "stale socket opens a pane in the workspace",
+			setup:     writeStaleSocket,
+			wantCalls: [][]string{{"plugin", "pane", "open", "--plugin", "herdr-jira", "--entrypoint", "browser", "--placement", "tab", "--workspace", "w1", "--focus", "--env", "HERDR_JIRA_FOCUS=1"}},
 		},
 	}
 
@@ -356,8 +469,8 @@ func TestToggle(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if len(fake.calls) != 1 || fake.calls[0].bin != "/opt/herdr" || !slices.Equal(fake.calls[0].args, tt.wantArgs) {
-				t.Fatalf("calls %+v, want %q", fake.calls, tt.wantArgs)
+			if !sameCalls(fake.calls, tt.wantCalls) || fake.calls[0].bin != "/opt/herdr" {
+				t.Fatalf("calls %+v, want %q", fake.calls, tt.wantCalls)
 			}
 		})
 	}
@@ -378,7 +491,7 @@ func TestToggleReportsHerdrErrors(t *testing.T) {
 func TestToggleDoesNotOpenSecondPaneWhenFocusFails(t *testing.T) {
 	target := NewTarget(shortStateDir(t), "w1")
 	listen(t, target.Socket, "w1:p2")
-	fake := &fakeHerdr{failures: map[string]error{"focus": errors.New("pane w1:p2 not found")}}
+	fake := &fakeHerdr{failures: map[string]error{"plugin pane focus": errors.New("pane w1:p2 not found")}}
 
 	err := Toggle(context.Background(), NewCLI("herdr", fake.run), target)
 
@@ -386,7 +499,7 @@ func TestToggleDoesNotOpenSecondPaneWhenFocusFails(t *testing.T) {
 		t.Fatalf("error %v, want the focus error", err)
 	}
 
-	if len(fake.calls) != 1 || fake.calls[0].args[2] != "focus" {
+	if !sameCalls(fake.calls, focusCalls("w1:p2", "w1:t2")) {
 		t.Fatalf("calls %+v, want only the focus attempt", fake.calls)
 	}
 }
