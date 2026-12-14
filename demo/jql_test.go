@@ -56,6 +56,11 @@ func TestSearchFollowsFilterJQL(t *testing.T) {
 			want:   []string{"SHOP-1190"},
 		},
 		{
+			name:   "project key search, filters still apply",
+			filter: filter.Filter{Assignees: []filter.Person{filter.Me()}, Text: "ops", KnownProjects: []string{"OPS", "SHOP"}},
+			want:   []string{"OPS-96"},
+		},
+		{
 			name:   "unassigned or a person, any status",
 			filter: filter.Filter{Assignees: []filter.Person{filter.Unassigned(), filter.User("acc-carol", "Carol N")}, Statuses: []string{}},
 			want:   []string{"OPS-101", "SHOP-1190"},

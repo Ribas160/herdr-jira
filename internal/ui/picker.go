@@ -79,6 +79,7 @@ type pickerState struct {
 	found     peopleResult
 	peopleErr error
 	searched  bool
+	fromForm  bool
 }
 
 type peopleDueMsg struct {
@@ -108,8 +109,12 @@ func (m *Model) openPicker(kind pickerKind) tea.Cmd {
 		return nil
 	}
 
-	p := &pickerState{kind: kind, query: newPickerInput(m.styles.palette)}
-	p.chosen, p.custom = m.chosenFromFilter(kind)
+	return m.openPickerFor(kind, m.filter, false)
+}
+
+func (m *Model) openPickerFor(kind pickerKind, base filter.Filter, fromForm bool) tea.Cmd {
+	p := &pickerState{kind: kind, query: newPickerInput(m.styles.palette), fromForm: fromForm}
+	p.chosen, p.custom = m.chosenFrom(base, kind)
 	m.picker = p
 
 	return tea.Batch(p.query.Focus(), m.retrySource(kind))
@@ -133,19 +138,19 @@ func (m *Model) retrySource(kind pickerKind) tea.Cmd {
 	return nil
 }
 
-func (m *Model) chosenFromFilter(kind pickerKind) ([]pickerEntry, bool) {
+func (m *Model) chosenFrom(base filter.Filter, kind pickerKind) ([]pickerEntry, bool) {
 	switch kind {
 	case pickerAssignee:
-		return m.personEntries(m.filter.Assignees), true
+		return m.personEntries(base.Assignees), true
 	case pickerProject:
-		return m.projectEntries(m.filter.Projects), true
+		return m.projectEntries(base.Projects), true
 	}
 
-	if m.filter.Statuses == nil {
+	if base.Statuses == nil {
 		return nil, false
 	}
 
-	return m.statusEntries(m.filter.Statuses), true
+	return m.statusEntries(base.Statuses), true
 }
 
 func (m *Model) handlePickerKey(msg tea.KeyPressMsg) tea.Cmd {
@@ -170,7 +175,14 @@ func (m *Model) handlePickerKey(msg tea.KeyPressMsg) tea.Cmd {
 }
 
 func (m *Model) applyPicker() tea.Cmd {
-	next := m.pickedFilter()
+	if m.picker.fromForm {
+		m.filterForm.draft = m.pickedFrom(m.filterForm.draft)
+		m.closePicker()
+
+		return nil
+	}
+
+	next := m.pickedFrom(m.filter)
 	m.closePicker()
 	changed := next.JQL() != m.filter.JQL()
 	m.filter = next
@@ -182,8 +194,8 @@ func (m *Model) applyPicker() tea.Cmd {
 	return m.reload()
 }
 
-func (m *Model) pickedFilter() filter.Filter {
-	next := m.filter
+func (m *Model) pickedFrom(base filter.Filter) filter.Filter {
+	next := base
 	chosen := m.chosenEntries()
 
 	switch m.picker.kind {

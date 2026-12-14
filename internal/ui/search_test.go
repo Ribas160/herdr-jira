@@ -1,12 +1,15 @@
 package ui
 
 import (
+	"errors"
+	"slices"
 	"strings"
 	"testing"
 
 	tea "charm.land/bubbletea/v2"
 	"github.com/charmbracelet/x/exp/teatest/v2"
 
+	"github.com/Ribas160/herdr-jira/internal/filter"
 	"github.com/Ribas160/herdr-jira/internal/jira"
 )
 
@@ -154,12 +157,16 @@ func TestSearchHint(t *testing.T) {
 		{"coupon", searchTextHint},
 		{"shop-1175", searchKeyHint},
 		{" SHOP-1175 ", searchKeyHint},
-		{"SHOP-", searchTextHint},
+		{"SHOP-", searchProjectHint},
+		{"shop", searchProjectHint},
+		{"OPS-", searchTextHint},
 		{"SHOP 1175", searchTextHint},
 	}
 
+	known := filter.Filter{KnownProjects: []string{"SHOP", "BILL"}}
+
 	for _, tt := range tests {
-		if got := searchHint(tt.text); got != tt.want {
+		if got := searchHint(known, tt.text); got != tt.want {
 			t.Errorf("searchHint(%q) = %q, want %q", tt.text, got, tt.want)
 		}
 	}
@@ -313,7 +320,7 @@ func TestKeySearchWithoutResultShowsKeyEmptyState(t *testing.T) {
 		"No tickets",
 		"Nothing matches: assignee me · project all · status not done · key SHOP-404 or text “shop-404”",
 		"SHOP-404 may exist outside these filters: they always apply",
-		"a p s change filters · / search · esc clear search",
+		"f change filters · / search · esc clear search",
 	)
 }
 
@@ -339,7 +346,7 @@ func TestEmptyStateWithoutSearchOmitsClearHint(t *testing.T) {
 	h.startLoaded()
 
 	text := viewText(h.model)
-	requireContains(t, text, "a p s change filters · / search")
+	requireContains(t, text, "f change filters · / search")
 
 	if strings.Contains(text, "esc clear search") {
 		t.Fatal("empty state without a search offers esc clear search")
@@ -505,5 +512,67 @@ func TestSearchBlurredOnSetupScreen(t *testing.T) {
 
 	if h.model.searchFocused() {
 		t.Fatal("search stayed focused on the setup screen")
+	}
+}
+
+func TestSearchProjectKeyMatchesTheProject(t *testing.T) {
+	client := searchClient(sampleRows, pageOf("", sampleIssues(sampleRows)...))
+	client.projects = []jira.Project{{Key: "SHOP", Name: "Shop"}, {Key: "BILL", Name: "Billing"}}
+	h := newHarness(t, client)
+	h.startLoaded()
+
+	h.press("/")
+	h.typeText("bill-")
+	h.settle(h.press("enter"))
+
+	if jql := lastSearch(t, client).jql; !strings.Contains(jql, `(project = "BILL" OR summary ~ "bill\\-"`) {
+		t.Fatalf("search JQL %q has no project clause", jql)
+	}
+
+	if line, ok := h.model.keyOutsideLine(); !ok || line != "BILL tickets"+keyOutsideText {
+		t.Fatalf("outside line %q, %v", line, ok)
+	}
+}
+
+func TestProjectsLoadedAfterAProjectSearchReload(t *testing.T) {
+	tests := []struct {
+		name       string
+		text       string
+		wantReload bool
+	}{
+		{name: "project search reloads", text: "shop", wantReload: true},
+		{name: "plain search keeps the list", text: "coupon"},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			client := searchClient(sampleRows, pageOf("", sampleIssues(sampleRows)...))
+			h := newHarness(t, client)
+			h.startLoaded()
+			h.model.filter.Text = tt.text
+			h.model.filter.KnownProjects = nil
+			searches := len(client.searches)
+
+			res := response[[]jira.Project]{value: []jira.Project{{Key: "shop", Name: "Shop"}}}
+			h.settle(runCmd(h.model.handleProjects(res)))
+
+			if got := len(client.searches) > searches; got != tt.wantReload {
+				t.Fatalf("reloaded %v, want %v (searches %d → %d)", got, tt.wantReload, searches, len(client.searches))
+			}
+
+			if want := []string{"SHOP"}; !slices.Equal(h.model.filter.KnownProjects, want) {
+				t.Fatalf("known projects %v, want %v", h.model.filter.KnownProjects, want)
+			}
+		})
+	}
+}
+
+func TestProjectsLoadFailureKeepsKnownProjects(t *testing.T) {
+	h := newHarness(t, searchClient(sampleRows))
+	h.startLoaded()
+	h.model.filter.KnownProjects = []string{"SHOP"}
+
+	if cmd := h.model.handleProjects(response[[]jira.Project]{err: errors.New("boom")}); cmd != nil || len(h.model.filter.KnownProjects) != 1 {
+		t.Fatalf("cmd %v, known %v", cmd, h.model.filter.KnownProjects)
 	}
 }

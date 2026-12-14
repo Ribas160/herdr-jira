@@ -3,6 +3,7 @@ package filter
 import (
 	"fmt"
 	"regexp"
+	"slices"
 	"strings"
 	"unicode"
 )
@@ -18,7 +19,10 @@ const (
 
 const KeyPattern = `[A-Za-z][A-Za-z0-9_]+-\d+`
 
-var keyPattern = regexp.MustCompile(`^` + KeyPattern + `$`)
+var (
+	keyPattern     = regexp.MustCompile(`^` + KeyPattern + `$`)
+	projectPattern = regexp.MustCompile(`^([A-Za-z][A-Za-z0-9_]*)-?$`)
+)
 
 type PersonKind int
 
@@ -39,6 +43,9 @@ type Filter struct {
 	Projects  []string
 	Statuses  []string
 	Text      string
+	// Jira rejects a query naming a project that does not exist, so a search only becomes a project match
+	// for these keys.
+	KnownProjects []string
 }
 
 type SummaryItem struct {
@@ -65,6 +72,18 @@ func Default() Filter {
 
 func IsKey(text string) bool {
 	return keyPattern.MatchString(strings.TrimSpace(text))
+}
+
+func (f Filter) TextProject() (string, bool) {
+	match := projectPattern.FindStringSubmatch(strings.TrimSpace(f.Text))
+
+	if match == nil {
+		return "", false
+	}
+
+	project := strings.ToUpper(match[1])
+
+	return project, slices.Contains(f.KnownProjects, project)
 }
 
 func (f Filter) JQL() string {
@@ -140,6 +159,10 @@ func (f Filter) textClause() string {
 
 	if IsKey(text) {
 		parts = append([]string{"key = " + strings.ToUpper(text)}, parts...)
+	}
+
+	if project, ok := f.TextProject(); ok {
+		parts = append([]string{"project = " + quote(project)}, parts...)
 	}
 
 	return "(" + strings.Join(parts, " OR ") + ")"
@@ -275,6 +298,10 @@ func (f Filter) textItem() (SummaryItem, bool) {
 
 	if IsKey(text) {
 		return SummaryItem{Key: "key", Value: strings.ToUpper(text) + " or text " + quoted, Search: true}, true
+	}
+
+	if project, ok := f.TextProject(); ok {
+		return SummaryItem{Key: "project", Value: project + " or text " + quoted, Search: true}, true
 	}
 
 	return SummaryItem{Key: "text", Value: quoted, Search: true}, true

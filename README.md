@@ -9,9 +9,10 @@ status without leaving the terminal.
 
 ## Features
 
-- **Filters** for assignee, project and status, all multiselect. Defaults: assigned to me, every project, every
-  status outside the Done category.
-- **Search** over summary and description; an exact key (`SHOP-123`) also finds that ticket.
+- **Filters** for assignee, project and status, all multiselect, each on its own key or all in one form (`f`).
+  Defaults: assigned to me, every project, every status outside the Done category.
+- **Search** over summary and description; an exact key (`SHOP-123`) also finds that ticket, and a project key
+  (`shop` or `SHOP-`) finds every ticket of that project.
 - **Ticket view** with the description (headings, lists, task lists, code, links), comments and attachments.
 - **Images** drawn inline with Kitty graphics, or opened in Quick Look / the default viewer / the browser.
 - **Status changes**, including transitions that ask for fields (select, text and rich text) and an optional
@@ -124,8 +125,9 @@ defaults.
 
 | Where | Keys |
 |---|---|
-| List | `↑` `↓` move · `enter` open ticket · `/` search · `a` assignee · `p` project · `s` status · `t` change status · `o` open in browser · `y` copy ticket URL · `r` refresh · `?` keys · `q` close |
+| List | `↑` `↓` move · `enter` open ticket · `/` search · `f` filters form · `a` assignee · `p` project · `s` status · `t` change status · `o` open in browser · `y` copy ticket URL · `r` refresh · `?` keys · `q` close |
 | Search | type text or a key · `enter` keep the text, back to the list · `↓` back to the list · `esc` clear |
+| Filters form | `↑` `↓` field · `space` open the field's picker · type on the Search row · `enter` apply all · `ctrl+r` reset to the defaults · `esc` cancel |
 | Filter pickers | type to filter · `↑` `↓` move · `space` toggle · `enter` apply · `ctrl+r` reset to the default · `esc` cancel |
 | Ticket | `1` `2` `3` Description / Comments / Attachments · `↑` `↓` scroll or move · `tab` next image · `enter` open image or attachment · `t` change status · `o` open in browser · `y` copy ticket URL · `r` refresh · `esc` back to the list · `q` close |
 | Image viewer | `←` `→` previous / next image · `p` Quick Look (default viewer on Linux and Windows) · `o` open in browser · `esc` back |

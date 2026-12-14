@@ -40,7 +40,7 @@ herdr draws the sidebar (workspaces such as `shop`, `billing`, `payments`; agent
 
 Every screen ends with the footer: a `selection` divider line, then the hints (dim). On every screen except the list the hints start with `esc back` (blue) + ` · `. A toast line (colour per toast) sits right above the footer while present; the next navigation clears it.
 
-Overlays (pickers, transition picker, fields form) are centred boxes ≈ 80 cols wide on panel bg with a blue border and the title on the border (blue); everything behind them is dimmed with the crust backdrop; the footer shows the overlay's hints.
+Overlays (filters form, pickers, transition picker, fields form) are centred boxes ≈ 80 cols wide on panel bg with a blue border and the title on the border (blue); everything behind them is dimmed with the crust backdrop; the footer shows the overlay's hints.
 
 ## Sample data
 
@@ -79,12 +79,12 @@ Header (all list screens):
 ```
 Jira  acme.atlassian.net · Alice M                                              ↻ updated 12s ago · every 60s
 / search key, summary or description…                                          <search hint>
-assignee me  project all  status not done                                   a assignee  p project  s status
+assignee me  project all  status not done                        f filters  a assignee  p project  s status
 ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ```
 - `Jira` blue bold; `site · display name` dim; status right, dim by default.
-- Search line: `/` blue, then the input (placeholder dim); the line has selection bg while focused. Right hint (dim): empty without text, `summary · description` for text, `exact key · summary · description` when the text is a full key (`^[A-Za-z][A-Za-z0-9_]+-\d+$`).
-- Summary line: items separated by ≈ 2 spaces, key dim, value text colour. Items: `assignee` (`me`, `unassigned`, names joined `, `; empty → `any`), `project` (keys joined `, `; empty → `all`), `status` (`not done` default; empty → `any`; names joined `, `). Lists longer than 3 entries show the first two + ` +N` (`To Do, Blocked +3`). Search adds a peach item: `text “coupon”`, or for a full key `key SHOP-1175 or text “shop-1175”` (key upper-cased, text as typed, curly quotes). Right: `a assignee  p project  s status` (blue).
+- Search line: `/` blue, then the input (placeholder dim); the line has selection bg while focused. Right hint (dim): empty without text, `summary · description` for text, `exact key · summary · description` when the text is a full key (`^[A-Za-z][A-Za-z0-9_]+-\d+$`), `project · summary · description` when the text is the key of a loaded project, with or without a trailing `-` (`ms`, `MS-`).
+- Summary line: items separated by ≈ 2 spaces, key dim, value text colour. Items: `assignee` (`me`, `unassigned`, names joined `, `; empty → `any`), `project` (keys joined `, `; empty → `all`), `status` (`not done` default; empty → `any`; names joined `, `). Lists longer than 3 entries show the first two + ` +N` (`To Do, Blocked +3`). Search adds a peach item: `text “coupon”`, for a full key `key SHOP-1175 or text “shop-1175”`, for a project key `project SHOP or text “shop”` (keys upper-cased, text as typed, curly quotes). Right: `f filters  a assignee  p project  s status` (blue).
 - Divider in selection colour.
 
 ### 1. List (default)
@@ -102,7 +102,7 @@ assignee me  project all  status not done                                   a as
              Task · OPS Operations · Alice M              ✎ 1   ▣ 0                   │ Customers filter by stock in …
                                                                                        │
 showing 5 of ~5 · newest updated first                                                 │ enter open · t status · o browser · y copy url
-↑↓ move · enter open · / search · a p s filters · t status · o browser · y copy url · r refresh · ? help · q close
+↑↓ move · enter open · / search · f filters · t status · o browser · y copy url · r refresh · ? help · q close
 ```
 
 - Rows: two lines, padding 1 col left. Line 1: `●` in the category colour, key dim (≈ 10 cols), title (truncated with `…`), status in the category colour (≈ 13 cols), priority glyph + name in the priority colour (≈ 11 cols), updated short form dim, right-aligned (≈ 4 cols). Line 2 (dim): under the title `<type> · <project key> <project name> · <assignee or Unassigned>` (truncated), then `✎ N` under the status column and `▣ N` next to it.
@@ -110,7 +110,7 @@ showing 5 of ~5 · newest updated first                                         
 - Order: updated, newest first. Default filter = assignee me, all projects, status not done.
 - Count line under the rows (dim): `showing N of ~M · newest updated first` (`~M` = approximate count).
 - Preview (right, ≈ 50 cols, left border in selection colour, 2 cols gap): `KEY` dim + `● Status` (category colour); bold title (wraps); grid with dim labels (≈ 11 cols) `Type` · `Priority` (priority colour) · `Project` (`SHOP Shop`) · `Assignee` · `Reporter` · `Updated` (long form); description excerpt (subtext, wraps); bottom line `enter open · t status · o browser · y copy url` (blue). No preview below 110 columns.
-- Hints: `↑↓ move · enter open · / search · a p s filters · t status · o browser · y copy url · r refresh · ? help · q close`
+- Hints: `↑↓ move · enter open · / search · f filters · t status · o browser · y copy url · r refresh · ? help · q close`
 
 ### 2. Search
 
@@ -123,6 +123,13 @@ Hints: `type search · enter keep · esc clear · ↓ list`
 Search line focused with `shop-1175`; right hint `exact key · summary · description`; summary adds `key SHOP-1175 or text “shop-1175”` (peach).
 One row: SHOP-1175 (`Blocked`), preview shows it. Hints as Search.
 
+Project key search (not drawn): `ms` or `MS-` where `MS` is a loaded project matches every ticket of that project
+plus the text matches, inside the other filters (`project = "MS" OR summary ~ … OR description ~ …`). Right hint
+`project · summary · description`, summary `project MS or text “ms”`. Its empty state's second dim line is
+`MS tickets may exist outside these filters: they always apply`. A word that is not a loaded project key stays a
+text search (Jira rejects a query naming an unknown project), and projects that load after the search was typed
+reload the list.
+
 ### 4. Key outside filters
 
 Search line focused with `SHOP-1190` (unassigned, so outside `assignee me`). Summary adds `key SHOP-1190 or text “SHOP-1190”`. Body is the empty state, centred:
@@ -130,7 +137,7 @@ Search line focused with `SHOP-1190` (unassigned, so outside `assignee me`). Sum
 No tickets                                                                     (bold)
 Nothing matches: assignee me · project all · status not done · key SHOP-1190 or text “SHOP-1190”   (dim)
 SHOP-1190 may exist outside these filters: they always apply                  (dim)
-a p s change filters · / search · esc clear search                            (blue)
+f change filters · / search · esc clear search                                (blue)
 ```
 Hints as Search.
 
@@ -145,7 +152,7 @@ Search text `invoice pdf` (not focused). Centred:
 ```
 No tickets                                                                     (bold)
 Nothing matches: assignee me · project all · status not done · text “invoice pdf”   (dim)
-a p s change filters · / search · esc clear search                            (blue)
+f change filters · / search · esc clear search                                (blue)
 ```
 Hints as List.
 
@@ -153,6 +160,33 @@ Hints as List.
 
 Header status `✗ refresh failed · data from 3m ago` (red). Banner under the divider, error banner bg, red text:
 `✗ Refresh failed: Jira did not answer within 15s (acme.atlassian.net). Showing the list from 3 min ago.` + right `r retry` (text colour). The list stays below the banner.
+
+## Filters form (`f`)
+
+Overlay over the list, dim backdrop, blue border, title on the border `Filters`, 72 cols wide:
+```
+▸ Assignee  me                                          space pick
+  Project   all
+  Status    not done
+  Search    none
+
+─────
+enter apply   esc cancel   ctrl+r reset                 (blue)
+```
+- Rows: cursor `▸ ` blue on the focused row, label (10 cols) dim, bold text colour when focused; value in text
+  colour, the same text as the summary line (`me`, `all`, `not done`, lists of 3+ as `A, B +N`). The focused pick
+  row ends with `space pick` (key blue, word dim).
+- `↑↓` moves between rows. `space` on Assignee, Project or Status opens that picker (same overlay as `a`, `p`,
+  `s`) on the form's draft; its `enter` writes the draft and returns to the form, `esc` returns unchanged. Nothing
+  reloads until the form applies.
+- `Search` is the only text field: focused, it shows its raw text with a block cursor and takes every key (spaces,
+  letters, `q`, `f`), at most 100 characters; unfocused it shows `none` or `“text”`. Paste goes there only when it is
+  focused. Other letters on pick rows do nothing.
+- `enter` applies all four at once (search trimmed, the `/` box shows the new text) and reloads only when the query
+  changed; `esc` drops the draft; `ctrl+r` resets the draft to the defaults (assignee me, all projects, not done, no
+  search), applied on `enter`.
+- Hints: `↑↓ field · space pick · enter apply · ctrl+r reset · esc cancel`; on the Search row
+  `type search · ↑↓ field · enter apply · ctrl+r reset · esc cancel`.
 
 ## Filter pickers (`a`, `p`, `s`)
 
@@ -448,4 +482,4 @@ Quick Look mode; opening failed, the image went to the browser instead. Toast (r
 - Active attachment off macOS (anything but images, PDFs and plain text, e.g. `invoice.hta`): opens in the browser
   in every mode; the card and the Attachments row say `enter open in browser`, the toast `↗ invoice.hta opened in the
   browser`.
-- Help (`?`): overlay titled `Keys`, one line per key (`key` blue, description text colour), grouped `List`, `Search`, `Pickers`, `Detail`, `Viewer`, `Status change`; `esc close` (blue) at the bottom. Hints: `esc close`.
+- Help (`?`): overlay titled `Keys`, one line per key (`key` blue, description text colour), grouped `List`, `Search`, `Filters form and pickers`, `Detail`, `Viewer`, `Status change`; `esc close` (blue) at the bottom. Hints: `esc close`.

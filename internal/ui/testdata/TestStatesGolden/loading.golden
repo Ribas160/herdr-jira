@@ -1,6 +1,6 @@
 [1;38;2;137;180;250mJira[m  [38;2;147;153;178macme.atlassian.net · Alice M[m                                                                                                [38;2;137;180;250m⠋[m[38;2;137;180;250m loading…[m
 [38;2;137;180;250m/ [m[38;2;147;153;178ms[m[38;2;147;153;178mearch key, summary or description…[m[38;2;147;153;178m                                                                    [m                                   
-[38;2;147;153;178massignee[m [38;2;205;214;244mme[m  [38;2;147;153;178mproject[m [38;2;205;214;244mall[m  [38;2;147;153;178mstatus[m [38;2;205;214;244mnot done[m                                                                    [38;2;137;180;250ma assignee  p project  s status[m
+[38;2;147;153;178massignee[m [38;2;205;214;244mme[m  [38;2;147;153;178mproject[m [38;2;205;214;244mall[m  [38;2;147;153;178mstatus[m [38;2;205;214;244mnot done[m                                                         [38;2;137;180;250mf filters  a assignee  p project  s status[m
 [38;2;49;50;68m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
  [38;2;137;180;250m⠋[m[38;2;137;180;250m Loading tickets · assignee me · project all · status not done[m                                                                            
                                                                                                                                             
@@ -37,4 +37,4 @@
                                                                                                                                             
                                                                                                                                             
 [38;2;49;50;68m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
-[38;2;147;153;178m↑↓ move · enter open · / search · a p s filters · t status · o browser · y copy url · r refresh · ? help · q close[m                          
+[38;2;147;153;178m↑↓ move · enter open · / search · f filters · t status · o browser · y copy url · r refresh · ? help · q close[m                              

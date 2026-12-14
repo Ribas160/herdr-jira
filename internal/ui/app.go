@@ -115,6 +115,7 @@ type Model struct {
 	searchSeq   int
 	helpOpen    bool
 	picker      *pickerState
+	filterForm  *filterFormState
 	transition  *transitionState
 	pendingLink *LinkRequest
 }
@@ -228,7 +229,7 @@ func (m *Model) dispatch(msg tea.Msg) tea.Cmd {
 	case response[int]:
 		m.total.apply(msg)
 	case response[[]jira.Project]:
-		m.projects.apply(msg)
+		return m.handleProjects(msg)
 	case response[[]jira.Status]:
 		m.statuses.apply(msg)
 	case response[string]:
@@ -257,6 +258,10 @@ func (m *Model) handleKey(msg tea.KeyPressMsg) tea.Cmd {
 
 	if m.picker != nil && !key.Matches(msg, m.keys.forceQuit) {
 		return m.handlePickerKey(msg)
+	}
+
+	if m.filterForm != nil && !key.Matches(msg, m.keys.forceQuit) {
+		return m.handleFilterFormKey(msg)
 	}
 
 	if m.transition != nil && !key.Matches(msg, m.keys.forceQuit) {
@@ -292,6 +297,8 @@ func (m *Model) handlePaste(msg tea.PasteMsg) tea.Cmd {
 		return m.updateSearchInput(msg)
 	case m.picker != nil:
 		return m.updatePickerQuery(msg)
+	case m.filterForm != nil && m.filterForm.onSearch():
+		return m.updateFilterFormSearch(msg)
 	case m.transition != nil && m.transition.form != nil:
 		return m.updateFormInput(msg)
 	}
@@ -325,6 +332,8 @@ func (m *Model) handleListKey(msg tea.KeyPressMsg) tea.Cmd {
 		return m.focusSearch()
 	case key.Matches(msg, m.keys.clearSearch):
 		return m.setSearchText("")
+	case key.Matches(msg, m.keys.openFilters):
+		return m.openFilterForm()
 	case key.Matches(msg, m.keys.assignee):
 		return m.openPicker(pickerAssignee)
 	case key.Matches(msg, m.keys.project):
@@ -408,9 +417,41 @@ func (m *Model) closeScreens() {
 func (m *Model) closeOverlays() {
 	m.helpOpen = false
 	m.picker = nil
+	m.filterForm = nil
 	m.transition = nil
 	m.viewer = nil
 	m.search.Blur()
+}
+
+func (m *Model) handleProjects(res response[[]jira.Project]) tea.Cmd {
+	m.projects.apply(res)
+
+	if res.err != nil {
+		return nil
+	}
+
+	before := m.filter.JQL()
+	m.filter.KnownProjects = projectKeys(res.value)
+
+	if m.filterForm != nil {
+		m.filterForm.draft.KnownProjects = m.filter.KnownProjects
+	}
+
+	if m.filter.JQL() == before {
+		return nil
+	}
+
+	return m.reload()
+}
+
+func projectKeys(projects []jira.Project) []string {
+	keys := make([]string, 0, len(projects))
+
+	for _, project := range projects {
+		keys = append(keys, strings.ToUpper(project.Key))
+	}
+
+	return keys
 }
 
 func (m *Model) startSources() tea.Cmd {

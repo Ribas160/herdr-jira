@@ -76,6 +76,10 @@ func assignees(list, me string) []string {
 }
 
 func listValues(list string) []string {
+	if value, ok := strings.CutPrefix(list, "= "); ok {
+		return []string{unquote(value)}
+	}
+
 	inner := strings.TrimSuffix(strings.TrimPrefix(list, "in ("), ")")
 	var values []string
 

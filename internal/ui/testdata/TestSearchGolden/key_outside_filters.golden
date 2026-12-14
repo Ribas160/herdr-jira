@@ -1,6 +1,6 @@
 [1;38;2;137;180;250mJira[m  [38;2;147;153;178macme.atlassian.net · Alice M[m                                                                              [38;2;147;153;178m↻[m[38;2;147;153;178m updated 0s ago · every 60s[m
 [38;2;137;180;250;48;2;49;50;68m/ [m[38;2;205;214;244;48;2;49;50;68mSHOP-1190[m[7;38;2;205;214;244m [m[38;2;205;214;244;48;2;49;50;68m                                                                                             [m[48;2;49;50;68m  [m[38;2;147;153;178;48;2;49;50;68mexact key · summary · description[m
-[38;2;147;153;178massignee[m [38;2;205;214;244mme[m  [38;2;147;153;178mproject[m [38;2;205;214;244mall[m  [38;2;147;153;178mstatus[m [38;2;205;214;244mnot done[m  [38;2;250;179;135mkey SHOP-1190 or text “SHOP-1190”[m                                 [38;2;137;180;250ma assignee  p project  s status[m
+[38;2;147;153;178massignee[m [38;2;205;214;244mme[m  [38;2;147;153;178mproject[m [38;2;205;214;244mall[m  [38;2;147;153;178mstatus[m [38;2;205;214;244mnot done[m  [38;2;250;179;135mkey SHOP-1190 or text “SHOP-1190”[m                      [38;2;137;180;250mf filters  a assignee  p project  s status[m
 [38;2;49;50;68m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
                                                                                                                                             
                                                                                                                                             
@@ -20,7 +20,7 @@
                                                                  [1;38;2;205;214;244mNo tickets[m                                                                 
                       [38;2;147;153;178mNothing matches: assignee me · project all · status not done · key SHOP-1190 or text “SHOP-1190”[m                      
                                         [38;2;147;153;178mSHOP-1190 may exist outside these filters: they always apply[m                                        
-                                             [38;2;137;180;250ma p s change filters · / search · esc clear search[m                                             
+                                               [38;2;137;180;250mf change filters · / search · esc clear search[m                                               
                                                                                                                                             
                                                                                                                                             
                                                                                                                                             

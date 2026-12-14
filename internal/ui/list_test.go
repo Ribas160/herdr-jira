@@ -519,7 +519,7 @@ func TestHelpOverlay(t *testing.T) {
 	h.press("?")
 	text := viewText(h.model)
 
-	requireContains(t, text, "╭─ Keys ", "List", "Search", "Pickers", "Detail", "Viewer", "Status change", "ctrl+r", "Quick Look")
+	requireContains(t, text, "╭─ Keys ", "List", "Search", "Filters form and pickers", "f       filters form", "Detail", "Viewer", "Status change", "ctrl+r", "Quick Look")
 
 	if footer := lastLine(text); footer != "esc close" {
 		t.Fatalf("footer %q, want %q", footer, "esc close")

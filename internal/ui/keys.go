@@ -17,7 +17,7 @@ type keyMap struct {
 	down        key.Binding
 	open        key.Binding
 	search      key.Binding
-	filters     key.Binding
+	openFilters key.Binding
 	assignee    key.Binding
 	project     key.Binding
 	statuses    key.Binding
@@ -51,6 +51,10 @@ type keyMap struct {
 	pickerReset  key.Binding
 	pickerCancel key.Binding
 
+	filterUp   key.Binding
+	filterDown key.Binding
+	filterPick key.Binding
+
 	formField  key.Binding
 	formOption key.Binding
 	formChoose key.Binding
@@ -67,7 +71,7 @@ func defaultKeys(previewKey string) keyMap {
 		down:        key.NewBinding(key.WithKeys("down", "j")),
 		open:        key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", "open")),
 		search:      key.NewBinding(key.WithKeys("/"), key.WithHelp("/", "search")),
-		filters:     key.NewBinding(key.WithKeys("a", "p", "s"), key.WithHelp("a p s", "filters")),
+		openFilters: key.NewBinding(key.WithKeys("f"), key.WithHelp("f", "filters")),
 		assignee:    key.NewBinding(key.WithKeys("a"), key.WithHelp("a", "assignee")),
 		project:     key.NewBinding(key.WithKeys("p"), key.WithHelp("p", "project")),
 		statuses:    key.NewBinding(key.WithKeys("s"), key.WithHelp("s", "status")),
@@ -101,6 +105,10 @@ func defaultKeys(previewKey string) keyMap {
 		pickerReset:  key.NewBinding(key.WithKeys("ctrl+r"), key.WithHelp("ctrl+r", "reset")),
 		pickerCancel: key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", "cancel")),
 
+		filterUp:   key.NewBinding(key.WithKeys("up"), key.WithHelp("↑↓", "field")),
+		filterDown: key.NewBinding(key.WithKeys("down")),
+		filterPick: key.NewBinding(key.WithKeys("space"), key.WithHelp("space", "pick")),
+
 		formField:  key.NewBinding(key.WithKeys("tab"), key.WithHelp("tab", "field")),
 		formOption: key.NewBinding(key.WithKeys("up", "down"), key.WithHelp("↑↓", "option")),
 		formChoose: key.NewBinding(key.WithKeys("space", "enter"), key.WithHelp("space", "choose")),
@@ -109,7 +117,7 @@ func defaultKeys(previewKey string) keyMap {
 }
 
 func (k keyMap) listHints() []key.Binding {
-	return []key.Binding{k.up, k.open, k.search, k.filters, k.status, k.browser, k.copyURL, k.refresh, k.help, k.quit}
+	return []key.Binding{k.up, k.open, k.search, k.openFilters, k.status, k.browser, k.copyURL, k.refresh, k.help, k.quit}
 }
 
 func (k keyMap) searchHints() []key.Binding {
@@ -118,6 +126,14 @@ func (k keyMap) searchHints() []key.Binding {
 
 func (k keyMap) pickerHints() []key.Binding {
 	return []key.Binding{k.pickerUp, k.pickerToggle, k.pickerApply, k.pickerReset, k.pickerCancel}
+}
+
+func (k keyMap) filterFormHints() []key.Binding {
+	return []key.Binding{k.filterUp, k.filterPick, k.pickerApply, k.pickerReset, k.pickerCancel}
+}
+
+func (k keyMap) filterSearchHints() []key.Binding {
+	return []key.Binding{k.filterUp, k.pickerApply, k.pickerReset, k.pickerCancel}
 }
 
 func (k keyMap) transitionHints() []key.Binding {
@@ -145,11 +161,11 @@ func (k keyMap) previewHint() string {
 }
 
 func (k keyMap) filterHints() string {
-	return joinHints(summaryGap, k.assignee, k.project, k.statuses)
+	return joinHints(summaryGap, k.openFilters, k.assignee, k.project, k.statuses)
 }
 
 func (k keyMap) emptyActions() string {
-	return keyHint(k.filters, "change filters") + dotSeparator + hintText(k.search)
+	return keyHint(k.openFilters, "change filters") + dotSeparator + hintText(k.search)
 }
 
 func (k keyMap) pickerBoxHints() string {

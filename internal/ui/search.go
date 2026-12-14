@@ -19,9 +19,11 @@ const (
 	searchPlaceholder = "search key, summary or description…"
 	searchTextHint    = "summary · description"
 	searchKeyHint     = "exact key · summary · description"
+	searchProjectHint = "project · summary · description"
 	searchTypeHint    = "type search"
 	searchHintMargin  = 2
 	keyOutsideText    = " may exist outside these filters: they always apply"
+	projectTickets    = " tickets"
 )
 
 type searchDueMsg struct {
@@ -131,7 +133,7 @@ func (m *Model) reload() tea.Cmd {
 }
 
 func (m *Model) searchLine() string {
-	hint := searchHint(m.search.Value())
+	hint := searchHint(m.filter, m.search.Value())
 
 	if !m.searchFocused() {
 		return m.spread(m.styles.blue.Render(searchPrompt)+m.search.View(), renderIfAny(m.styles.dim, hint))
@@ -145,12 +147,17 @@ func (m *Model) searchLine() string {
 	return left + lipgloss.NewStyle().Background(bg).Render(strings.Repeat(" ", gap)) + right
 }
 
-func searchHint(text string) string {
+func searchHint(f filter.Filter, text string) string {
+	f.Text = text
+	_, project := f.TextProject()
+
 	switch {
 	case strings.TrimSpace(text) == "":
 		return ""
 	case filter.IsKey(text):
 		return searchKeyHint
+	case project:
+		return searchProjectHint
 	}
 
 	return searchTextHint
@@ -163,11 +170,15 @@ func (m *Model) searchHintLine() string {
 func (m *Model) keyOutsideLine() (string, bool) {
 	text := strings.TrimSpace(m.filter.Text)
 
-	if !filter.IsKey(text) {
-		return "", false
+	if filter.IsKey(text) {
+		return strings.ToUpper(text) + keyOutsideText, true
 	}
 
-	return strings.ToUpper(text) + keyOutsideText, true
+	if project, ok := m.filter.TextProject(); ok {
+		return project + projectTickets + keyOutsideText, true
+	}
+
+	return "", false
 }
 
 func renderIfAny(style lipgloss.Style, text string) string {

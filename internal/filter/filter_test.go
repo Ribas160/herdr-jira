@@ -209,6 +209,86 @@ func TestKeySearchKeepsFilters(t *testing.T) {
 	}
 }
 
+func TestProjectSearch(t *testing.T) {
+	known := []string{"SHOP", "BILL", "MS"}
+	tests := []struct {
+		name        string
+		text        string
+		known       []string
+		wantWhere   string
+		wantSummary string
+	}{
+		{
+			name:        "project key matches the project and text",
+			text:        "ms",
+			known:       known,
+			wantWhere:   `(project = "MS" OR summary ~ "ms*" OR description ~ "ms*")`,
+			wantSummary: "project MS or text “ms”",
+		},
+		{
+			name:        "project key with a trailing dash",
+			text:        " Shop- ",
+			known:       known,
+			wantWhere:   `(project = "SHOP" OR summary ~ "Shop\\-" OR description ~ "Shop\\-")`,
+			wantSummary: "project SHOP or text “Shop-”",
+		},
+		{
+			name:        "unknown project stays text",
+			text:        "fix",
+			known:       known,
+			wantWhere:   `(summary ~ "fix*" OR description ~ "fix*")`,
+			wantSummary: "text “fix”",
+		},
+		{
+			name:        "projects not loaded yet",
+			text:        "ms",
+			wantWhere:   `(summary ~ "ms*" OR description ~ "ms*")`,
+			wantSummary: "text “ms”",
+		},
+		{
+			name:        "full key stays an exact key",
+			text:        "ms-38",
+			known:       known,
+			wantWhere:   `(key = MS-38 OR summary ~ "ms\\-38*" OR description ~ "ms\\-38*")`,
+			wantSummary: "key MS-38 or text “ms-38”",
+		},
+		{
+			name:        "two words are text",
+			text:        "ms bill",
+			known:       known,
+			wantWhere:   `(summary ~ "ms bill*" OR description ~ "ms bill*")`,
+			wantSummary: "text “ms bill”",
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			f := Filter{Statuses: []string{}, Text: tt.text, KnownProjects: tt.known}
+
+			if got := f.Where(); got != tt.wantWhere {
+				t.Errorf("Where() = %q, want %q", got, tt.wantWhere)
+			}
+
+			if item := f.Summary()[3]; item.Key+" "+item.Value != tt.wantSummary {
+				got := item.Key + " " + item.Value
+				t.Errorf("summary %q, want %q", got, tt.wantSummary)
+			}
+		})
+	}
+}
+
+func TestProjectSearchKeepsFilters(t *testing.T) {
+	f := Default()
+	f.Projects = []string{"BILL"}
+	f.Text = "MS"
+	f.KnownProjects = []string{"MS"}
+	want := `assignee in (currentUser()) AND project in ("BILL") AND statusCategory != Done AND (project = "MS" OR summary ~ "MS*" OR description ~ "MS*")`
+
+	if got := f.Where(); got != want {
+		t.Errorf("Where() = %q, want %q", got, want)
+	}
+}
+
 func TestIsKey(t *testing.T) {
 	tests := []struct {
 		text string

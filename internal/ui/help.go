@@ -36,6 +36,7 @@ func helpColumns(k keyMap) [][]helpGroup {
 				helpFor(k.up, "move"),
 				helpFor(k.open, "open ticket"),
 				helpFor(k.search, "search"),
+				helpFor(k.openFilters, "filters form"),
 				helpFor(k.assignee, "assignee filter"),
 				helpFor(k.project, "project filter"),
 				helpFor(k.statuses, "status filter"),
@@ -52,10 +53,10 @@ func helpColumns(k keyMap) [][]helpGroup {
 				helpFor(k.searchList, "back to list"),
 				helpFor(k.searchClear, "clear search"),
 			}},
-			{title: "Pickers", entries: []helpEntry{
-				{typeKey, "filter entries"},
-				helpFor(k.pickerUp, "move"),
-				helpFor(k.pickerToggle, "toggle"),
+			{title: "Filters form and pickers", entries: []helpEntry{
+				{typeKey, "search / filter entries"},
+				helpFor(k.pickerUp, "field / move"),
+				{k.pickerToggle.Help().Key, "pick / toggle"},
 				helpFor(k.pickerApply, "apply"),
 				helpFor(k.pickerReset, "reset to default"),
 				helpFor(k.pickerCancel, "cancel"),

@@ -50,6 +50,8 @@ func (m *Model) withOverlay(body string) string {
 		return m.overlay(body, m.renderHelp())
 	case m.picker != nil:
 		return m.overlay(body, m.renderPicker())
+	case m.filterForm != nil:
+		return m.overlay(body, m.renderFilterForm())
 	case m.transition != nil:
 		return m.overlay(body, m.renderTransition())
 	}
@@ -222,6 +224,8 @@ func (m *Model) hintLine() string {
 		return m.searchHintLine()
 	case m.picker != nil:
 		return m.pickerHintLine()
+	case m.filterForm != nil:
+		return m.filterFormHintLine()
 	}
 
 	return renderHints(m.styles, m.keys.listHints())

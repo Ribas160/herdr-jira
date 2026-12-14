@@ -1038,7 +1038,7 @@ func TestListHints(t *testing.T) {
 	h := newHarness(t, loadedClient(pageOf("", ticket("SHOP-1"))))
 	h.startLoaded()
 
-	requireContains(t, viewText(h.model), "↑↓ move · enter open · / search · a p s filters · t status · o browser · y copy url · r refresh · ? help · q close")
+	requireContains(t, viewText(h.model), "↑↓ move · enter open · / search · f filters · t status · o browser · y copy url · r refresh · ? help · q close")
 }
 
 func TestEmptyListState(t *testing.T) {

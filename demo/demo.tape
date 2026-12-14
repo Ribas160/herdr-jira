@@ -37,12 +37,18 @@ Sleep 2.5s
 Escape
 Sleep 1s
 
-# status filter
-Type "s"
+# filters form: the status picker, then apply
+Type "f"
+Sleep 1.5s
+Down 2
+Sleep 600ms
+Space
 Sleep 1.2s
 Down 5
 Sleep 500ms
 Space
+Sleep 1.2s
+Enter
 Sleep 1.5s
 Enter
 Sleep 2s
