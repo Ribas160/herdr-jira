@@ -41,7 +41,7 @@ herdr plugin install Ribas160/herdr-jira
 
 herdr clones the repository, shows a preview, runs the manifest's build step (`go build`, which writes
 `bin/herdr-jira`, or `bin/herdr-jira.exe` on Windows) and registers the plugin. herdr does not install Go for you;
-if the build fails, the install is aborted. Add `--ref v0.1.0` to pin a release and `-y` to skip the confirmation.
+if the build fails, the install is aborted. Add `--ref v0.2.0` to pin a release and `-y` to skip the confirmation.
 
 The plugin adds a "Jira" tab pane, the `toggle` and `open-url` actions and a link handler for ticket URLs.
 

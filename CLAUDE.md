@@ -76,3 +76,5 @@ herdr plugin (Go, Bubble Tea v2) that browses Jira Cloud tickets in a herdr tab.
 - Before each commit grep the staged files for real hosts, names and home paths (plus a local deny-list of live
   data, kept outside the repo) and expect no hits.
 - Commits are GPG-signed; never use `--no-gpg-sign`. Conventional Commits.
+- Every user-visible change bumps `version` in `herdr-plugin.toml` (semver; before 1.0 a feature bumps the minor,
+  a fix the patch) and adds a line to `CHANGELOG.md` in the same commit or push.
