@@ -78,3 +78,4 @@ herdr plugin (Go, Bubble Tea v2) that browses Jira Cloud tickets in a herdr tab.
 - Commits are GPG-signed; never use `--no-gpg-sign`. Conventional Commits.
 - Every push bumps `version` in `herdr-plugin.toml` once and adds a `CHANGELOG.md` section: a push with a feature
   bumps the minor, a push with only fixes the patch (a push with only docs, chores or tests keeps the version).
+  A push that bumps the version also pushes a signed tag `vX.Y.Z` on its last commit (`git tag -s`).
