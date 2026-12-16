@@ -79,9 +79,8 @@ func helpColumns(k keyMap) [][]helpGroup {
 				helpFor(k.back, "back"),
 			}},
 			{title: "Sort", entries: []helpEntry{
-				helpFor(k.pickerUp, "move"),
-				helpFor(k.pickerApply, "sort by it · again reverses"),
-				helpFor(k.pickerCancel, "cancel"),
+				helpFor(k.sortUp, "field"),
+				helpFor(k.sortDirection, "direction · enter applies"),
 			}},
 			{title: "Status change", entries: []helpEntry{
 				helpFor(k.formOption, "move / option"),

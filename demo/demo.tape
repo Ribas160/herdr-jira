@@ -76,7 +76,11 @@ Escape
 Sleep 1.5s
 Type "s"
 Sleep 1.2s
-Down 4
+Down 3
+Sleep 700ms
+Right
+Sleep 900ms
+Left
 Sleep 700ms
 Enter
 Sleep 2.5s

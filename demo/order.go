@@ -46,10 +46,6 @@ func ascending(field string, a, b jira.Issue) int {
 		return a.Created.Compare(b.Created)
 	case "priority":
 		return cmp.Compare(priorityLevel(a), priorityLevel(b))
-	case "status":
-		return cmp.Compare(statusOrder(a.Status.Name), statusOrder(b.Status.Name))
-	case "project":
-		return cmp.Compare(a.Project.Key, b.Project.Key)
 	case "key":
 		return cmp.Or(cmp.Compare(a.Project.Key, b.Project.Key), cmp.Compare(keyNumber(a.Key), keyNumber(b.Key)))
 	}
@@ -87,10 +83,6 @@ func priorityLevel(issue jira.Issue) jira.PriorityLevel {
 	}
 
 	return issue.Priority.Level
-}
-
-func statusOrder(name string) int {
-	return slices.IndexFunc(statuses, func(s jira.Status) bool { return s.Name == name })
 }
 
 func keyNumber(key string) int {

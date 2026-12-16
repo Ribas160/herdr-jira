@@ -1,14 +1,14 @@
 package filter
 
+import "strings"
+
 type SortField int
 
 const (
 	SortUpdated SortField = iota
 	SortCreated
 	SortPriority
-	SortStatus
 	SortDue
-	SortProject
 	SortKey
 )
 
@@ -25,26 +25,24 @@ type sortSpec struct {
 	reverse string
 }
 
-// Jira sorts priority and status by their configured order, not by name; an empty value sorts last ascending.
+// Jira sorts priority by its configured order, not by name; an empty due date sorts last ascending.
 var sortSpecs = map[SortField]sortSpec{
-	SortUpdated:  {label: "Updated", jql: "updated", desc: true, order: "newest updated first", reverse: "oldest updated first"},
-	SortCreated:  {label: "Created", jql: "created", desc: true, order: "newest created first", reverse: "oldest created first"},
-	SortPriority: {label: "Priority", jql: "priority", desc: true, order: "highest priority first", reverse: "lowest priority first"},
-	SortStatus:   {label: "Status", jql: "status", order: "status order", reverse: "reverse status order"},
-	SortDue:      {label: "Due date", jql: "duedate", order: "soonest due first", reverse: "latest due first"},
-	SortProject:  {label: "Project", jql: "project", order: "project A→Z", reverse: "project Z→A"},
-	SortKey:      {label: "Key", jql: "key", order: "key A→Z, oldest first", reverse: "key Z→A, newest first"},
+	SortUpdated:  {label: "Updated", jql: "updated", desc: true, order: "newest first", reverse: "oldest first"},
+	SortCreated:  {label: "Created", jql: "created", desc: true, order: "newest first", reverse: "oldest first"},
+	SortPriority: {label: "Priority", jql: "priority", desc: true, order: "highest first", reverse: "lowest first"},
+	SortDue:      {label: "Due date", jql: "duedate", order: "soonest first", reverse: "latest first"},
+	SortKey:      {label: "Key", jql: "key", order: "A→Z", reverse: "Z→A"},
 }
 
 func SortFields() []SortField {
-	return []SortField{SortUpdated, SortCreated, SortPriority, SortStatus, SortDue, SortProject, SortKey}
+	return []SortField{SortUpdated, SortCreated, SortPriority, SortDue, SortKey}
 }
 
 func (f SortField) Label() string {
 	return sortSpecs[f].label
 }
 
-func (s Sort) Text() string {
+func (s Sort) Direction() string {
 	spec := sortSpecs[s.Field]
 
 	if s.Reverse {
@@ -52,6 +50,10 @@ func (s Sort) Text() string {
 	}
 
 	return spec.order
+}
+
+func (s Sort) Text() string {
+	return "sort: " + strings.ToLower(s.Field.Label()) + ", " + s.Direction()
 }
 
 func (s Sort) Toggled() Sort {

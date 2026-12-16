@@ -126,7 +126,7 @@ func TestSearchShowsDesignTexts(t *testing.T) {
 		searchTextHint,
 		"assignee me  project all  status not done  text “coupon”",
 		"● BILL-877",
-		"showing 1 of ~1 · newest updated first",
+		"showing 1 of ~1 · sort: updated, newest first",
 		"type search · enter keep · esc clear · ↓ list",
 	)
 }

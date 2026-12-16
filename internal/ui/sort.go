@@ -14,14 +14,17 @@ import (
 
 const (
 	sortTitle      = "Sort"
-	sortWidth      = 64
+	sortWidth      = 60
 	sortLabelWidth = 11
-	sortCurrent    = "✓"
-	sortNote       = "enter on the current sort reverses it"
+	sortCurrent    = "● "
+	sortOther      = "○ "
+	sortPrevArrow  = "‹ "
+	sortNextArrow  = " ›"
 )
 
 type sortState struct {
-	cursor int
+	cursor  int
+	reverse map[filter.SortField]bool
 }
 
 func (m *Model) openSort() tea.Cmd {
@@ -29,7 +32,11 @@ func (m *Model) openSort() tea.Cmd {
 		return nil
 	}
 
-	m.sorting = &sortState{cursor: max(slices.Index(filter.SortFields(), m.filter.Sort.Field), 0)}
+	current := m.filter.Sort
+	m.sorting = &sortState{
+		cursor:  max(slices.Index(filter.SortFields(), current.Field), 0),
+		reverse: map[filter.SortField]bool{current.Field: current.Reverse},
+	}
 
 	return nil
 }
@@ -38,15 +45,22 @@ func (m *Model) handleSortKey(msg tea.KeyPressMsg) tea.Cmd {
 	switch {
 	case key.Matches(msg, m.keys.pickerCancel):
 		m.sorting = nil
-	case key.Matches(msg, m.keys.sortApply):
+	case key.Matches(msg, m.keys.pickerApply):
 		return m.applySort()
-	case key.Matches(msg, m.keys.up):
+	case key.Matches(msg, m.keys.sortDirection):
+		field := m.sortCursorField()
+		m.sorting.reverse[field] = !m.sorting.reverse[field]
+	case key.Matches(msg, m.keys.sortUp):
 		m.moveSortCursor(-1)
-	case key.Matches(msg, m.keys.down):
+	case key.Matches(msg, m.keys.sortDown):
 		m.moveSortCursor(1)
 	}
 
 	return nil
+}
+
+func (m *Model) sortCursorField() filter.SortField {
+	return filter.SortFields()[m.sorting.cursor]
 }
 
 func (m *Model) moveSortCursor(delta int) {
@@ -55,14 +69,15 @@ func (m *Model) moveSortCursor(delta int) {
 }
 
 func (m *Model) applySort() tea.Cmd {
-	field := filter.SortFields()[m.sorting.cursor]
+	field := m.sortCursorField()
+	next := filter.Sort{Field: field, Reverse: m.sorting.reverse[field]}
 	m.sorting = nil
 
-	if field == m.filter.Sort.Field {
-		m.filter.Sort = m.filter.Sort.Toggled()
-	} else {
-		m.filter.Sort = filter.Sort{Field: field}
+	if next == m.filter.Sort {
+		return nil
 	}
+
+	m.filter.Sort = next
 
 	return m.reload()
 }
@@ -71,47 +86,35 @@ func (m *Model) renderSort() string {
 	width := min(sortWidth, m.width)
 	inner := max(width-pickerFrameWidth, 1)
 	fields := filter.SortFields()
-	lines := make([]string, 0, len(fields)+5)
+	lines := make([]string, 0, len(fields)+3)
 
 	for i, field := range fields {
 		lines = append(lines, m.sortLine(field, i == m.sorting.cursor, inner))
 	}
 
-	lines = append(lines,
-		"",
-		m.styles.dim.Render(adf.Truncate(sortNote, inner)),
-		m.dividerLine(inner),
-		m.styles.blue.Render(m.keys.sortBoxHints()),
-	)
+	lines = append(lines, "", m.dividerLine(inner), m.styles.blue.Render(m.keys.sortBoxHints()))
 
 	return m.styles.titledBox(sortTitle, strings.Join(lines, "\n"), width)
 }
 
 func (m *Model) sortLine(field filter.SortField, focused bool, width int) string {
-	current := field == m.filter.Sort.Field
 	marker := m.styles.dim.Render(filterFormNoCursor)
-	label := m.styles.dim.Render(adf.PadRight(field.Label(), sortLabelWidth))
-	text := filter.Sort{Field: field}.Text()
-	textStyle := m.styles.dim
+	radio := m.styles.dim.Render(sortOther)
+	label := m.styles.text.Render(adf.PadRight(field.Label(), sortLabelWidth))
+	order := filter.Sort{Field: field, Reverse: m.sorting.reverse[field]}.Direction()
+	value := m.styles.subtext.Render("  " + order)
+
+	if field == m.filter.Sort.Field {
+		radio = m.styles.blue.Render(sortCurrent)
+	}
 
 	if focused {
 		marker = m.styles.blue.Render(filterFormCursor)
 		label = m.styles.text.Bold(true).Render(adf.PadRight(field.Label(), sortLabelWidth))
+		value = m.styles.blue.Render(sortPrevArrow) + m.styles.text.Render(order) + m.styles.blue.Render(sortNextArrow)
 	}
 
-	check := ""
-
-	if current {
-		text, textStyle = m.filter.Sort.Text(), m.styles.text
-		check = m.styles.green.Render(sortCurrent)
-	}
-
-	lead := marker + label
-	textWidth := max(width-lipgloss.Width(lead)-lipgloss.Width(check)-filterFormPickGap, 1)
-	body := textStyle.Render(adf.Truncate(text, textWidth))
-	gap := max(width-lipgloss.Width(lead)-lipgloss.Width(body)-lipgloss.Width(check), 0)
-
-	return lead + body + strings.Repeat(" ", gap) + check
+	return lipgloss.NewStyle().MaxWidth(width).Render(marker + radio + label + value)
 }
 
 func (m *Model) sortHintLine() string {

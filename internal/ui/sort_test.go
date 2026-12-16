@@ -32,7 +32,7 @@ func sortClient() *fakeJira {
 	return searchClient(sampleRows, pageOf("", datedIssues()...), pageOf("", datedIssues()...))
 }
 
-func (h *harness) sortBy(field filter.SortField) {
+func (h *harness) sortBy(field filter.SortField, reverse bool) {
 	h.t.Helper()
 	h.press("s")
 
@@ -44,6 +44,10 @@ func (h *harness) sortBy(field filter.SortField) {
 		h.press("down")
 	}
 
+	if reverse != h.model.sorting.reverse[field] {
+		h.press("right")
+	}
+
 	h.settle(h.press("enter"))
 }
 
@@ -53,14 +57,14 @@ func TestSortGolden(t *testing.T) {
 		actions func(h *harness)
 	}{
 		{name: "menu", actions: func(h *harness) { h.press("s") }},
-		{name: "menu_after_reverse", actions: func(h *harness) {
-			h.sortBy(filter.SortPriority)
-			h.sortBy(filter.SortPriority)
+		{name: "menu_priority_flipped", actions: func(h *harness) {
 			h.press("s")
 			h.press("down")
+			h.press("down")
+			h.press("right")
 		}},
-		{name: "list_by_due_date", actions: func(h *harness) { h.sortBy(filter.SortDue) }},
-		{name: "list_by_created", actions: func(h *harness) { h.sortBy(filter.SortCreated) }},
+		{name: "list_by_due_date", actions: func(h *harness) { h.sortBy(filter.SortDue, false) }},
+		{name: "list_by_created", actions: func(h *harness) { h.sortBy(filter.SortCreated, false) }},
 	}
 
 	for _, tt := range tests {
@@ -82,81 +86,86 @@ func TestSortMenuShowsDesignTexts(t *testing.T) {
 
 	requireContains(t, text,
 		"╭─ Sort ",
-		"▸ Updated    newest updated first",
-		"  Created    newest created first",
-		"  Priority   highest priority first",
-		"  Status     status order",
-		"  Due date   soonest due first",
-		"  Project    project A→Z",
-		"  Key        key A→Z, oldest first",
-		sortNote,
-		"enter sort   esc cancel",
+		"▸ ● Updated    ‹ newest first ›",
+		"  ○ Created      newest first",
+		"  ○ Priority     highest first",
+		"  ○ Due date     soonest first",
+		"  ○ Key          A→Z",
+		"↑↓ field   ←→ direction   enter apply   esc cancel",
 	)
 
-	if footer := lastLine(text); footer != "↑↓ move · enter sort · again reverses · esc cancel" {
+	if footer := lastLine(text); footer != "↑↓ field · ←→ direction · enter apply · esc cancel" {
 		t.Fatalf("footer %q", footer)
 	}
 }
 
-func TestSortByAnotherField(t *testing.T) {
+func TestSortArrowsFlipTheCursorRow(t *testing.T) {
 	client := sortClient()
 	h := newPickerHarness(t, client)
 	searches := len(client.searches)
 
-	h.sortBy(filter.SortPriority)
+	h.press("s")
+	h.press("down")
+	h.press("down")
+	h.press("right")
 
-	if h.model.sorting != nil || h.model.filter.Sort != (filter.Sort{Field: filter.SortPriority}) {
-		t.Fatalf("menu %v, sort %+v", h.model.sorting, h.model.filter.Sort)
+	requireContains(t, viewText(h.model), "▸ ○ Priority   ‹ lowest first ›", "● Updated      newest first")
+
+	if len(client.searches) != searches || h.model.filter.Sort != (filter.Sort{}) {
+		t.Fatal("flipping the order applied it before enter")
 	}
 
-	if len(client.searches) != searches+1 || !strings.HasSuffix(lastSearch(t, client).jql, " ORDER BY priority DESC, updated DESC") {
+	h.press("left")
+	requireContains(t, viewText(h.model), "‹ highest first ›")
+	h.press("l")
+	h.press("down")
+	h.press("up")
+
+	requireContains(t, viewText(h.model), "‹ lowest first ›")
+}
+
+func TestSortEnterAppliesTheCursorRow(t *testing.T) {
+	client := sortClient()
+	h := newPickerHarness(t, client)
+	searches := len(client.searches)
+
+	h.sortBy(filter.SortPriority, true)
+
+	if h.model.sorting != nil || h.model.filter.Sort != (filter.Sort{Field: filter.SortPriority, Reverse: true}) {
+		t.Fatalf("menu %v, sort %+v: want lowest first and the menu closed", h.model.sorting, h.model.filter.Sort)
+	}
+
+	if len(client.searches) != searches+1 || !strings.HasSuffix(lastSearch(t, client).jql, " ORDER BY priority ASC, updated DESC") {
 		t.Fatalf("searches +%d, JQL %q", len(client.searches)-searches, lastSearch(t, client).jql)
 	}
 
-	requireContains(t, viewText(h.model), "showing 5 of ~5 · highest priority first")
+	requireContains(t, viewText(h.model), "sort: priority, lowest first")
 }
 
-func TestSortOnTheCurrentFieldReverses(t *testing.T) {
+func TestSortEnterOnTheCurrentSortKeepsTheList(t *testing.T) {
 	client := sortClient()
 	h := newPickerHarness(t, client)
+	searches := len(client.searches)
 
-	h.sortBy(filter.SortUpdated)
+	h.press("s")
+	h.settle(h.press("enter"))
 
-	if !h.model.filter.Sort.Reverse || !strings.HasSuffix(lastSearch(t, client).jql, " ORDER BY updated ASC") {
-		t.Fatalf("sort %+v, JQL %q", h.model.filter.Sort, lastSearch(t, client).jql)
-	}
-
-	requireContains(t, viewText(h.model), "oldest updated first")
-
-	h.sortBy(filter.SortUpdated)
-
-	if h.model.filter.Sort.Reverse {
-		t.Fatal("a second enter on the current sort did not reverse it back")
+	if h.model.sorting != nil || len(client.searches) != searches {
+		t.Fatalf("menu %v, searches +%d", h.model.sorting, len(client.searches)-searches)
 	}
 }
 
-func TestSortAnotherFieldStartsInItsOwnDirection(t *testing.T) {
+func TestSortMenuOpensOnTheCurrentSort(t *testing.T) {
 	h := newPickerHarness(t, sortClient())
-	h.model.filter.Sort = filter.Sort{Field: filter.SortUpdated, Reverse: true}
-
-	h.sortBy(filter.SortDue)
-
-	if h.model.filter.Sort != (filter.Sort{Field: filter.SortDue}) {
-		t.Fatalf("sort %+v, want due date in its natural direction", h.model.filter.Sort)
-	}
-}
-
-func TestSortMenuOpensOnTheCurrentField(t *testing.T) {
-	h := newPickerHarness(t, sortClient())
-	h.model.filter.Sort = filter.Sort{Field: filter.SortStatus, Reverse: true}
+	h.model.filter.Sort = filter.Sort{Field: filter.SortKey, Reverse: true}
 
 	h.press("s")
 
-	if h.model.sorting.cursor != int(filter.SortStatus) {
-		t.Fatalf("cursor %d, want the status row", h.model.sorting.cursor)
+	if h.model.sorting.cursor != int(filter.SortKey) {
+		t.Fatalf("cursor %d, want the key row", h.model.sorting.cursor)
 	}
 
-	requireContains(t, viewText(h.model), "▸ Status     reverse status order")
+	requireContains(t, viewText(h.model), "▸ ● Key        ‹ Z→A ›", "○ Updated      newest first")
 }
 
 func TestSortEscCancels(t *testing.T) {
@@ -166,6 +175,7 @@ func TestSortEscCancels(t *testing.T) {
 
 	h.press("s")
 	h.press("down")
+	h.press("right")
 	h.press("esc")
 
 	if h.model.sorting != nil || h.model.filter.Sort != (filter.Sort{}) || len(client.searches) != searches {
@@ -177,7 +187,7 @@ func TestSortCursorStaysInTheRows(t *testing.T) {
 	h := newPickerHarness(t, sortClient())
 
 	h.press("s")
-	h.press("up")
+	h.press("k")
 
 	if h.model.sorting.cursor != 0 {
 		t.Fatalf("cursor %d after up at the top", h.model.sorting.cursor)
@@ -192,26 +202,21 @@ func TestSortCursorStaysInTheRows(t *testing.T) {
 	}
 }
 
-func TestSortMenuKeepsListKeys(t *testing.T) {
+func TestSortMenuSwallowsOtherKeys(t *testing.T) {
 	h := newPickerHarness(t, sortClient())
 
 	h.press("s")
-
-	if msgs := h.press("q"); hasMsg[tea.QuitMsg](msgs) || h.model.sorting == nil {
-		t.Fatal("q inside the sort menu left it")
-	}
-
 	h.press("/")
 
-	if h.model.searchFocused() {
-		t.Fatal("/ inside the sort menu focused the search")
+	if msgs := h.press("q"); hasMsg[tea.QuitMsg](msgs) || h.model.searchFocused() || h.model.sorting == nil {
+		t.Fatal("a list key inside the sort menu reached the list")
 	}
 }
 
 func TestFilterFormResetKeepsTheSort(t *testing.T) {
 	client := sortClient()
 	h := newPickerHarness(t, client)
-	h.sortBy(filter.SortPriority)
+	h.sortBy(filter.SortPriority, false)
 
 	h.press("f")
 	h.press("ctrl+r")
@@ -285,6 +290,7 @@ func TestPreviewDateFollowsTheSort(t *testing.T) {
 		{field: filter.SortCreated, want: "Created   1 week ago"},
 		{field: filter.SortDue, want: "Due       2 days late"},
 		{field: filter.SortPriority, want: "Updated   2 hours ago"},
+		{field: filter.SortKey, want: "Updated   2 hours ago"},
 	}
 
 	for _, tt := range tests {

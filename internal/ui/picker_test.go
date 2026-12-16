@@ -661,7 +661,7 @@ func TestStartupSourceFailures(t *testing.T) {
 	}
 
 	text := viewText(h.model)
-	requireContains(t, text, "showing 5 · newest updated first")
+	requireContains(t, text, "showing 5 · sort: updated, newest first")
 	requireNotContains(t, text, "of ~")
 
 	h.model.requests.start(slotProjects)

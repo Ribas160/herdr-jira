@@ -2,6 +2,14 @@
 
 The version lives in `herdr-plugin.toml` (`herdr plugin list` shows it). Releases are tagged `vX.Y.Z`.
 
+## 0.3.1
+
+- The sort menu works like herdr-forge's: one row per field, `●` on the current sort, `←` `→` flip the cursor
+  row's order (`‹ newest first ›` ↔ `‹ oldest first ›`, highest/lowest, soonest/latest, A→Z/Z→A), `enter` applies.
+- The help box's bottom border fits again on a 40-row pane.
+- The count line names the sort: `sort: updated, newest first` instead of `newest updated first`.
+- Sorting by status and by project is gone: their order was not something the menu could explain.
+
 ## 0.3.0
 
 - `s` opens a sort menu: updated, created, priority, status, due date, project or key; `enter` on the current sort

@@ -16,10 +16,8 @@ func TestSortJQL(t *testing.T) {
 		{sort: Sort{Field: SortCreated}, want: " ORDER BY created DESC, updated DESC"},
 		{sort: Sort{Field: SortPriority}, want: " ORDER BY priority DESC, updated DESC"},
 		{sort: Sort{Field: SortPriority, Reverse: true}, want: " ORDER BY priority ASC, updated DESC"},
-		{sort: Sort{Field: SortStatus}, want: " ORDER BY status ASC, updated DESC"},
 		{sort: Sort{Field: SortDue}, want: " ORDER BY duedate ASC, updated DESC"},
 		{sort: Sort{Field: SortDue, Reverse: true}, want: " ORDER BY duedate DESC, updated DESC"},
-		{sort: Sort{Field: SortProject}, want: " ORDER BY project ASC, updated DESC"},
 		{sort: Sort{Field: SortKey, Reverse: true}, want: " ORDER BY key DESC, updated DESC"},
 	}
 
@@ -34,15 +32,19 @@ func TestSortJQL(t *testing.T) {
 
 func TestSortTexts(t *testing.T) {
 	for _, field := range SortFields() {
-		order, reverse := Sort{Field: field}.Text(), Sort{Field: field, Reverse: true}.Text()
+		order, reverse := Sort{Field: field}.Direction(), Sort{Field: field, Reverse: true}.Direction()
 
 		if field.Label() == "" || order == "" || reverse == "" || order == reverse {
 			t.Errorf("field %d: label %q, order %q, reverse %q", field, field.Label(), order, reverse)
 		}
 	}
 
-	if got := (Sort{}).Text(); got != "newest updated first" {
+	if got := (Sort{}).Text(); got != "sort: updated, newest first" {
 		t.Errorf("default sort text %q", got)
+	}
+
+	if got := (Sort{Field: SortDue, Reverse: true}).Text(); got != "sort: due date, latest first" {
+		t.Errorf("reversed due date text %q", got)
 	}
 }
 
@@ -74,7 +76,7 @@ func TestSortFieldsListEveryField(t *testing.T) {
 
 func TestSortDoesNotChangeTheWhereClause(t *testing.T) {
 	f := Default()
-	f.Sort = Sort{Field: SortStatus}
+	f.Sort = Sort{Field: SortKey}
 
 	if strings.Contains(f.Where(), "ORDER BY") {
 		t.Fatalf("where %q contains the sort", f.Where())

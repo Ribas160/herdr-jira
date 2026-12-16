@@ -101,21 +101,21 @@ assignee me  project all  status not done                                       
 ● OPS-96     Rotate staging database credentials          QA           ↓ Low        3d │ Updated   2 hours ago
              Task · OPS Operations · Alice M              ✎ 1   ▣ 0                   │ Customers filter by stock in …
                                                                                        │
-showing 5 of ~5 · newest updated first                                                 │ enter open · t status · o browser · y copy url
+showing 5 of ~5 · sort: updated, newest first                                         │ enter open · t status · o browser · y copy url
 ↑↓ move · enter open · / search · f filters · s sort · t status · o browser · y copy url · r refresh · ? help · q close
 ```
 
 - Rows: two lines, padding 1 col left. Line 1: `●` in the category colour, key dim (≈ 10 cols), title (truncated with `…`), status in the category colour (≈ 13 cols), priority glyph + name in the priority colour (≈ 11 cols), date short form dim, right-aligned (≈ 4 cols): the updated age, the created age when sorted by created, or the days until the due date when sorted by due date (`3d`, `0d` today, `-2d` red when overdue, `–` none). Line 2 (dim): under the title `<type> · <project key> <project name> · <assignee or Unassigned>` (truncated), then `✎ N` under the status column and `▣ N` next to it.
 - Selected row: selection bg on both lines, bold title.
 - Order: the sort (`s`), by default updated, newest first. Default filter = assignee me, all projects, status not done.
-- Count line under the rows (dim): `showing N of ~M · <sort text>` (`~M` = approximate count; `newest updated first` by default).
+- Count line under the rows (dim): `showing N of ~M · sort: <field>, <direction>` (`~M` = approximate count; `sort: updated, newest first` by default).
 - Preview (right, ≈ 50 cols, left border in selection colour, 2 cols gap): `KEY` dim + `● Status` (category colour); bold title (wraps); grid with dim labels (≈ 11 cols) `Type` · `Priority` (priority colour) · `Project` (`SHOP Shop`) · `Assignee` · `Reporter` · `Updated` (long form; `Created` when sorted by created, `Due` (`in 3 days`, `today`, `2 days late` red, `–`) when sorted by due date); description excerpt (subtext, wraps); bottom line `enter open · t status · o browser · y copy url` (blue). No preview below 110 columns.
 - Hints: `↑↓ move · enter open · / search · f filters · s sort · t status · o browser · y copy url · r refresh · ? help · q close`
 
 ### 2. Search
 
 Search line focused (selection bg) with `coupon`; right hint `summary · description`; summary adds `text “coupon”` (peach).
-One row: `● BILL-877  Order totals not recalculated after coupon removal  In Review  ⇈ Highest  5h`, preview shows BILL-877. Count `showing 1 of ~1 · newest updated first`.
+One row: `● BILL-877  Order totals not recalculated after coupon removal  In Review  ⇈ Highest  5h`, preview shows BILL-877. Count `showing 1 of ~1 · sort: updated, newest first`.
 Hints: `type search · enter keep · esc clear · ↓ list`
 
 ### 3. Key search
@@ -190,31 +190,31 @@ enter apply   esc cancel   ctrl+r reset                 (blue)
 
 ## Sort (`s`)
 
-Overlay, title `Sort`, 64 cols wide. One row per sort, the cursor starts on the current one:
+Overlay, title `Sort`, 60 cols wide, one row per field; the cursor starts on the current sort:
 ```
-▸ Updated    newest updated first                        ✓
-  Created    newest created first
-  Priority   highest priority first
-  Status     status order
-  Due date   soonest due first
-  Project    project A→Z
-  Key        key A→Z, oldest first
+▸ ● Updated    ‹ newest first ›
+  ○ Created      newest first
+  ○ Priority     highest first
+  ○ Due date     soonest first
+  ○ Key          A→Z
 
-enter on the current sort reverses it                    (dim)
 ─────
-enter sort   esc cancel                                  (blue)
+↑↓ field   ←→ direction   enter apply   esc cancel        (blue)
 ```
-- Rows: cursor and label as in the filters form (label 11 cols); text dim, the field's natural direction. The current
-  sort shows its actual direction in text colour and a green `✓` at the right.
-- `↑↓` (`k` `j`) moves; `enter` sorts by that field in its natural direction and reloads, `enter` on the current
-  sort reverses it; `esc` closes unchanged. Other keys do nothing.
+- Rows: `▸ ` (blue) on the cursor row; `●` (blue) marks the sort that is applied now, `○` (dim) the others; label 11
+  cols (text colour, bold on the cursor row); then the row's order: on the cursor row `‹ order ›` (arrows blue, text
+  colour), elsewhere subtext indented by two columns so the orders line up.
+- Orders: Updated / Created `newest first` · `oldest first`; Priority `highest first` · `lowest first`; Due date
+  `soonest first` · `latest first`; Key `A→Z` · `Z→A`. A row shows its first order, the current sort its own.
+- `↑↓` (`k` `j`) moves between fields; `←` / `→` (`h` / `l`) flip the cursor row's order (only shown, nothing
+  applied); `enter` applies the cursor row with its order, closes the menu and reloads (no reload when it is
+  already the sort); `esc` closes unchanged. Every other key is swallowed.
 - Sorting is server-side (`ORDER BY <field> <dir>, updated DESC`; plain `ORDER BY updated DESC|ASC` for Updated):
-  pages of 50 only stay ordered that way. Natural directions: Updated, Created, Priority descending (Jira orders
-  priority and status by their configured sequence, not by name); Status, Due date (empty last), Project, Key
-  ascending. Reversed texts: `oldest updated first`, `oldest created first`, `lowest priority first`,
-  `reverse status order`, `latest due first`, `project Z→A`, `key Z→A, newest first`.
+  pages of 50 only stay ordered that way. First orders: Updated, Created, Priority descending (Jira orders priority by
+  its configured sequence, not by name); Due date (empty last) and Key ascending.
+- The count line names the sort: `sort: <field>, <order>` (`sort: priority, lowest first`).
 - The sort is not a filter: it is not in the summary line, and `ctrl+r` in the filters form keeps it. Not persisted.
-- Hints: `↑↓ move · enter sort · again reverses · esc cancel`.
+- Hints: `↑↓ field · ←→ direction · enter apply · esc cancel`.
 
 ## Filter pickers (from the filters form)
 

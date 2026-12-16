@@ -13,8 +13,8 @@ status without leaving the terminal.
   Defaults: assigned to me, every project, every status outside the Done category.
 - **Search** over summary and description; an exact key (`SHOP-123`) also finds that ticket, and a project key
   (`shop` or `SHOP-`) finds every ticket of that project.
-- **Sort** (`s`) by updated, created, priority, status, due date, project or key, either direction; the date column
-  follows it (created age, days until due).
+- **Sort** (`s`) by updated, created, priority, due date or key, either order; the date column follows it (created
+  age, days until due).
 - **Ticket view** with the description (headings, lists, task lists, code, links), comments and attachments.
 - **Images** drawn inline with Kitty graphics, or opened in Quick Look / the default viewer / the browser.
 - **Status changes**, including transitions that ask for fields (select, text and rich text) and an optional
@@ -43,7 +43,7 @@ herdr plugin install Ribas160/herdr-jira
 
 herdr clones the repository, shows a preview, runs the manifest's build step (`go build`, which writes
 `bin/herdr-jira`, or `bin/herdr-jira.exe` on Windows) and registers the plugin. herdr does not install Go for you;
-if the build fails, the install is aborted. Add `--ref v0.3.0` to pin a release and `-y` to skip the confirmation.
+if the build fails, the install is aborted. Add `--ref v0.3.1` to pin a release and `-y` to skip the confirmation.
 
 The plugin adds a "Jira" tab pane, the `toggle` and `open-url` actions and a link handler for ticket URLs.
 
@@ -120,8 +120,8 @@ workspace's tab; a second Jira tab in the same workspace shows "already running"
 
 ## Usage
 
-The list shows the tickets that match the filters, newest updated first unless you pick another sort with `s`
-(created, priority, status, due date, project or key; `enter` on the current sort reverses it). It loads 50 at a time (more as you reach
+The list shows the tickets that match the filters, most recently updated first unless you pick another sort with `s`
+(created, priority, due date or key; `←` `→` flip a row's order, `enter` applies it). It loads 50 at a time (more as you reach
 the end) and refreshes every 60 seconds. On a wide pane (110 columns or more) a preview of the selected ticket sits
 next to the list. Filters always apply, to a key search too, and nothing is persisted: every start uses the
 defaults.
@@ -131,7 +131,7 @@ defaults.
 | List | `↑` `↓` move · `enter` open ticket · `/` search · `f` filters · `s` sort · `t` change status · `o` open in browser · `y` copy ticket URL · `r` refresh · `?` keys · `q` close |
 | Search | type text or a key · `enter` keep the text, back to the list · `↓` back to the list · `esc` clear |
 | Filters form | `↑` `↓` field · `space` open the field's picker · type on the Search row · `enter` apply all · `ctrl+r` reset to the defaults · `esc` cancel |
-| Sort | `↑` `↓` move · `enter` sort by that field, again to reverse · `esc` cancel |
+| Sort | `↑` `↓` field · `←` `→` direction (newest/oldest, highest/lowest, soonest/latest, A→Z/Z→A) · `enter` apply · `esc` cancel |
 | Filter pickers (from the form) | type to filter · `↑` `↓` move · `space` toggle · `enter` apply · `ctrl+r` reset to the default · `esc` cancel |
 | Ticket | `1` `2` `3` Description / Comments / Attachments · `↑` `↓` scroll or move · `tab` next image · `enter` open image or attachment · `t` change status · `o` open in browser · `y` copy ticket URL · `r` refresh · `esc` back to the list · `q` close |
 | Image viewer | `←` `→` previous / next image · `p` Quick Look (default viewer on Linux and Windows) · `o` open in browser · `esc` back |

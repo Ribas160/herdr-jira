@@ -49,10 +49,12 @@ type keyMap struct {
 	pickerReset  key.Binding
 	pickerCancel key.Binding
 
-	filterUp   key.Binding
-	filterDown key.Binding
-	filterPick key.Binding
-	sortApply  key.Binding
+	filterUp      key.Binding
+	filterDown    key.Binding
+	filterPick    key.Binding
+	sortUp        key.Binding
+	sortDown      key.Binding
+	sortDirection key.Binding
 
 	formField  key.Binding
 	formOption key.Binding
@@ -102,10 +104,12 @@ func defaultKeys(previewKey string) keyMap {
 		pickerReset:  key.NewBinding(key.WithKeys("ctrl+r"), key.WithHelp("ctrl+r", "reset")),
 		pickerCancel: key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", "cancel")),
 
-		filterUp:   key.NewBinding(key.WithKeys("up"), key.WithHelp("↑↓", "field")),
-		filterDown: key.NewBinding(key.WithKeys("down")),
-		filterPick: key.NewBinding(key.WithKeys("space"), key.WithHelp("space", "pick")),
-		sortApply:  key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", "sort · again reverses")),
+		filterUp:      key.NewBinding(key.WithKeys("up"), key.WithHelp("↑↓", "field")),
+		filterDown:    key.NewBinding(key.WithKeys("down")),
+		filterPick:    key.NewBinding(key.WithKeys("space"), key.WithHelp("space", "pick")),
+		sortUp:        key.NewBinding(key.WithKeys("up", "k"), key.WithHelp("↑↓", "field")),
+		sortDown:      key.NewBinding(key.WithKeys("down", "j")),
+		sortDirection: key.NewBinding(key.WithKeys("left", "right", "h", "l"), key.WithHelp("←→", "direction")),
 
 		formField:  key.NewBinding(key.WithKeys("tab"), key.WithHelp("tab", "field")),
 		formOption: key.NewBinding(key.WithKeys("up", "down"), key.WithHelp("↑↓", "option")),
@@ -135,7 +139,7 @@ func (k keyMap) filterSearchHints() []key.Binding {
 }
 
 func (k keyMap) sortHints() []key.Binding {
-	return []key.Binding{k.up, k.sortApply, k.pickerCancel}
+	return []key.Binding{k.sortUp, k.sortDirection, k.pickerApply, k.pickerCancel}
 }
 
 func (k keyMap) transitionHints() []key.Binding {
@@ -175,7 +179,7 @@ func (k keyMap) pickerBoxHints() string {
 }
 
 func (k keyMap) sortBoxHints() string {
-	return keyHint(k.sortApply, "sort") + boxHintGap + hintText(k.pickerCancel)
+	return joinHints(boxHintGap, k.sortUp, k.sortDirection, k.pickerApply, k.pickerCancel)
 }
 
 func (k keyMap) transitionBoxHints() string {

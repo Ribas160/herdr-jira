@@ -220,7 +220,7 @@ func TestListRowsShowDesignTexts(t *testing.T) {
 		"⇈ Highest",
 		"= Medium",
 		"↓ Low",
-		"showing 5 of ~5 · newest updated first",
+		"showing 5 of ~5 · sort: updated, newest first",
 		"│ SHOP-1182  ● In Progress",
 		"Type      Story",
 		"Priority  ↑ High",
