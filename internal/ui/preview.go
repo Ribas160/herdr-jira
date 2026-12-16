@@ -9,6 +9,7 @@ import (
 	"charm.land/lipgloss/v2"
 
 	"github.com/Ribas160/herdr-jira/internal/adf"
+	"github.com/Ribas160/herdr-jira/internal/filter"
 	"github.com/Ribas160/herdr-jira/internal/jira"
 )
 
@@ -154,8 +155,21 @@ func (m *Model) previewGrid(issue jira.Issue) []gridRow {
 		{label: "Project", value: valueOr(projectLabel(issue.Project)), style: m.styles.text},
 		{label: "Assignee", value: userName(issue.Assignee, unassignedText), style: m.styles.text},
 		{label: "Reporter", value: userName(issue.Reporter, missingValue), style: m.styles.text},
-		{label: "Updated", value: relativeAge(m.now().Sub(issue.Updated)), style: m.styles.text},
+		m.sortDateRow(issue),
 	}
+}
+
+func (m *Model) sortDateRow(issue jira.Issue) gridRow {
+	switch m.filter.Sort.Field {
+	case filter.SortCreated:
+		return gridRow{label: "Created", value: m.ageText(issue.Created), style: m.styles.text}
+	case filter.SortDue:
+		value, style := m.dueLongText(issue.Due)
+
+		return gridRow{label: "Due", value: value, style: style}
+	}
+
+	return gridRow{label: "Updated", value: relativeAge(m.now().Sub(issue.Updated)), style: m.styles.text}
 }
 
 func (m *Model) excerptLines(issue jira.Issue, width, room int) []string {

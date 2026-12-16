@@ -211,7 +211,7 @@ func TestListRowsShowDesignTexts(t *testing.T) {
 		"Jira  acme.atlassian.net · Alice M",
 		"/ search key, summary or description…",
 		"assignee me  project all  status not done",
-		"a assignee  p project  s status",
+		"f filters  s sort",
 		"● SHOP-1182  Add availability filter to product search",
 		"In Progress  ↑ High",
 		"Story · SHOP Shop · Alice M",

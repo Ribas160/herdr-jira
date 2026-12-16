@@ -37,9 +37,7 @@ func helpColumns(k keyMap) [][]helpGroup {
 				helpFor(k.open, "open ticket"),
 				helpFor(k.search, "search"),
 				helpFor(k.openFilters, "filters form"),
-				helpFor(k.assignee, "assignee filter"),
-				helpFor(k.project, "project filter"),
-				helpFor(k.statuses, "status filter"),
+				helpFor(k.sort, "sort"),
 				helpFor(k.status, "change status"),
 				helpFor(k.browser, "open in browser"),
 				helpFor(k.copyURL, "copy ticket url"),
@@ -79,6 +77,11 @@ func helpColumns(k keyMap) [][]helpGroup {
 				helpFor(k.previewImage, k.previewImage.Help().Desc),
 				helpFor(k.browser, "open in browser"),
 				helpFor(k.back, "back"),
+			}},
+			{title: "Sort", entries: []helpEntry{
+				helpFor(k.pickerUp, "move"),
+				helpFor(k.pickerApply, "sort by it · again reverses"),
+				helpFor(k.pickerCancel, "cancel"),
 			}},
 			{title: "Status change", entries: []helpEntry{
 				helpFor(k.formOption, "move / option"),

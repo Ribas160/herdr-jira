@@ -71,9 +71,15 @@ Sleep 800ms
 Enter
 Sleep 2.5s
 
-# back and help
+# back, sort by due date, help
 Escape
 Sleep 1.5s
+Type "s"
+Sleep 1.2s
+Down 4
+Sleep 700ms
+Enter
+Sleep 2.5s
 Type "?"
 Sleep 3s
 Escape

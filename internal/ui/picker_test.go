@@ -44,6 +44,28 @@ func newPickerHarness(t *testing.T, client *fakeJira) *harness {
 	return h
 }
 
+func (h *harness) openFormPicker(kind pickerKind) []tea.Msg {
+	h.t.Helper()
+
+	if h.model.filterForm == nil {
+		h.press("f")
+	}
+
+	for range filterRowSearch {
+		h.press("up")
+	}
+
+	h.toFilterRow(filterFormRow(kind))
+
+	return h.press("space")
+}
+
+func (h *harness) applyThroughForm() {
+	h.t.Helper()
+	h.settle(h.press("enter"))
+	h.settle(h.press("enter"))
+}
+
 func (h *harness) takePeopleDue() []peopleDueMsg {
 	h.t.Helper()
 	due := pendingOf[peopleDueMsg](h.pending)
@@ -78,15 +100,15 @@ func TestPickerGolden(t *testing.T) {
 		name    string
 		actions func(h *harness)
 	}{
-		{name: "assignee", actions: func(h *harness) { h.press("a") }},
-		{name: "project", actions: func(h *harness) { h.press("p") }},
-		{name: "status", actions: func(h *harness) { h.press("s") }},
+		{name: "assignee", actions: func(h *harness) { h.openFormPicker(pickerAssignee) }},
+		{name: "project", actions: func(h *harness) { h.openFormPicker(pickerProject) }},
+		{name: "status", actions: func(h *harness) { h.openFormPicker(pickerStatus) }},
 		{name: "status_toggled", actions: func(h *harness) {
-			h.press("s")
+			h.openFormPicker(pickerStatus)
 			h.press("space")
 		}},
 		{name: "people_without_permission", actions: func(h *harness) {
-			h.press("a")
+			h.openFormPicker(pickerAssignee)
 			h.typeText("dan")
 			h.firePeople()
 		}},
@@ -106,7 +128,7 @@ func TestPickerGolden(t *testing.T) {
 func TestAssigneePickerShowsDesignTexts(t *testing.T) {
 	h := newPickerHarness(t, pickerClient())
 
-	h.press("a")
+	h.openFormPicker(pickerAssignee)
 	text := viewText(h.model)
 
 	requireContains(t, text,
@@ -131,7 +153,7 @@ func TestAssigneePickerShowsDesignTexts(t *testing.T) {
 func TestProjectPickerShowsDesignTexts(t *testing.T) {
 	h := newPickerHarness(t, pickerClient())
 
-	h.press("p")
+	h.openFormPicker(pickerProject)
 	text := viewText(h.model)
 
 	requireContains(t, text, "╭─ Project ", "ALL PROJECTS", "[ ] SHOP  Shop", "[ ] OPS  Operations", defaultProjectsNote)
@@ -141,7 +163,7 @@ func TestProjectPickerShowsDesignTexts(t *testing.T) {
 func TestStatusPickerShowsDefaultAsChecked(t *testing.T) {
 	h := newPickerHarness(t, pickerClient())
 
-	h.press("s")
+	h.openFormPicker(pickerStatus)
 	text := viewText(h.model)
 
 	requireContains(t, text,
@@ -158,7 +180,7 @@ func TestStatusPickerShowsDefaultAsChecked(t *testing.T) {
 func TestPickerKeysDoNotReachTheList(t *testing.T) {
 	h := newPickerHarness(t, pickerClient())
 
-	h.press("p")
+	h.openFormPicker(pickerProject)
 	h.typeText("qjr")
 
 	if h.model.picker == nil || h.model.picker.query.Value() != "qjr" {
@@ -175,16 +197,16 @@ func TestPickerToggleAndApplyRefetches(t *testing.T) {
 	h := newPickerHarness(t, client)
 	searches := len(client.searches)
 
-	h.press("p")
+	h.openFormPicker(pickerProject)
 	h.press("down")
 	h.press("space")
 
 	requireContains(t, viewText(h.model), "SELECTED", "[x] BILL  Billing", allProjectsNote)
 
-	h.settle(h.press("enter"))
+	h.applyThroughForm()
 
-	if h.model.picker != nil {
-		t.Fatal("enter did not close the picker")
+	if h.model.picker != nil || h.model.filterForm != nil {
+		t.Fatal("enter did not close the picker and the form")
 	}
 
 	if !slices.Equal(h.model.filter.Projects, []string{"BILL"}) {
@@ -205,7 +227,7 @@ func TestPickerToggleAndApplyRefetches(t *testing.T) {
 func TestPickerToggleOffMovesEntryBack(t *testing.T) {
 	h := newPickerHarness(t, pickerClient())
 
-	h.press("a")
+	h.openFormPicker(pickerAssignee)
 	h.press("space")
 
 	requireContains(t, viewText(h.model), "[ ] Me · Alice M", anyAssigneeNote)
@@ -221,7 +243,7 @@ func TestPickerApplyWithoutChangeDoesNotRefetch(t *testing.T) {
 	h := newPickerHarness(t, client)
 	searches := len(client.searches)
 
-	h.press("a")
+	h.openFormPicker(pickerAssignee)
 	h.settle(h.press("enter"))
 
 	if len(client.searches) != searches {
@@ -234,7 +256,7 @@ func TestPickerCancelRestores(t *testing.T) {
 	h := newPickerHarness(t, client)
 	searches := len(client.searches)
 
-	h.press("s")
+	h.openFormPicker(pickerStatus)
 	h.press("space")
 	h.press("down")
 	h.press("space")
@@ -248,7 +270,7 @@ func TestPickerCancelRestores(t *testing.T) {
 		t.Fatalf("cancel changed the filter %v or refetched", h.model.filter.Statuses)
 	}
 
-	h.press("s")
+	h.openFormPicker(pickerStatus)
 
 	requireContains(t, viewText(h.model), defaultStatusNote)
 }
@@ -256,21 +278,21 @@ func TestPickerCancelRestores(t *testing.T) {
 func TestPickerReset(t *testing.T) {
 	tests := []struct {
 		name  string
-		key   string
+		kind  pickerKind
 		check func(t *testing.T, f filter.Filter)
 		note  string
 	}{
-		{name: "assignee", key: "a", note: defaultAssigneeNote, check: func(t *testing.T, f filter.Filter) {
+		{name: "assignee", kind: pickerAssignee, note: defaultAssigneeNote, check: func(t *testing.T, f filter.Filter) {
 			if len(f.Assignees) != 1 || f.Assignees[0].Kind != filter.PersonMe {
 				t.Fatalf("assignees %v, want [me]", f.Assignees)
 			}
 		}},
-		{name: "project", key: "p", note: defaultProjectsNote, check: func(t *testing.T, f filter.Filter) {
+		{name: "project", kind: pickerProject, note: defaultProjectsNote, check: func(t *testing.T, f filter.Filter) {
 			if len(f.Projects) != 0 {
 				t.Fatalf("projects %v, want none", f.Projects)
 			}
 		}},
-		{name: "status", key: "s", note: defaultStatusNote, check: func(t *testing.T, f filter.Filter) {
+		{name: "status", kind: pickerStatus, note: defaultStatusNote, check: func(t *testing.T, f filter.Filter) {
 			if f.Statuses != nil {
 				t.Fatalf("statuses %v, want the default", f.Statuses)
 			}
@@ -283,7 +305,7 @@ func TestPickerReset(t *testing.T) {
 			h := newPickerHarness(t, client)
 			searches := len(client.searches)
 
-			h.press(tt.key)
+			h.openFormPicker(tt.kind)
 			h.press("space")
 			h.press("down")
 			h.press("space")
@@ -291,7 +313,7 @@ func TestPickerReset(t *testing.T) {
 
 			requireContains(t, viewText(h.model), tt.note)
 
-			h.settle(h.press("enter"))
+			h.applyThroughForm()
 			tt.check(t, h.model.filter)
 
 			if len(client.searches) != searches {
@@ -305,12 +327,12 @@ func TestStatusToggleTurnsDefaultIntoExplicitList(t *testing.T) {
 	client := pickerClient()
 	h := newPickerHarness(t, client)
 
-	h.press("s")
+	h.openFormPicker(pickerStatus)
 	h.press("space")
 
 	requireContains(t, viewText(h.model), customStatusNote)
 
-	h.settle(h.press("enter"))
+	h.applyThroughForm()
 
 	want := []string{"Blocked", "In Progress", "In Review", "QA"}
 
@@ -327,7 +349,7 @@ func TestStatusNothingSelectedMeansAnyStatus(t *testing.T) {
 	client := pickerClient()
 	h := newPickerHarness(t, client)
 
-	h.press("s")
+	h.openFormPicker(pickerStatus)
 
 	for range 5 {
 		h.press("space")
@@ -336,7 +358,7 @@ func TestStatusNothingSelectedMeansAnyStatus(t *testing.T) {
 
 	requireContains(t, viewText(h.model), anyStatusNote)
 
-	h.settle(h.press("enter"))
+	h.applyThroughForm()
 
 	if h.model.filter.Statuses == nil || len(h.model.filter.Statuses) != 0 {
 		t.Fatalf("statuses %#v, want an empty explicit list", h.model.filter.Statuses)
@@ -353,7 +375,7 @@ func TestProjectPickerFiltersLocally(t *testing.T) {
 	client := pickerClient()
 	h := newPickerHarness(t, client)
 
-	h.press("p")
+	h.openFormPicker(pickerProject)
 	h.typeText("bil")
 	text := viewText(h.model)
 
@@ -365,7 +387,7 @@ func TestProjectPickerFiltersLocally(t *testing.T) {
 	}
 
 	h.press("space")
-	h.settle(h.press("enter"))
+	h.applyThroughForm()
 
 	if !slices.Equal(h.model.filter.Projects, []string{"BILL"}) {
 		t.Fatalf("projects %v, want the first match", h.model.filter.Projects)
@@ -376,7 +398,7 @@ func TestPeopleSearchDebounce(t *testing.T) {
 	client := pickerClient()
 	client.people["dan"] = []jira.User{{AccountID: "acc-dan", DisplayName: "Dan R"}}
 	h := newPickerHarness(t, client)
-	h.press("a")
+	h.openFormPicker(pickerAssignee)
 
 	var scheduled []scheduledMsg
 
@@ -409,7 +431,7 @@ func TestPeopleSearchDebounce(t *testing.T) {
 
 	h.press("down")
 	h.press("space")
-	h.settle(h.press("enter"))
+	h.applyThroughForm()
 
 	want := []filter.Person{filter.Me(), filter.User("acc-dan", "Dan R")}
 
@@ -427,7 +449,7 @@ func TestPeopleSearchStaleResultDropped(t *testing.T) {
 	client.people["d"] = []jira.User{{AccountID: "acc-dave", DisplayName: "Dave L"}}
 	client.people["da"] = []jira.User{{AccountID: "acc-dan", DisplayName: "Dan R"}}
 	h := newPickerHarness(t, client)
-	h.press("a")
+	h.openFormPicker(pickerAssignee)
 
 	h.typeText("d")
 	due := h.takePeopleDue()
@@ -448,7 +470,7 @@ func TestPeopleSearchStaleResultDropped(t *testing.T) {
 func TestPeopleShownBeforeResultMatchLocally(t *testing.T) {
 	h := newPickerHarness(t, pickerClient())
 
-	h.press("a")
+	h.openFormPicker(pickerAssignee)
 	h.typeText("car")
 	text := viewText(h.model)
 
@@ -459,7 +481,7 @@ func TestPeopleShownBeforeResultMatchLocally(t *testing.T) {
 func TestPeopleSearchWithoutPermission(t *testing.T) {
 	h := newPickerHarness(t, pickerClient())
 
-	h.press("a")
+	h.openFormPicker(pickerAssignee)
 	h.typeText("dan")
 	h.firePeople()
 
@@ -471,7 +493,7 @@ func TestPeopleSearchErrorShown(t *testing.T) {
 	client.peopleErr = jira.ErrForbidden
 	h := newPickerHarness(t, client)
 
-	h.press("a")
+	h.openFormPicker(pickerAssignee)
 	h.typeText("dan")
 	h.firePeople()
 
@@ -482,7 +504,7 @@ func TestPeopleSearchClearedQueryShowsKnownPeople(t *testing.T) {
 	client := pickerClient()
 	h := newPickerHarness(t, client)
 
-	h.press("a")
+	h.openFormPicker(pickerAssignee)
 	h.typeText("x")
 	h.settle(h.press("backspace"))
 
@@ -505,7 +527,7 @@ func TestPickerOpensOnlyWhenConnected(t *testing.T) {
 	h := newHarness(t, pickerClient(), errors.New("boom"))
 	h.start()
 
-	h.press("a")
+	h.openFormPicker(pickerAssignee)
 
 	if h.model.picker != nil {
 		t.Fatal("picker opened on the setup screen")
@@ -517,7 +539,7 @@ func TestPickerRetriesFailedSource(t *testing.T) {
 	h := newPickerHarness(t, client)
 	h.model.projects = source[[]jira.Project]{err: jira.ErrTimeout}
 
-	h.settle(h.press("p"))
+	h.settle(h.openFormPicker(pickerProject))
 
 	requireContains(t, viewText(h.model), "[ ] SHOP  Shop")
 
@@ -530,14 +552,14 @@ func TestPickerSourceStates(t *testing.T) {
 	h := newPickerHarness(t, pickerClient())
 	h.model.statuses = source[[]jira.Status]{}
 
-	h.press("s")
+	h.openFormPicker(pickerStatus)
 
 	requireContains(t, viewText(h.model), "loading statuses…")
 
 	h.press("esc")
 	h.model.statuses = source[[]jira.Status]{err: jira.ErrTimeout}
 	h.model.requests.start(slotStatuses)
-	h.press("s")
+	h.openFormPicker(pickerStatus)
 
 	requireContains(t, viewText(h.model), "✗ Couldn't load statuses: Jira did not answer within 15s")
 }
@@ -545,7 +567,7 @@ func TestPickerSourceStates(t *testing.T) {
 func TestPickerCtrlCQuits(t *testing.T) {
 	h := newPickerHarness(t, pickerClient())
 
-	h.press("a")
+	h.openFormPicker(pickerAssignee)
 
 	if !hasMsg[tea.QuitMsg](h.press("ctrl+c")) {
 		t.Fatal("ctrl+c inside the picker did not quit")
@@ -555,14 +577,14 @@ func TestPickerCtrlCQuits(t *testing.T) {
 func TestPickerReopensWithAppliedSelection(t *testing.T) {
 	tests := []struct {
 		name   string
-		key    string
+		kind   pickerKind
 		apply  func(f *filter.Filter)
 		rows   []string
 		absent []string
 	}{
 		{
 			name: "assignee",
-			key:  "a",
+			kind: pickerAssignee,
 			apply: func(f *filter.Filter) {
 				f.Assignees = []filter.Person{filter.Unassigned(), filter.User("acc-Bob K", "Bob K")}
 			},
@@ -571,7 +593,7 @@ func TestPickerReopensWithAppliedSelection(t *testing.T) {
 		},
 		{
 			name: "project",
-			key:  "p",
+			kind: pickerProject,
 			apply: func(f *filter.Filter) {
 				f.Projects = []string{"BILL", "GONE"}
 			},
@@ -580,7 +602,7 @@ func TestPickerReopensWithAppliedSelection(t *testing.T) {
 		},
 		{
 			name: "status",
-			key:  "s",
+			kind: pickerStatus,
 			apply: func(f *filter.Filter) {
 				f.Statuses = []string{"QA", "Done"}
 			},
@@ -596,7 +618,7 @@ func TestPickerReopensWithAppliedSelection(t *testing.T) {
 			tt.apply(&h.model.filter)
 			searches := len(client.searches)
 
-			h.press(tt.key)
+			h.openFormPicker(tt.kind)
 			text := viewText(h.model)
 			requireContains(t, text, append([]string{selectedGroupTitle}, tt.rows...)...)
 			requireNotContains(t, text, tt.absent...)
@@ -616,7 +638,7 @@ func TestPeopleResultsSkipTheCurrentUser(t *testing.T) {
 	client.people["al"] = []jira.User{{AccountID: "acc-1", DisplayName: "Alice M"}, {AccountID: "acc-9", DisplayName: "Alan P"}}
 	h := newPickerHarness(t, client)
 
-	h.press("a")
+	h.openFormPicker(pickerAssignee)
 	h.typeText("al")
 	h.firePeople()
 	text := viewText(h.model)
@@ -643,11 +665,11 @@ func TestStartupSourceFailures(t *testing.T) {
 	requireNotContains(t, text, "of ~")
 
 	h.model.requests.start(slotProjects)
-	h.press("p")
+	h.openFormPicker(pickerProject)
 	requireContains(t, viewText(h.model), "✗ Couldn't load projects: Jira did not answer within 15s")
 
 	h.press("esc")
 	h.model.requests.start(slotStatuses)
-	h.press("s")
+	h.openFormPicker(pickerStatus)
 	requireContains(t, viewText(h.model), "✗ Couldn't load statuses: Access denied (403 Forbidden)")
 }

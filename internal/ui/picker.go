@@ -79,7 +79,6 @@ type pickerState struct {
 	found     peopleResult
 	peopleErr error
 	searched  bool
-	fromForm  bool
 }
 
 type peopleDueMsg struct {
@@ -104,16 +103,8 @@ func newPickerInput(palette theme.Palette) textinput.Model {
 	return input
 }
 
-func (m *Model) openPicker(kind pickerKind) tea.Cmd {
-	if !m.connected() {
-		return nil
-	}
-
-	return m.openPickerFor(kind, m.filter, false)
-}
-
-func (m *Model) openPickerFor(kind pickerKind, base filter.Filter, fromForm bool) tea.Cmd {
-	p := &pickerState{kind: kind, query: newPickerInput(m.styles.palette), fromForm: fromForm}
+func (m *Model) openPicker(kind pickerKind, base filter.Filter) tea.Cmd {
+	p := &pickerState{kind: kind, query: newPickerInput(m.styles.palette)}
 	p.chosen, p.custom = m.chosenFrom(base, kind)
 	m.picker = p
 
@@ -158,7 +149,7 @@ func (m *Model) handlePickerKey(msg tea.KeyPressMsg) tea.Cmd {
 	case key.Matches(msg, m.keys.pickerCancel):
 		m.closePicker()
 	case key.Matches(msg, m.keys.pickerApply):
-		return m.applyPicker()
+		m.applyPicker()
 	case key.Matches(msg, m.keys.pickerReset):
 		m.resetPicker()
 	case key.Matches(msg, m.keys.pickerToggle):
@@ -174,24 +165,9 @@ func (m *Model) handlePickerKey(msg tea.KeyPressMsg) tea.Cmd {
 	return nil
 }
 
-func (m *Model) applyPicker() tea.Cmd {
-	if m.picker.fromForm {
-		m.filterForm.draft = m.pickedFrom(m.filterForm.draft)
-		m.closePicker()
-
-		return nil
-	}
-
-	next := m.pickedFrom(m.filter)
+func (m *Model) applyPicker() {
+	m.filterForm.draft = m.pickedFrom(m.filterForm.draft)
 	m.closePicker()
-	changed := next.JQL() != m.filter.JQL()
-	m.filter = next
-
-	if !changed {
-		return nil
-	}
-
-	return m.reload()
 }
 
 func (m *Model) pickedFrom(base filter.Filter) filter.Filter {

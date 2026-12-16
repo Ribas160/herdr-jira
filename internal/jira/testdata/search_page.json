@@ -12,6 +12,8 @@
         "assignee": {"accountId": "712020:0f3c6a1e-1b2d-4c5e-9f00-000000000001", "displayName": "Alice Moreau", "active": true},
         "reporter": {"accountId": "712020:0f3c6a1e-1b2d-4c5e-9f00-000000000002", "displayName": "Bob Keller", "active": true},
         "updated": "2026-12-10T09:15:30.123+0100",
+        "created": "2026-11-02T10:00:00.000+0100",
+        "duedate": "2026-12-20",
         "attachment": [
           {"id": "20001", "filename": "filter-mockup.png", "mimeType": "image/png", "size": 48213},
           {"id": "20002", "filename": "search-flow.png", "mimeType": "image/png", "size": 31877},

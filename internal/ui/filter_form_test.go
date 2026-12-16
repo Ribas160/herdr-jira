@@ -95,7 +95,7 @@ func TestFilterFormPickerEditsTheDraft(t *testing.T) {
 	h.toFilterRow(filterRowProject)
 	h.press("space")
 
-	if h.model.picker == nil || h.model.picker.kind != pickerProject || !h.model.picker.fromForm {
+	if h.model.picker == nil || h.model.picker.kind != pickerProject {
 		t.Fatalf("picker %+v, want the project picker from the form", h.model.picker)
 	}
 

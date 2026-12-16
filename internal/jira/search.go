@@ -10,7 +10,7 @@ const (
 	MaxPageSize     = 100
 )
 
-var listFields = []string{"summary", "status", "assignee", "reporter", "priority", "issuetype", "project", "updated", "attachment", "comment"}
+var listFields = []string{"summary", "status", "assignee", "reporter", "priority", "issuetype", "project", "updated", "created", "duedate", "attachment", "comment"}
 
 type searchRequest struct {
 	JQL           string   `json:"jql"`

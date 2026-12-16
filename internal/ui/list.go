@@ -3,6 +3,7 @@ package ui
 import (
 	"fmt"
 	"image/color"
+	"math"
 	"slices"
 	"strings"
 	"time"
@@ -10,6 +11,7 @@ import (
 	"charm.land/lipgloss/v2"
 
 	"github.com/Ribas160/herdr-jira/internal/adf"
+	"github.com/Ribas160/herdr-jira/internal/filter"
 	"github.com/Ribas160/herdr-jira/internal/jira"
 )
 
@@ -224,7 +226,7 @@ func (m *Model) renderRow(issue jira.Issue, selected bool, width int) string {
 		gap(columnGap),
 		segment{text: priority, width: priorityColumnWidth, style: priorityStyle},
 		gap(columnGap),
-		segment{text: shortAge(m.now().Sub(issue.Updated)), width: updatedColumnWidth, style: m.styles.dim, right: true},
+		m.dateSegment(issue),
 		gap(rowTrailWidth),
 	)
 	second := painter.line(
@@ -236,6 +238,56 @@ func (m *Model) renderRow(issue jira.Issue, selected bool, width int) string {
 	)
 
 	return first + "\n" + second
+}
+
+func (m *Model) dateSegment(issue jira.Issue) segment {
+	text, style := shortAge(m.now().Sub(issue.Updated)), m.styles.dim
+
+	switch m.filter.Sort.Field {
+	case filter.SortCreated:
+		text = shortAge(m.now().Sub(issue.Created))
+	case filter.SortDue:
+		text, style = m.dueText(issue.Due)
+	}
+
+	return segment{text: text, width: updatedColumnWidth, style: style, right: true}
+}
+
+func (m *Model) dueText(due time.Time) (string, lipgloss.Style) {
+	if due.IsZero() {
+		return missingValue, m.styles.dim
+	}
+
+	days := m.daysUntil(due)
+
+	if days < 0 {
+		return fmt.Sprintf("-%dd", -days), m.styles.errText
+	}
+
+	return fmt.Sprintf("%dd", days), m.styles.dim
+}
+
+func (m *Model) dueLongText(due time.Time) (string, lipgloss.Style) {
+	if due.IsZero() {
+		return missingValue, m.styles.text
+	}
+
+	switch days := m.daysUntil(due); {
+	case days < 0:
+		return countText(-days, "day") + " late", m.styles.errText
+	case days == 0:
+		return "today", m.styles.text
+	default:
+		return "in " + countText(days, "day"), m.styles.text
+	}
+}
+
+// Calendar days in the due date's own zone, so a date is never a day off around midnight.
+func (m *Model) daysUntil(due time.Time) int {
+	now := m.now().In(due.Location())
+	today := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, due.Location())
+
+	return int(math.Round(due.Sub(today).Hours() / 24))
 }
 
 func issueMeta(issue jira.Issue) string {
@@ -255,7 +307,7 @@ func (m *Model) renderCountLine(width int) string {
 		text += fmt.Sprintf(" of ~%d", m.total.value)
 	}
 
-	text += " · newest updated first"
+	text += dotSeparator + m.filter.Sort.Text()
 
 	if m.requests.busy(slotMore) {
 		text += dotSeparator + m.spinner.View() + " loading more"

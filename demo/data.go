@@ -103,6 +103,20 @@ const richDescription = `{"type":"doc","version":1,"content":[
  {"type":"text","text":"Search API v2","marks":[{"type":"link","attrs":{"href":"https://acme.atlassian.net/wiki/x/AbC12"}}]}]}
 ]}`
 
+var dueInDays = map[string]int{"SHOP-1182": 2, "BILL-877": -1, "PAY-341": 5, "BILL-880": 9, "OPS-96": 0, "SHOP-1190": 1}
+
+func dueDate(now time.Time, key string) time.Time {
+	days, ok := dueInDays[key]
+
+	if !ok {
+		return time.Time{}
+	}
+
+	today := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, now.Location())
+
+	return today.AddDate(0, 0, days)
+}
+
 func sampleTickets(now time.Time) []*ticket {
 	tickets := make([]*ticket, 0, len(rows))
 
@@ -132,6 +146,8 @@ func (r row) detail(now time.Time) jira.Detail {
 			Assignee: r.assignee,
 			Reporter: r.reporter,
 			Updated:  now.Add(-r.updated),
+			Created:  now.Add(-r.created),
+			Due:      dueDate(now, r.key),
 		},
 		Labels:      r.labels,
 		Created:     now.Add(-r.created),

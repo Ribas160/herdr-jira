@@ -47,9 +47,7 @@ func (f *fakeJira) Search(_ context.Context, jql, pageToken string, limit int) (
 	}
 
 	found := f.find(jql)
-	slices.SortFunc(found, func(a, b jira.Issue) int {
-		return b.Updated.Compare(a.Updated)
-	})
+	sortIssues(found, jql)
 
 	return jira.Page{Issues: found[:min(limit, len(found))]}, nil
 }

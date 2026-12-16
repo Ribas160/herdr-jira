@@ -116,6 +116,7 @@ type Model struct {
 	helpOpen    bool
 	picker      *pickerState
 	filterForm  *filterFormState
+	sorting     *sortState
 	transition  *transitionState
 	pendingLink *LinkRequest
 }
@@ -264,6 +265,10 @@ func (m *Model) handleKey(msg tea.KeyPressMsg) tea.Cmd {
 		return m.handleFilterFormKey(msg)
 	}
 
+	if m.sorting != nil && !key.Matches(msg, m.keys.forceQuit) {
+		return m.handleSortKey(msg)
+	}
+
 	if m.transition != nil && !key.Matches(msg, m.keys.forceQuit) {
 		return m.handleTransitionKey(msg)
 	}
@@ -334,12 +339,8 @@ func (m *Model) handleListKey(msg tea.KeyPressMsg) tea.Cmd {
 		return m.setSearchText("")
 	case key.Matches(msg, m.keys.openFilters):
 		return m.openFilterForm()
-	case key.Matches(msg, m.keys.assignee):
-		return m.openPicker(pickerAssignee)
-	case key.Matches(msg, m.keys.project):
-		return m.openPicker(pickerProject)
-	case key.Matches(msg, m.keys.statuses):
-		return m.openPicker(pickerStatus)
+	case key.Matches(msg, m.keys.sort):
+		return m.openSort()
 	case key.Matches(msg, m.keys.status):
 		return m.openTransitionsForSelected()
 	case key.Matches(msg, m.keys.browser):
@@ -418,6 +419,7 @@ func (m *Model) closeOverlays() {
 	m.helpOpen = false
 	m.picker = nil
 	m.filterForm = nil
+	m.sorting = nil
 	m.transition = nil
 	m.viewer = nil
 	m.search.Blur()

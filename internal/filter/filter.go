@@ -10,7 +10,6 @@ import (
 
 const (
 	emptyBound       = `created >= "1970-01-01"`
-	orderBy          = " ORDER BY updated DESC"
 	luceneSpecials   = `+-&|!(){}[]^~*?:/`
 	maxSummaryNames  = 3
 	shownWhenShort   = 2
@@ -43,6 +42,7 @@ type Filter struct {
 	Projects  []string
 	Statuses  []string
 	Text      string
+	Sort      Sort
 	// Jira rejects a query naming a project that does not exist, so a search only becomes a project match
 	// for these keys.
 	KnownProjects []string
@@ -87,7 +87,7 @@ func (f Filter) TextProject() (string, bool) {
 }
 
 func (f Filter) JQL() string {
-	return f.Where() + orderBy
+	return f.Where() + f.Sort.orderBy()
 }
 
 func (f Filter) Where() string {

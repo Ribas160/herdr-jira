@@ -76,6 +76,8 @@ type Issue struct {
 	Assignee        *User
 	Reporter        *User
 	Updated         time.Time
+	Created         time.Time
+	Due             time.Time
 	CommentCount    int
 	AttachmentCount int
 }
@@ -105,6 +107,8 @@ type issueFieldsJSON struct {
 	Assignee  *User         `json:"assignee"`
 	Reporter  *User         `json:"reporter"`
 	Updated   string        `json:"updated"`
+	Created   string        `json:"created"`
+	DueDate   string        `json:"duedate"`
 }
 
 func (f issueFieldsJSON) issue(key string) Issue {
@@ -118,6 +122,8 @@ func (f issueFieldsJSON) issue(key string) Issue {
 		Assignee: f.Assignee,
 		Reporter: f.Reporter,
 		Updated:  parseTime(f.Updated),
+		Created:  parseTime(f.Created),
+		Due:      parseDate(f.DueDate),
 	}
 }
 
@@ -145,6 +151,17 @@ func (p *priorityJSON) priority() *Priority {
 	}
 
 	return &Priority{Name: p.Name, Level: PriorityLevelOf(p.Name)}
+}
+
+// A due date has no time or zone: it is the calendar day in the viewer's own time zone.
+func parseDate(value string) time.Time {
+	parsed, err := time.ParseInLocation(time.DateOnly, value, time.Local)
+
+	if err != nil {
+		return time.Time{}
+	}
+
+	return parsed
 }
 
 func parseTime(value string) time.Time {

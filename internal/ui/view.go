@@ -52,6 +52,8 @@ func (m *Model) withOverlay(body string) string {
 		return m.overlay(body, m.renderPicker())
 	case m.filterForm != nil:
 		return m.overlay(body, m.renderFilterForm())
+	case m.sorting != nil:
+		return m.overlay(body, m.renderSort())
 	case m.transition != nil:
 		return m.overlay(body, m.renderTransition())
 	}
@@ -226,6 +228,8 @@ func (m *Model) hintLine() string {
 		return m.pickerHintLine()
 	case m.filterForm != nil:
 		return m.filterFormHintLine()
+	case m.sorting != nil:
+		return m.sortHintLine()
 	}
 
 	return renderHints(m.styles, m.keys.listHints())

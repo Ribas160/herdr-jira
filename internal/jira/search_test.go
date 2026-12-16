@@ -125,7 +125,7 @@ func TestSearchRequestShape(t *testing.T) {
 	want := map[string]any{
 		"jql":        jql,
 		"maxResults": float64(50),
-		"fields":     []any{"summary", "status", "assignee", "reporter", "priority", "issuetype", "project", "updated", "attachment", "comment"},
+		"fields":     []any{"summary", "status", "assignee", "reporter", "priority", "issuetype", "project", "updated", "created", "duedate", "attachment", "comment"},
 	}
 
 	if got := decodeBody(t, request.body); !reflect.DeepEqual(got, want) {
@@ -204,6 +204,12 @@ func TestSearchMapsIssues(t *testing.T) {
 		page.Issues[i].Updated = time.Time{}
 	}
 
+	if created := page.Issues[0].Created; !created.Equal(time.Date(2026, 11, 2, 9, 0, 0, 0, time.UTC)) {
+		t.Errorf("created = %v", created)
+	}
+
+	page.Issues[0].Created = time.Time{}
+
 	alice := &User{AccountID: "712020:0f3c6a1e-1b2d-4c5e-9f00-000000000001", DisplayName: "Alice Moreau"}
 	bob := &User{AccountID: "712020:0f3c6a1e-1b2d-4c5e-9f00-000000000002", DisplayName: "Bob Keller"}
 	carla := &User{AccountID: "712020:0f3c6a1e-1b2d-4c5e-9f00-000000000003", DisplayName: "Carla Nunes"}
@@ -218,6 +224,7 @@ func TestSearchMapsIssues(t *testing.T) {
 			Project:         Project{Key: "SHOP", Name: "Shop"},
 			Assignee:        alice,
 			Reporter:        bob,
+			Due:             time.Date(2026, 12, 20, 0, 0, 0, 0, time.Local),
 			CommentCount:    6,
 			AttachmentCount: 3,
 		},
@@ -373,6 +380,23 @@ func TestPriorityLevelOf(t *testing.T) {
 	for name, want := range tests {
 		if got := PriorityLevelOf(name); got != want {
 			t.Errorf("PriorityLevelOf(%q) = %v, want %v", name, got, want)
+		}
+	}
+}
+
+func TestParseDate(t *testing.T) {
+	tests := []struct {
+		value string
+		want  time.Time
+	}{
+		{value: "2026-12-20", want: time.Date(2026, 12, 20, 0, 0, 0, 0, time.Local)},
+		{value: "2026-12-20T10:00:00Z", want: time.Time{}},
+		{value: "", want: time.Time{}},
+	}
+
+	for _, tt := range tests {
+		if got := parseDate(tt.value); !got.Equal(tt.want) {
+			t.Errorf("parseDate(%q) = %v, want %v", tt.value, got, tt.want)
 		}
 	}
 }

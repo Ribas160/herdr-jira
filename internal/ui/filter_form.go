@@ -126,13 +126,14 @@ func (m *Model) openFormPicker() tea.Cmd {
 		return nil
 	}
 
-	return m.openPickerFor(kind, m.filterForm.draft, true)
+	return m.openPicker(kind, m.filterForm.draft)
 }
 
 func (m *Model) resetFilterForm() {
 	form := m.filterForm
 	form.draft = filter.Default()
 	form.draft.KnownProjects = m.filter.KnownProjects
+	form.draft.Sort = m.filter.Sort
 	form.search.SetValue("")
 }
 

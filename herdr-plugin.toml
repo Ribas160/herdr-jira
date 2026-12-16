@@ -1,6 +1,6 @@
 id = "herdr-jira"
 name = "herdr-jira"
-version = "0.2.0"
+version = "0.3.0"
 min_herdr_version = "0.9.3"
 description = "Browse, filter and move Jira Cloud tickets in a herdr tab"
 platforms = ["linux", "macos", "windows"]
